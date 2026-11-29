@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSC Group 1 & 2 Combined Mock Test - Day 2</title>
+<style>
+  :root { --primary: #1e3a8a; --secondary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --danger: #dc2626; --success: #16a34a; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; line-height: 1.5; }
+  .container { max-width: 820px; margin: 0 auto; background: var(--card); padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  h1 { color: var(--primary); font-size: 1.4rem; margin-top: 0; }
+  .badge { display: inline-block; background: #dbeafe; color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
+  input[type="text"] { width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin: 12px 0; }
+  button { background: var(--secondary); color: white; border: none; padding: 12px 20px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; }
+  button:hover { background: var(--primary); }
+  .header-bar { position: sticky; top: 0; background: var(--primary); color: white; padding: 12px 16px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 100; margin-bottom: 20px; }
+  .timer { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .q-section { font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 4px; }
+  .q-text { font-weight: 600; margin-bottom: 12px; }
+  .option { display: block; padding: 10px 12px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+  .option:hover { background: #f1f5f9; }
+  .option input { margin-right: 10px; }
+  .score-box { background: #eff6ff; border: 2px solid var(--secondary); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 20px; }
+  .score-big { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .stat { background: white; padding: 10px; border-radius: 6px; font-size: 0.9rem; }
+  .wrong-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 12px; margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+  .btn-whatsapp { background: #16a34a; margin-top: 10px; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <span class="badge">APPSC GROUP 1 & GROUP 2 COMBINED TEST</span>
+    <h1>Day 2: Socio-Religious Reform Movements & Aptitude</h1>
+    <p><strong>Syllabus Covered:</strong> Indian & Andhra Pradesh Social Reformers (Brahmo Samaj, Arya Samaj, Kandukuri Veeresalingam, Gurajada), Coding-Decoding, and Group 1 Administrative Aptitude.</p>
+    <ul>
+      <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+      <li><strong>Duration:</strong> 30 Minutes (Timed Simulation)</li>
+      <li><strong>Teacher Report:</strong> Automatically generates score & wrong-answer breakdown upon submission</li>
+    </ul>
+    <label for="student-name"><strong>Enter Student Full Name:</strong></label>
+    <input type="text" id="student-name" placeholder="e.g., Ravi Kumar" required>
+    <button onclick="startExam()">Start Exam Now</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="exam-screen" class="hidden">
+    <div class="header-bar">
+      <div id="display-name">Candidate</div>
+      <div class="timer" id="timer-display">30:00</div>
+    </div>
+    <div id="questions-container"></div>
+    <button onclick="submitExam()">Submit Exam & View Scorecard</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="hidden">
+    <div class="score-box">
+      <div id="res-student" style="font-weight:700; font-size:1.1rem;"></div>
+      <div class="score-big" id="res-score">0.00 / 25</div>
+      <div class="stats-grid">
+        <div class="stat" style="color:var(--success)"><strong>Correct:</strong> <span id="res-correct">0</span></div>
+        <div class="stat" style="color:var(--danger)"><strong>Wrong:</strong> <span id="res-wrong">0</span></div>
+        <div class="stat"><strong>Unanswered:</strong> <span id="res-skip">0</span></div>
+      </div>
+      <button class="btn-whatsapp" onclick="shareToWhatsApp()">Send Score & Wrong Answers to Teacher (WhatsApp)</button>
+    </div>
+    <h3>Detailed Wrong Answer Review (For Teacher & Student)</h3>
+    <div id="wrong-review-list"></div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { s: "Modern History (Group 1 & 2)", q: "Who founded the Atmiya Sabha in 1815 in Calcutta to propagate monotheistic ideals?", o: ["Swami Dayananda Saraswati", "Raja Ram Mohan Roy", "Debendranath Tagore", "Keshab Chandra Sen"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Which social reformer is famously known as the 'Father of Modern Andhra' and 'Gadya Tikkana'?", o: ["Gurajada Apparao", "Kandukuri Veeresalingam Pantulu", "Raghupati Venkataratnam Naidu", "Komarraju Venkata Lakshmana Rao"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "When and where was the first widow remarriage performed by Kandukuri Veeresalingam?", o: ["1874 in Vijayawada", "1881 in Rajahmundry", "1885 in Madras", "1892 in Visakhapatnam"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Who gave the famous slogan 'Go Back to the Vedas'?", o: ["Swami Vivekananda", "Swami Dayananda Saraswati", "Ramakrishna Paramahamsa", "M.G. Ranade"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "The journal 'Vivekavardhini' was started by Kandukuri Veeresalingam primarily to:", o: ["Promote British education", "Combat social evils and corruption", "Support the Zamindari system", "Translate Sanskrit epics"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Who founded the Satyashodhak Samaj (Truth-Seekers' Society) in 1873?", o: ["B.R. Ambedkar", "Jyotirao Phule", "Gopal Hari Deshmukh", "Vitthal Ramji Shinde"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Who was conferred the title 'Brahmarshi' by the Brahmo Samaj for his social reform work in Andhra?", o: ["Kandukuri Veeresalingam", "Raghupati Venkataratnam Naidu", "Gidugu Venkata Ramamurthy", "Tripuraneni Ramaswamy"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Which famous play by Gurajada Apparao critiqued the practice of Kanyasulkam (bride price)?", o: ["Kanyasulkam", "Veyipadagalu", "Mala Palli", "Chintamani"], a: 0 },
+  { s: "Modern History (Group 1 & 2)", q: "The Young Bengal Movement in the late 1820s was led by:", o: ["Ishwar Chandra Vidyasagar", "Henry Vivian Derozio", "Surendranath Banerjee", "Bankim Chandra Chatterjee"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Who established the Mohammedan Anglo-Oriental College at Aligarh in 1875?", o: ["Maulana Abul Kalam Azad", "Sir Syed Ahmed Khan", "Muhammad Iqbal", "Badruddin Tyabji"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "The Theosophical Society established its international headquarters in India at:", o: ["Belur", "Adyar (Madras)", "Pune", "Bombay"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Who championed the 'Vyavaharika Bhasha' (Spoken Telugu) movement in Andhra?", o: ["Gidugu Venkata Ramamurthy", "C.P. Brown", "Chilakamarti Lakshminarasimham", "Panuganti Lakshminarasimha Rao"], a: 0 },
+  { s: "Modern History (Group 1 & 2)", q: "Which reformer played a decisive role in passing the Hindu Widows' Remarriage Act of 1856?", o: ["Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar", "Keshab Chandra Sen", "Dadabhai Naoroji"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "The 'Self-Respect Movement' in South India was started in 1925 by:", o: ["C.N. Annadurai", "E.V. Ramasamy Periyar", "T.M. Nair", "P. Tyagaraya Chetty"], a: 1 },
+  { s: "Modern History (Group 1 & 2)", q: "Who founded the Hitakarini Samaj in Rajahmundry in 1906?", o: ["Raghupati Venkataratnam Naidu", "Kandukuri Veeresalingam", "Tanguturi Prakasam", "Nyapati Subba Rao"], a: 1 },
+  { s: "Mental Ability (Group 1 & 2)", q: "If 'ANDHRA' is coded as 'BOEISB', how is 'GUNTUR' coded in the same language?", o: ["HVOUVS", "HVOUSV", "GVOUVS", "HWOUVS"], a: 0 },
+  { s: "Mental Ability (Group 1 & 2)", q: "In a certain code, 'DELHI' is written as '73541' and 'CALCUTTA' as '82589662'. How is 'CALICUT' coded?", o: ["5279431", "8251896", "8543691", "8251986"], a: 1 },
+  { s: "Mental Ability (Group 1 & 2)", q: "If 'RED' is coded as 27, what is the code for 'BLUE' (A=1, B=2...)?", o: ["40", "42", "38", "44"], a: 0 },
+  { s: "Mental Ability (Group 1 & 2)", q: "In a code language, 'WATER' is written as 'YCVGT'. How is 'FIRE' written?", o: ["HKTG", "GJTF", "HKTF", "HJTG"], a: 0 },
+  { s: "Mental Ability (Group 1 & 2)", q: "If 'Sky' is called 'Sea', 'Sea' is called 'Water', 'Water' is called 'Air', and 'Air' is called 'Cloud', where do fish live?", o: ["Sky", "Water", "Air", "Cloud"], a: 1 },
+  { s: "Administrative Aptitude (Group 1)", q: "As a Mandal Revenue Officer, you discover a local influential leader is encroaching on a village tank bed during monsoon. What is your immediate priority?", o: ["Wait for written complaints from villagers", "Issue a statutory stop-work notice and initiate eviction under the Land Encroachment Act", "Transfer the file to the Irrigation Department to avoid conflict", "Negotiate a private compromise"], a: 1 },
