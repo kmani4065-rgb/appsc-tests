@@ -33,7 +33,6 @@
 </head>
 <body>
 <div class="container">
-  <!-- START SCREEN -->
   <div id="start-screen">
     <span class="badge">APPSC GROUP 1 & GROUP 2 COMBINED TEST</span>
     <h1>Day 2: Socio-Religious Reform Movements & Aptitude</h1>
@@ -44,21 +43,19 @@
       <li><strong>Teacher Report:</strong> Automatically generates score & wrong-answer breakdown upon submission</li>
     </ul>
     <label for="student-name"><strong>Enter Student Full Name:</strong></label>
-    <input type="text" id="student-name" placeholder="e.g., Ravi Kumar" required>
-    <button onclick="startExam()">Start Exam Now</button>
+    <input type="text" id="student-name" placeholder="e.g., Ravi Kumar">
+    <button type="button" id="start-btn">Start Exam Now</button>
   </div>
 
-  <!-- EXAM SCREEN -->
   <div id="exam-screen" class="hidden">
     <div class="header-bar">
       <div id="display-name">Candidate</div>
       <div class="timer" id="timer-display">30:00</div>
     </div>
     <div id="questions-container"></div>
-    <button onclick="submitExam()">Submit Exam & View Scorecard</button>
+    <button type="button" id="submit-btn">Submit Exam & View Scorecard</button>
   </div>
 
-  <!-- RESULT SCREEN -->
   <div id="result-screen" class="hidden">
     <div class="score-box">
       <div id="res-student" style="font-weight:700; font-size:1.1rem;"></div>
@@ -68,7 +65,7 @@
         <div class="stat" style="color:var(--danger)"><strong>Wrong:</strong> <span id="res-wrong">0</span></div>
         <div class="stat"><strong>Unanswered:</strong> <span id="res-skip">0</span></div>
       </div>
-      <button class="btn-whatsapp" onclick="shareToWhatsApp()">Send Score & Wrong Answers to Teacher (WhatsApp)</button>
+      <button type="button" class="btn-whatsapp" id="whatsapp-btn">Send Score & Wrong Answers to Teacher (WhatsApp)</button>
     </div>
     <h3>Detailed Wrong Answer Review (For Teacher & Student)</h3>
     <div id="wrong-review-list"></div>
@@ -76,25 +73,26 @@
 </div>
 
 <script>
-const questions = [
-  { s: "Modern History (Group 1 & 2)", q: "Who founded the Atmiya Sabha in 1815 in Calcutta to propagate monotheistic ideals?", o: ["Swami Dayananda Saraswati", "Raja Ram Mohan Roy", "Debendranath Tagore", "Keshab Chandra Sen"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Which social reformer is famously known as the 'Father of Modern Andhra' and 'Gadya Tikkana'?", o: ["Gurajada Apparao", "Kandukuri Veeresalingam Pantulu", "Raghupati Venkataratnam Naidu", "Komarraju Venkata Lakshmana Rao"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "When and where was the first widow remarriage performed by Kandukuri Veeresalingam?", o: ["1874 in Vijayawada", "1881 in Rajahmundry", "1885 in Madras", "1892 in Visakhapatnam"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Who gave the famous slogan 'Go Back to the Vedas'?", o: ["Swami Vivekananda", "Swami Dayananda Saraswati", "Ramakrishna Paramahamsa", "M.G. Ranade"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "The journal 'Vivekavardhini' was started by Kandukuri Veeresalingam primarily to:", o: ["Promote British education", "Combat social evils and corruption", "Support the Zamindari system", "Translate Sanskrit epics"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Who founded the Satyashodhak Samaj (Truth-Seekers' Society) in 1873?", o: ["B.R. Ambedkar", "Jyotirao Phule", "Gopal Hari Deshmukh", "Vitthal Ramji Shinde"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Who was conferred the title 'Brahmarshi' by the Brahmo Samaj for his social reform work in Andhra?", o: ["Kandukuri Veeresalingam", "Raghupati Venkataratnam Naidu", "Gidugu Venkata Ramamurthy", "Tripuraneni Ramaswamy"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Which famous play by Gurajada Apparao critiqued the practice of Kanyasulkam (bride price)?", o: ["Kanyasulkam", "Veyipadagalu", "Mala Palli", "Chintamani"], a: 0 },
-  { s: "Modern History (Group 1 & 2)", q: "The Young Bengal Movement in the late 1820s was led by:", o: ["Ishwar Chandra Vidyasagar", "Henry Vivian Derozio", "Surendranath Banerjee", "Bankim Chandra Chatterjee"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Who established the Mohammedan Anglo-Oriental College at Aligarh in 1875?", o: ["Maulana Abul Kalam Azad", "Sir Syed Ahmed Khan", "Muhammad Iqbal", "Badruddin Tyabji"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "The Theosophical Society established its international headquarters in India at:", o: ["Belur", "Adyar (Madras)", "Pune", "Bombay"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Who championed the 'Vyavaharika Bhasha' (Spoken Telugu) movement in Andhra?", o: ["Gidugu Venkata Ramamurthy", "C.P. Brown", "Chilakamarti Lakshminarasimham", "Panuganti Lakshminarasimha Rao"], a: 0 },
-  { s: "Modern History (Group 1 & 2)", q: "Which reformer played a decisive role in passing the Hindu Widows' Remarriage Act of 1856?", o: ["Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar", "Keshab Chandra Sen", "Dadabhai Naoroji"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "The 'Self-Respect Movement' in South India was started in 1925 by:", o: ["C.N. Annadurai", "E.V. Ramasamy Periyar", "T.M. Nair", "P. Tyagaraya Chetty"], a: 1 },
-  { s: "Modern History (Group 1 & 2)", q: "Who founded the Hitakarini Samaj in Rajahmundry in 1906?", o: ["Raghupati Venkataratnam Naidu", "Kandukuri Veeresalingam", "Tanguturi Prakasam", "Nyapati Subba Rao"], a: 1 },
-  { s: "Mental Ability (Group 1 & 2)", q: "If 'ANDHRA' is coded as 'BOEISB', how is 'GUNTUR' coded in the same language?", o: ["HVOUVS", "HVOUSV", "GVOUVS", "HWOUVS"], a: 0 },
-  { s: "Mental Ability (Group 1 & 2)", q: "In a certain code, 'DELHI' is written as '73541' and 'CALCUTTA' as '82589662'. How is 'CALICUT' coded?", o: ["5279431", "8251896", "8543691", "8251986"], a: 1 },
-  { s: "Mental Ability (Group 1 & 2)", q: "If 'RED' is coded as 27, what is the code for 'BLUE' (A=1, B=2...)?", o: ["40", "42", "38", "44"], a: 0 },
-  { s: "Mental Ability (Group 1 & 2)", q: "In a code language, 'WATER' is written as 'YCVGT'. How is 'FIRE' written?", o: ["HKTG", "GJTF", "HKTF", "HJTG"], a: 0 },
-  { s: "Mental Ability (Group 1 & 2)", q: "If 'Sky' is called 'Sea', 'Sea' is called 'Water', 'Water' is called 'Air', and 'Air' is called 'Cloud', where do fish live?", o: ["Sky", "Water", "Air", "Cloud"], a: 1 },
-  { s: "Administrative Aptitude (Group 1)", q: "As a Mandal Revenue Officer, you discover a local influential leader is encroaching on a village tank bed during monsoon. What is your immediate priority?", o: ["Wait for written complaints from villagers", "Issue a statutory stop-work notice and initiate eviction under the Land Encroachment Act", "Transfer the file to the Irrigation Department to avoid conflict", "Negotiate a private compromise"], a: 1 },
+document.addEventListener("DOMContentLoaded", function() {
+  const questions = [
+    { s: "Modern History (Group 1 & 2)", q: "Who founded the Atmiya Sabha in 1815 in Calcutta to propagate monotheistic ideals?", o: ["Swami Dayananda Saraswati", "Raja Ram Mohan Roy", "Debendranath Tagore", "Keshab Chandra Sen"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Which social reformer is famously known as the 'Father of Modern Andhra' and 'Gadya Tikkana'?", o: ["Gurajada Apparao", "Kandukuri Veeresalingam Pantulu", "Raghupati Venkataratnam Naidu", "Komarraju Venkata Lakshmana Rao"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "When and where was the first widow remarriage performed by Kandukuri Veeresalingam?", o: ["1874 in Vijayawada", "1881 in Rajahmundry", "1885 in Madras", "1892 in Visakhapatnam"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Who gave the famous slogan 'Go Back to the Vedas'?", o: ["Swami Vivekananda", "Swami Dayananda Saraswati", "Ramakrishna Paramahamsa", "M.G. Ranade"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "The journal 'Vivekavardhini' was started by Kandukuri Veeresalingam primarily to:", o: ["Promote British education", "Combat social evils and corruption", "Support the Zamindari system", "Translate Sanskrit epics"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Who founded the Satyashodhak Samaj (Truth-Seekers' Society) in 1873?", o: ["B.R. Ambedkar", "Jyotirao Phule", "Gopal Hari Deshmukh", "Vitthal Ramji Shinde"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Who was conferred the title 'Brahmarshi' by the Brahmo Samaj for his social reform work in Andhra?", o: ["Kandukuri Veeresalingam", "Raghupati Venkataratnam Naidu", "Gidugu Venkata Ramamurthy", "Tripuraneni Ramaswamy"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Which famous play by Gurajada Apparao critiqued the practice of Kanyasulkam (bride price)?", o: ["Kanyasulkam", "Veyipadagalu", "Mala Palli", "Chintamani"], a: 0 },
+    { s: "Modern History (Group 1 & 2)", q: "The Young Bengal Movement in the late 1820s was led by:", o: ["Ishwar Chandra Vidyasagar", "Henry Vivian Derozio", "Surendranath Banerjee", "Bankim Chandra Chatterjee"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Who established the Mohammedan Anglo-Oriental College at Aligarh in 1875?", o: ["Maulana Abul Kalam Azad", "Sir Syed Ahmed Khan", "Muhammad Iqbal", "Badruddin Tyabji"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "The Theosophical Society established its international headquarters in India at:", o: ["Belur", "Adyar (Madras)", "Pune", "Bombay"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Who championed the 'Vyavaharika Bhasha' (Spoken Telugu) movement in Andhra?", o: ["Gidugu Venkata Ramamurthy", "C.P. Brown", "Chilakamarti Lakshminarasimham", "Panuganti Lakshminarasimha Rao"], a: 0 },
+    { s: "Modern History (Group 1 & 2)", q: "Which reformer played a decisive role in passing the Hindu Widows' Remarriage Act of 1856?", o: ["Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar", "Keshab Chandra Sen", "Dadabhai Naoroji"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "The 'Self-Respect Movement' in South India was started in 1925 by:", o: ["C.N. Annadurai", "E.V. Ramasamy Periyar", "T.M. Nair", "P. Tyagaraya Chetty"], a: 1 },
+    { s: "Modern History (Group 1 & 2)", q: "Who founded the Hitakarini Samaj in Rajahmundry in 1906?", o: ["Raghupati Venkataratnam Naidu", "Kandukuri Veeresalingam", "Tanguturi Prakasam", "Nyapati Subba Rao"], a: 1 },
+    { s: "Mental Ability (Group 1 & 2)", q: "If 'ANDHRA' is coded as 'BOEISB', how is 'GUNTUR' coded in the same language?", o: ["HVOUVS", "HVOUSV", "GVOUVS", "HWOUVS"], a: 0 },
+    { s: "Mental Ability (Group 1 & 2)", q: "In a certain code, 'DELHI' is written as '73541' and 'CALCUTTA' as '82589662'. How is 'CALICUT' coded?", o: ["5279431", "8251896", "8543691", "8251986"], a: 1 },
+    { s: "Mental Ability (Group 1 & 2)", q: "If 'RED' is coded as 27, what is the code for 'BLUE' (A=1, B=2...)?", o: ["40", "42", "38", "44"], a: 0 },
+    { s: "Mental Ability (Group 1 & 2)", q: "In a code language, 'WATER' is written as 'YCVGT'. How is 'FIRE' written?", o: ["HKTG", "GJTF", "HKTF", "HJTG"], a: 0 },
+    { s: "Mental Ability (Group 1 & 2)", q: "If 'Sky' is called 'Sea', 'Sea' is called 'Water', 'Water' is called 'Air', and 'Air' is called 'Cloud', where do fish live?", o: ["Sky", "Water", "Air", "Cloud"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "As a Mandal Revenue Officer, you discover a local influential leader is encroaching on a village tank bed during monsoon. What is your immediate priority?", o: ["Wait for written complaints from villagers", "Issue a statutory stop-work notice and initiate eviction under the Land Encroachment Act", "Transfer the file to the Irrigation Department to avoid conflict", "Negotiate a private compromise"], a: 1 },
