@@ -96,3 +96,81 @@ document.addEventListener("DOMContentLoaded", function() {
     { s: "Mental Ability (Group 1 & 2)", q: "In a code language, 'WATER' is written as 'YCVGT'. How is 'FIRE' written?", o: ["HKTG", "GJTF", "HKTF", "HJTG"], a: 0 },
     { s: "Mental Ability (Group 1 & 2)", q: "If 'Sky' is called 'Sea', 'Sea' is called 'Water', 'Water' is called 'Air', and 'Air' is called 'Cloud', where do fish live?", o: ["Sky", "Water", "Air", "Cloud"], a: 1 },
     { s: "Administrative Aptitude (Group 1)", q: "As a Mandal Revenue Officer, you discover a local influential leader is encroaching on a village tank bed during monsoon. What is your immediate priority?", o: ["Wait for written complaints from villagers", "Issue a statutory stop-work notice and initiate eviction under the Land Encroachment Act", "Transfer the file to the Irrigation Department to avoid conflict", "Negotiate a private compromise"], a: 1 },
+{ s: "Administrative Aptitude (Group 1)", q: "During a cyclone relief distribution, supplies fall short by 15% at a shelter housing pregnant women, elderly citizens, and able-bodied adults. How should you allocate?", o: ["First-come, first-served basis", "Prioritize pregnant women, children, and elderly first while arranging emergency replenishment", "Distribute equally in smaller portions to everyone regardless of vulnerability", "Hold distribution until full stock arrives"], a: 1 },
+{ s: "Administrative Aptitude (Group 1)", q: "A subordinate clerk delays pension verification for an elderly applicant demanding a bribe. As the supervising officer, you should:", o: ["Approve the pension quietly and warn the clerk verbally", "Record the applicant's statement, ensure immediate pension processing, and initiate disciplinary inquiry", "Ask the applicant to approach the police directly", "Ignore it as a routine delay"], a: 1 },
+{ s: "Administrative Aptitude (Group 1)", q: "Which trait is most essential for maintaining administrative neutrality while implementing state welfare schemes?", o: ["Personal sympathy", "Strict adherence to statutory eligibility rules without political bias", "Speed over verification", "Deferring all decisions to local representatives"], a: 1 },
+{ s: "Administrative Aptitude (Group 1)", q: "When two departments dispute jurisdiction over urban drain desilting ahead of heavy rains, the District Collector should:", o: ["Form a committee to submit a report in 30 days", "Assign immediate operational responsibility to one agency with clear timelines to prevent flooding", "Wait for state government clarification", "Split the drain length equally without coordination"], a: 1 }
+];
+let timeLeft = 30 * 60;
+let timerInterval;
+let studentName = "";
+let reportSummary = "";
+function startExam() {
+const input = document.getElementById("student-name").value.trim();
+if (!input) { alert("Please enter your full name before starting."); return; }
+studentName = input;
+document.getElementById("display-name").innerText = "Student: " + studentName;
+document.getElementById("start-screen").classList.add("hidden");
+document.getElementById("exam-screen").classList.remove("hidden");
+renderQuestions();
+timerInterval = setInterval(updateTimer, 1000);
+}
+function renderQuestions() {
+const container = document.getElementById("questions-container");
+container.innerHTML = questions.map((item, idx) => <div class="q-card"> <div class="q-section">Q${idx + 1} • ${item.s}</div> <div class="q-text">${item.q}</div> ${item.o.map((opt, oIdx) =>
+).join("")} </div> ).join("");
+}
+function updateTimer() {
+timeLeft--;
+const mins = Math.floor(timeLeft / 60);
+const secs = timeLeft % 60;
+document.getElementById("timer-display").innerText = ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')};
+if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+}
+function submitExam() {
+clearInterval(timerInterval);
+let correct = 0, wrong = 0, skip = 0;
+let wrongDetails = [];
+let wrongNumbers = [];
+questions.forEach((item, idx) => {
+const selected = document.querySelector(input[name="q${idx}"]:checked);
+if (!selected) {
+skip++;
+} else if (parseInt(selected.value) === item.a) {
+correct++;
+} else {
+wrong++;
+wrongNumbers.push(Q${idx + 1});
+wrongDetails.push({
+num: idx + 1,
+q: item.q,
+chosen: item.o[parseInt(selected.value)],
+right: item.o[item.a]
+});
+}
+});
+const finalScore = (correct * 1) - (wrong * (1/3));
+document.getElementById("exam-screen").classList.add("hidden");
+document.getElementById("result-screen").classList.remove("hidden");
+document.getElementById("res-student").innerText = Candidate: ${studentName};
+document.getElementById("res-score").innerText = ${finalScore.toFixed(2)} / ${questions.length};
+document.getElementById("res-correct").innerText = correct;
+document.getElementById("res-wrong").innerText = wrong;
+document.getElementById("res-skip").innerText = skip;
+const reviewContainer = document.getElementById("wrong-review-list");
+if (wrongDetails.length === 0) {
+reviewContainer.innerHTML = "Excellent! Zero wrong answers.";
+} else {
+reviewContainer.innerHTML = wrongDetails.map(w => <div class="wrong-item"> <strong>Q${w.num}: ${w.q}</strong><br> <span style="color:#dc2626">Student Answer: ${w.chosen}</span><br> <span style="color:#16a34a">Correct Answer: ${w.right}</span> </div>).join("");
+}
+reportSummary = APPSC Day 2 Mock Test Report\nStudent: ${studentName}\nFinal Score: ${finalScore.toFixed(2)} / ${questions.length}\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${skip}\nWrong Questions: ${wrongNumbers.length ? wrongNumbers.join(", ") : "None"};
+}
+document.getElementById("start-btn").addEventListener("click", startExam);
+document.getElementById("student-name").addEventListener("keypress", function(e) {
+if (e.key === "Enter") startExam();
+});
+document.getElementById("submit-btn").addEventListener("click", submitExam);
+document.getElementById("whatsapp-btn").addEventListener("click", function() {
+window.open("whatsapp.com" + encodeURIComponent(reportSummary), "_blank");
+});
+});
