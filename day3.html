@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSC Group 1 & 2 Combined Mock Test - Day 3 (150 Questions)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root { --primary: #1e3a8a; --secondary: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --danger: #dc2626; --success: #16a34a; --warn: #d97706; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; line-height: 1.5; }
+  .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  h1 { color: var(--primary); font-size: 1.35rem; margin: 0 0 8px 0; }
+  .badge { display: inline-block; background: #dbeafe; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+  input[type="text"] { width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin: 10px 0 16px 0; }
+  button { background: var(--secondary); color: white; border: none; padding: 12px 18px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; }
+  button:hover { background: var(--primary); }
+  .header-bar { position: sticky; top: 0; background: var(--primary); color: white; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 100; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
+  .timer { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 6px; }
+  .palette-toggle { background: #3b82f6; width: auto; padding: 6px 12px; font-size: 0.85rem; }
+  .palette-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 16px; max-height: 220px; overflow-y: auto; }
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; }
+  .p-btn { padding: 6px 0; font-size: 0.78rem; border-radius: 4px; border: 1px solid #cbd5e1; background: white; color: var(--text); text-align: center; cursor: pointer; font-weight: 600; }
+  .p-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 14px; scroll-margin-top: 70px; }
+  .q-section { font-size: 0.75rem; text-transform: uppercase; color: #475569; font-weight: 700; margin-bottom: 6px; }
+  .q-text { font-weight: 600; margin-bottom: 10px; font-size: 1rem; }
+  .option { display: block; padding: 10px 12px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+  .option:hover { background: #f1f5f9; }
+  .option input { margin-right: 10px; }
+  .clear-opt { background: none; color: #64748b; width: auto; padding: 4px 8px; font-size: 0.8rem; text-decoration: underline; margin-top: 4px; }
+  .clear-opt:hover { background: none; color: var(--danger); }
+  .score-box { background: #eff6ff; border: 2px solid var(--secondary); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 20px; }
+  .score-big { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .stat { background: white; padding: 10px; border-radius: 6px; font-size: 0.9rem; border: 1px solid #dbeafe; }
+  .btn-whatsapp { background: #16a34a; margin-top: 10px; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-pdf { background: #7c3aed; margin-top: 10px; }
+  .btn-pdf:hover { background: #6d28d9; }
+  .wrong-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 12px; margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+  .skip-box { border-left: 4px solid var(--warn); background: #fffbeb; padding: 12px; margin-bottom: 16px; border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <span class="badge">APPSC GROUP 1 & GROUP 2 COMBINED EXAM • DAY 3</span>
+    <h1>Day 3: Early Nationalism, Swadeshi Movement, Blood Relations & Aptitude (150 Qs)</h1>
+    <p><strong>Syllabus Covered:</strong></p>
+    <ul>
+      <li><strong>Modern History (Q1–Q75):</strong> INC Foundation, Moderates & Extremists, Partition of Bengal (1905), Swadeshi & Vandemataram Movement in Andhra, Home Rule League & Lucknow Pact.</li>
+      <li><strong>Mental Ability & Reasoning (Q76–Q120):</strong> Blood Relations, Coded Relationships & Analytical Reasoning.</li>
+      <li><strong>Administrative Aptitude (Q121–Q150):</strong> Group 1 Decision Making, Ethics, Integrity & Public Administration.</li>
+    </ul>
+    <p><strong>Exam Rules:</strong> 150 Questions | 150 Minutes | <strong>+1 Mark</strong> for Correct | <strong>-0.33 (1/3rd)</strong> Penalty for Wrong Answers. Upon submission, your <strong>150-Question Answer Key Book (PDF)</strong> will automatically download to your device.</p>
+    <label for="student-name"><strong>Enter Student Full Name:</strong></label>
+    <input type="text" id="student-name" placeholder="e.g., Sai Kiran">
+    <button type="button" id="start-btn">Start 150-Question Exam</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="exam-screen" class="hidden">
+    <div class="header-bar">
+      <div id="display-name" style="font-weight:600;">Candidate</div>
+      <div id="progress-text" style="font-size:0.85rem;">Answered: 0 / 150</div>
+      <button type="button" class="palette-toggle" id="toggle-palette-btn">Question Grid</button>
+      <div class="timer" id="timer-display">150:00</div>
+    </div>
+    <div id="palette-box" class="palette-box hidden">
+      <div style="font-size:0.8rem; margin-bottom:8px; color:#475569;">Tap any question number to jump directly (Green = Answered):</div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </div>
+    <div id="questions-container"></div>
+    <button type="button" id="submit-btn" style="margin-top:16px; background:#0f172a;">Submit Exam & Download Key Book PDF</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="hidden">
+    <div class="score-box">
+      <div id="res-student" style="font-weight:700; font-size:1.15rem;"></div>
+      <div class="score-big" id="res-score">0.00 / 150</div>
+      <div class="stats-grid">
+        <div class="stat" style="color:var(--success)"><strong>Correct:</strong> <span id="res-correct">0</span></div>
+        <div class="stat" style="color:var(--danger)"><strong>Wrong:</strong> <span id="res-wrong">0</span></div>
+        <div class="stat" style="color:var(--warn)"><strong>Unanswered:</strong> <span id="res-skip">0</span></div>
+      </div>
+      <p id="pdf-status" style="font-size:0.88rem; color:#4338ca; font-weight:600; margin:8px 0;">Generating your 150-Question PDF Key Book...</p>
+      <button type="button" class="btn-whatsapp" id="whatsapp-btn">Send Score, Wrong & Unanswered Qs to Teacher (WhatsApp)</button>
+      <button type="button" class="btn-pdf" id="pdf-btn">Download Full 150-Question Key Book (PDF)</button>
+    </div>
+
+    <div class="skip-box" id="unanswered-summary-box"></div>
+
+    <h3>Wrong Answers Review</h3>
+    <div id="wrong-review-list"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const questions = [{"s": "Modern History (Group 1 & 2)", "q": "When and where was the first session of the Indian National Congress (INC) held?", "o": ["1885 in Bombay", "1885 in Calcutta", "1886 in Madras", "1884 in Pune"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who presided over the first session of the Indian National Congress in 1885?", "o": ["A.O. Hume", "W.C. Bonnerjee", "Dadabhai Naoroji", "Badruddin Tyabji"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the Viceroy of India when the Indian National Congress was founded in 1885?", "o": ["Lord Ripon", "Lord Dufferin", "Lord Curzon", "Lord Lansdowne"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who among the following was the first Muslim President of the Indian National Congress?", "o": ["Abul Kalam Azad", "Badruddin Tyabji", "Hakim Ajmal Khan", "Syed Ahmed Khan"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the first Englishman to preside over an Indian National Congress session (Allahabad, 1888)?", "o": ["A.O. Hume", "George Yule", "William Wedderburn", "Henry Cotton"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which leader put forward the 'Drain of Wealth' theory in 'Poverty and Un-British Rule in India'?", "o": ["R.C. Dutt", "Dadabhai Naoroji", "G.K. Gokhale", "M.G. Ranade"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded the 'Servants of India Society' in 1905?", "o": ["Bal Gangadhar Tilak", "Gopal Krishna Gokhale", "Lala Lajpat Rai", "Bipin Chandra Pal"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which British Viceroy announced the Partition of Bengal in 1905?", "o": ["Lord Minto", "Lord Curzon", "Lord Hardinge", "Lord Chelmsford"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "On which date did the Partition of Bengal officially come into effect?", "o": ["July 19, 1905", "August 7, 1905", "October 16, 1905", "December 12, 1911"], "a": 2}, {"s": "Modern History (Group 1 & 2)", "q": "Where was the Swadeshi Movement formally proclaimed on August 7, 1905?", "o": ["Town Hall, Calcutta", "Gokhale Hall, Madras", "Bandra, Bombay", "Anand Bhavan, Allahabad"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who composed the famous song 'Amar Sonar Bangla' during the Swadeshi Movement?", "o": ["Bankim Chandra Chatterjee", "Rabindranath Tagore", "Sarojini Naidu", "Subramania Bharati"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "In which session of the INC was 'Swaraj' declared as the goal of the Congress for the first time?", "o": ["1905 Banaras Session", "1906 Calcutta Session", "1907 Surat Session", "1916 Lucknow Session"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who presided over the 1906 Calcutta session of the INC?", "o": ["G.K. Gokhale", "Dadabhai Naoroji", "Rash Behari Ghosh", "Bal Gangadhar Tilak"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "The famous 'Surat Split' between Moderates and Extremists occurred in which year?", "o": ["1905", "1906", "1907", "1909"], "a": 2}, {"s": "Modern History (Group 1 & 2)", "q": "Who presided over the 1907 Surat session of the INC?", "o": ["Lala Lajpat Rai", "Rash Behari Ghosh", "Madan Mohan Malaviya", "Surendranath Banerjee"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which nationalist leader was popularly known as 'Lokmanya' and started the newspapers 'Kesari' and 'Mahratta'?", "o": ["Gopal Krishna Gokhale", "Bal Gangadhar Tilak", "Bipin Chandra Pal", "Aurobindo Ghosh"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the first editor of the English newspaper 'Bande Mataram' started in 1906?", "o": ["Bipin Chandra Pal", "Aurobindo Ghosh", "Barindra Kumar Ghosh", "Bhupendranath Dutt"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Where was the All-India Muslim League founded in December 1906?", "o": ["Aligarh", "Dacca (Dhaka)", "Lahore", "Lucknow"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who among the following was NOT a founder of the All-India Muslim League in 1906?", "o": ["Nawab Salimullah", "Aga Khan III", "Mohsin-ul-Mulk", "Muhammad Ali Jinnah"], "a": 3}, {"s": "Modern History (Group 1 & 2)", "q": "Which Act introduced separate electorates for Muslims in British India?", "o": ["Indian Councils Act 1892", "Indian Councils Act 1909 (Morley-Minto Reforms)", "Government of India Act 1919", "Government of India Act 1935"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the first Indian to be appointed to the Viceroy's Executive Council under the 1909 Act?", "o": ["Dadabhai Naoroji", "Satyendra Prasanna Sinha", "Tej Bahadur Sapru", "C. Sankaran Nair"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "In which year was the Partition of Bengal annulled and the capital shifted from Calcutta to Delhi?", "o": ["1909", "1911", "1912", "1914"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who led the famous 'Vandemataram Movement' tour across coastal Andhra in 1907?", "o": ["Bal Gangadhar Tilak", "Bipin Chandra Pal", "Lala Lajpat Rai", "Aurobindo Ghosh"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who translated Bipin Chandra Pal's speeches into Telugu during his 1907 Andhra tour?", "o": ["Kandukuri Veeresalingam", "Chilakamarti Lakshminarasimham", "Mutnuri Krishna Rao", "Konda Venkatappayya"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "The famous 'Kotappakonda Incident' (1909) during the Vandemataram Movement in Andhra is associated with:", "o": ["Chinnapa Reddy", "Alluri Sitarama Raju", "Duggirala Gopalakrishnayya", "Kanneganti Hanumanthu"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Where was the 'National College' established in Andhra during the Swadeshi Movement in 1910?", "o": ["Rajahmundry", "Machilipatnam (Bandar)", "Vijayawada", "Guntur"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the principal figure behind the establishment of Andhra Jateeya Kalasala at Machilipatnam?", "o": ["Kopalle Hanumantha Rao", "Tanguturi Prakasam", "Pattabhi Sitaramayya", "Nyapati Subba Rao"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "The 'Rajahmundry College Incident' (1907) involved a confrontation between Principal Mark Hunter and which student leader?", "o": ["Gadicherla Harisarvottama Rao", "Unnava Lakshminarayana", "Bhogaraju Pattabhi Sitaramayya", "Ayyadevara Kaleswara Rao"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the first Telugu nationalist to be imprisoned for sedition during the Vandemataram Movement for writing 'Swarajya' articles?", "o": ["Mutnuri Krishna Rao", "Gadicherla Harisarvottama Rao", "Konda Venkatappayya", "Kasinadhuni Nageswara Rao"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which nationalist Telugu weekly was edited by Mutnuri Krishna Rao from Machilipatnam?", "o": ["Andhra Patrika", "Krishna Patrika", "Swarajya", "Vivekavardhini"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who started the 'Andhra Patrika' as a weekly in Bombay in 1908 and later moved it to Madras?", "o": ["Mutnuri Krishna Rao", "Kasinadhuni Nageswara Rao", "Tanguturi Prakasam", "Gadicherla Harisarvottama Rao"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Where was the first session of the 'Andhra Mahasabha' held in May 1913?", "o": ["Vijayawada", "Bapatla", "Guntur", "Nellore"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who presided over the first Andhra Mahasabha session at Bapatla in 1913?", "o": ["Konda Venkatappayya", "B.N. Sarma", "Nyapati Subba Rao", "Mocherla Ramachandra Rao"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Where was the Ghadar Party founded in 1913?", "o": ["London", "San Francisco", "Berlin", "Tokyo"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who were the key founders of the Ghadar Movement in North America?", "o": ["Lala Hardayal and Sohan Singh Bhakna", "Madam Cama and Shyamji Krishna Varma", "Rash Behari Bose and Sachindra Sanyal", "M.N. Roy and Virendranath Chattopadhyaya"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who unfurled the first version of the Indian National Flag at the International Socialist Congress in Stuttgart (1907)?", "o": ["Annie Besant", "Bhikaiji Cama", "Sarojini Naidu", "Sarala Devi Chaudhurani"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "The 'Komagata Maru' incident of 1914 involved a Japanese steamship carrying Indian immigrants to:", "o": ["USA", "Canada", "Australia", "South Africa"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded the 'India House' in London in 1905?", "o": ["V.D. Savarkar", "Shyamji Krishna Varma", "Madan Lal Dhingra", "Lala Hardayal"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded 'Abhinav Bharat', a secret revolutionary society in 1904?", "o": ["Barindra Kumar Ghosh", "Vinayak Damodar Savarkar", "Khudiram Bose", "Chandrashekhar Azad"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who threw a bomb at the carriage of Magistrate Kingsford in Muzaffarpur in 1908?", "o": ["Bhagat Singh and Batukeshwar Dutt", "Khudiram Bose and Prafulla Chaki", "Madan Lal Dhingra", "Anant Kanhere"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who launched the Home Rule League in April 1916 at Belgaum?", "o": ["Annie Besant", "Bal Gangadhar Tilak", "G.S. Khaparde", "Joseph Baptista"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Where did Annie Besant launch her All-India Home Rule League in September 1916?", "o": ["Bombay", "Adyar (Madras)", "Calcutta", "Pune"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which two newspapers were started by Annie Besant to propagate the Home Rule Movement?", "o": ["New India and Commonweal", "Kesari and Mahratta", "Young India and Harijan", "The Hindu and Swadesamitran"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who led the Home Rule League branch in Andhra Pradesh?", "o": ["Gadicherla Harisarvottama Rao", "Konda Venkatappayya", "Tanguturi Prakasam", "Duggirala Gopalakrishnayya"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Where did Annie Besant establish the famous 'Theosophical College' in Andhra in 1915?", "o": ["Tirupati", "Madanapalle", "Rajahmundry", "Anantapur"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who translated the Indian National Anthem 'Jana Gana Mana' into English as 'The Morning Song of India' at Madanapalle in 1919?", "o": ["Annie Besant", "Rabindranath Tagore", "Sarojini Naidu", "James Cousins"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "The historic 'Lucknow Pact' of 1916 was signed between:", "o": ["Moderates and Extremists only", "Indian National Congress and All-India Muslim League", "INC and the British Government", "Home Rule League and Ghadar Party"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who presided over the 1916 Lucknow session of the Indian National Congress?", "o": ["Annie Besant", "Ambica Charan Mazumdar", "Bal Gangadhar Tilak", "Madan Mohan Malaviya"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the first woman President of the Indian National Congress (Calcutta, 1917)?", "o": ["Sarojini Naidu", "Annie Besant", "Nellie Sengupta", "Vijaya Lakshmi Pandit"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which British Secretary of State made the historic 'August Declaration' of 1917 promising responsible government?", "o": ["Lord Morley", "Edwin Montagu", "Lord Chelmsford", "Lord Birkenhead"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded the 'Indian Association' in Calcutta in 1876, a precursor to the INC?", "o": ["Raja Ram Mohan Roy", "Surendranath Banerjee and Ananda Mohan Bose", "Sisir Kumar Ghosh", "W.C. Bonnerjee"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded the 'Madras Mahajana Sabha' in 1884?", "o": ["M. Veeraraghavachariar, G. Subramania Iyer, and P. Ananda Charlu", "C. Rajagopalachari and S. Satyamurti", "T.M. Nair and P. Tyagaraya Chetty", "Kandukuri Veeresalingam and Nyapati Subba Rao"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who among the following was one of the Telugu founders of the Madras Mahajana Sabha and presided over the 1891 Nagpur INC session?", "o": ["P. Ananda Charlu", "Nyapati Subba Rao", "B.N. Sarma", "Konda Venkatappayya"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded the 'Poona Sarvajanik Sabha' in 1870?", "o": ["Bal Gangadhar Tilak", "M.G. Ranade and G.V. Joshi", "Jyotirao Phule", "G.K. Gokhale"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "The 'Ilbert Bill Controversy' (1883) occurred during the viceroyalty of:", "o": ["Lord Lytton", "Lord Ripon", "Lord Curzon", "Lord Mayo"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which Act passed by Lord Lytton in 1878 gagged Indian-language newspapers?", "o": ["Indian Press Act", "Vernacular Press Act", "Official Secrets Act", "Seditious Meetings Act"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who repealed the Vernacular Press Act in 1882?", "o": ["Lord Dufferin", "Lord Ripon", "Lord Lansdowne", "Lord Elgin"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded the 'National Council of Education' in August 1906 during the Swadeshi Movement?", "o": ["Satish Chandra Mukherjee", "Rabindranath Tagore", "Rash Behari Ghosh", "Aurobindo Ghosh"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who painted the iconic image of 'Bharat Mata' during the Swadeshi Movement in 1905?", "o": ["Raja Ravi Varma", "Abanindranath Tagore", "Nandalal Bose", "Jamini Roy"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "In which movement was the slogan 'Swaraj is my birthright and I shall have it' popularized by Tilak?", "o": ["1857 Revolt", "Swadeshi and Home Rule Movements", "Quit India Movement", "Civil Disobedience Movement"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who called the Indian National Congress a 'microscopic minority' of the people?", "o": ["Lord Curzon", "Lord Dufferin", "Lord Minto", "Sir Syed Ahmed Khan"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who founded the 'East India Association' in London in 1866?", "o": ["Surendranath Banerjee", "Dadabhai Naoroji", "Pherozeshah Mehta", "Badruddin Tyabji"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which leader was known as the 'Lion of Bombay' and founded the Bombay Presidency Association (1885)?", "o": ["Dadabhai Naoroji", "Pherozeshah Mehta", "K.T. Telang", "Dinshaw Wacha"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "The 'Alipore Bomb Conspiracy Case' (1908) involved the trial of:", "o": ["Bhagat Singh", "Aurobindo Ghosh and Barindra Kumar Ghosh", "V.D. Savarkar", "Surya Sen"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who defended Aurobindo Ghosh brilliantly in the Alipore Bomb Case?", "o": ["Motilal Nehru", "Chittaranjan Das (C.R. Das)", "Tej Bahadur Sapru", "Bhulabhai Desai"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who threw a bomb at Viceroy Lord Hardinge in Delhi in December 1912?", "o": ["Rash Behari Bose", "Bhagat Singh", "Subhas Chandra Bose", "Khudiram Bose"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "The 'Silk Letter Conspiracy' (Reshmi Rumal Movement) during World War I was led by:", "o": ["Ubaidullah Sindhi and Mahmud Hasan", "Maulana Abul Kalam Azad", "Muhammad Ali and Shaukat Ali", "Khan Abdul Ghaffar Khan"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the founder of the 'Anushilan Samiti' in Calcutta in 1902?", "o": ["Pramathanath Mitra", "Surya Sen", "Subhas Chandra Bose", "Khudiram Bose"], "a": 0}, {"s": "Modern History (Group 1 & 2)", "q": "Which Moderate leader presided over the 1905 Banaras session of the INC that supported the Swadeshi Movement in Bengal?", "o": ["Dadabhai Naoroji", "Gopal Krishna Gokhale", "Surendranath Banerjee", "Madan Mohan Malaviya"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who said 'The Congress is tottering to its fall, and one of my great ambitions while in India is to assist it to a peaceful demise'?", "o": ["Lord Dufferin", "Lord Curzon", "Lord Lytton", "Winston Churchill"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who organized the 'Ganapati Festival' (1893) and 'Shivaji Festival' (1895) to foster nationalist spirit?", "o": ["M.G. Ranade", "Bal Gangadhar Tilak", "V.D. Savarkar", "G.K. Gokhale"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which movement in Andhra Pradesh demanded a separate Telugu-speaking province starting around 1911\u20131913?", "o": ["Vandemataram Movement", "Andhra Movement (Andhra Mahasabha)", "Rampa Rebellion", "Palnad Satyagraha"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who authored the book 'History of the Indian National Congress'?", "o": ["R.C. Majumdar", "Bhogaraju Pattabhi Sitaramayya", "Bipan Chandra", "Tara Chand"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Who was the first Indian to pass the Indian Civil Service (ICS) examination in 1863?", "o": ["Surendranath Banerjee", "Satyendranath Tagore", "R.C. Dutt", "Subhas Chandra Bose"], "a": 1}, {"s": "Modern History (Group 1 & 2)", "q": "Which resolution was NOT among the four famous resolutions passed at the 1906 Calcutta INC session?", "o": ["Swaraj", "Swadeshi", "Boycott", "Complete Independence (Purna Swaraj)"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a photograph, Ravi said, 'He is the son of the only son of my grandfather.' How is the boy in the photograph related to Ravi?", "o": ["Brother", "Cousin", "Uncle", "Father"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Introducing a woman, a man said, 'Her mother is the only daughter of my mother-in-law.' How is the man related to the woman?", "o": ["Father", "Brother", "Husband", "Uncle"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a man on the stage, Rita said, 'He is the brother of the daughter of the wife of my husband.' How is the man on the stage related to Rita?", "o": ["Son", "Husband", "Cousin", "Nephew"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A is B's sister. C is B's mother. D is C's father. E is D's mother. Then, how is A related to D?", "o": ["Grandmother", "Granddaughter", "Daughter", "Grandfather"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "If A + B means A is the mother of B; A - B means A is the brother of B; A % B means A is the father of B and A x B means A is the sister of B, which of the following shows that P is the maternal uncle of Q?", "o": ["Q - N + M x P", "P + S x N - Q", "P - M + N x Q", "Q - S % P"], "a": 2}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a lady, Arun said, 'The son of her only brother is the brother of my wife.' How is the lady related to Arun?", "o": ["Mother's sister", "Grandmother", "Mother-in-law", "Sister of father-in-law"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "P is the brother of Q and R. S is R's mother. T is P's father. Which of the following statements cannot be definitely true?", "o": ["T is Q's father", "S is P's mother", "P is S's son", "Q is T's son"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a person, Deepak said, 'His only brother is the father of my daughter's father.' How is the person related to Deepak?", "o": ["Father", "Grandfather", "Uncle", "Brother-in-law"], "a": 2}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "If X is the brother of the son of Y's son, how is X related to Y?", "o": ["Son", "Brother", "Cousin", "Grandson"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Anil introduces Rohit as the son of the only brother of his father's wife. How is Rohit related to Anil?", "o": ["Cousin", "Son", "Uncle", "Brother"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing towards a girl, Anurag says, 'This girl is the daughter of only a child of my father.' What is the relation of Anurag's wife to that girl?", "o": ["Daughter", "Mother", "Aunt", "Sister"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A man said to a lady, 'Your mother's husband's sister is my aunt.' How is the lady related to the man?", "o": ["Daughter", "Granddaughter", "Mother", "Sister"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "If A $ B means A is the brother of B; A @ B means A is the wife of B; A # B means A is the daughter of B and A * B means A is the father of B, which of the following indicates that U is the father-in-law of P?", "o": ["P @ Q $ T # U * W", "P @ W $ Q * T # U", "P @ Q $ W * T # U", "P @ Q $ T # W * U"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Looking at a portrait of a man, Harsh said, 'His mother is the wife of my father's son. Brothers and sisters I have none.' At whose portrait was Harsh looking?", "o": ["His son", "His cousin", "His uncle", "His nephew"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A and B are brothers. C and D are sisters. A's son is D's brother. How is B related to C?", "o": ["Father", "Brother", "Grandfather", "Uncle"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a man, a woman said, 'His mother is the only daughter of my mother.' How is the woman related to the man?", "o": ["Mother", "Daughter", "Sister", "Grandmother"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "M is the son of P. Q is the granddaughter of O who is the husband of P. How is M related to O?", "o": ["Son", "Daughter", "Mother", "Father"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "X and Y are brothers. R is the father of Y. S is the brother of T and maternal uncle of X. What is T to R?", "o": ["Mother", "Wife", "Sister", "Brother"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A is the father of C and D is the son of B. E is the brother of A. If C is the sister of D, how is B related to E?", "o": ["Daughter", "Brother-in-law", "Husband", "Sister-in-law"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Q is the brother of R; P is the sister of Q; T is the brother of S; S is the daughter of R. Who are the cousins of Q?", "o": ["R and P", "P and T", "Q and T", "None of these (S and T are niece/nephew)"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to Kapil, Shilpa said, 'His mother's brother is the father of my son Ashish.' How is Kapil related to Shilpa?", "o": ["Sister-in-law", "Nephew", "Niece", "Aunt"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Showing the man receiving the prize, Saroj said, 'He is the brother of my uncle's daughter.' Who is the man to Saroj?", "o": ["Son", "Brother-in-law", "Nephew", "Cousin"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "If P $ Q means P is the father of Q; P # Q means P is the mother of Q; P * Q means P is the sister of Q, then how is Q related to N in N # L $ P * Q?", "o": ["Grandson", "Granddaughter", "Nephew", "Data inadequate"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a girl in the photograph, Amar said, 'Her mother's brother is the only son of my mother's father.' How is the girl's mother related to Amar?", "o": ["Mother", "Sister", "Aunt", "Mother or Aunt"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A girl introduced a boy as the son of the daughter of the father of her uncle. The boy is girl's:", "o": ["Brother", "Son", "Uncle", "Son-in-law"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "If A is the brother of B; B is the sister of C; and C is the father of D, how D is related to A?", "o": ["Brother", "Sister", "Nephew or Niece", "Cannot be determined"], "a": 2}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a gentleman, Deepak said, 'His only brother is the father of my daughter's father.' How is the gentleman related to Deepak?", "o": ["Grandfather", "Father", "Brother-in-law", "Uncle"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Rita told Mani, 'The girl I met yesterday at the beach was the youngest daughter of the brother-in-law of my friend's mother.' How is the girl related to Rita's friend?", "o": ["Cousin", "Daughter", "Niece", "Friend"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A woman going with a boy is asked by another woman about the relationship between them. The woman replied, 'My maternal uncle and the uncle of his maternal uncle is the same.' How is the lady related with that boy?", "o": ["Grandmother and Grandson", "Mother and Son", "Aunt and Nephew", "Cousins"], "a": 2}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A family has a man, his wife, their four sons and their wives. The family of every son also has 3 sons and one daughter. Find out the total number of male members in the whole family.", "o": ["4", "8", "12", "17"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "If 'A x B' means 'A is father of B'; 'A + B' means 'A is daughter of B'; 'A / B' means 'A is son of B', what will come in place of (?) to establish that P is son-in-law of S in: P x Q + R ? S", "o": ["+", "x", "/", "-"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Pointing to a man in a photograph, a woman said, 'His brother's father is the only son of my grandfather.' How is the woman related to the man in the photograph?", "o": ["Mother", "Aunt", "Sister", "Daughter"], "a": 2}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "B5D means B is the father of D. B9D means B is the sister of D. B4D means B is the brother of D. B3D means B is the wife of D. Which of the following means F is the mother of K?", "o": ["F3M5K", "F5M3K", "F9M4N3K", "F3M5N3K"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A is the mother of B. B is the sister of C. D is the son of C. E is the brother of D. F is the mother of E. G is the granddaughter of A. H has only two children B and C. How is F related to H?", "o": ["Son-in-law", "Daughter-in-law", "Father-in-law", "Granddaughter"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Introducing a boy, a girl said, 'He is the son of the daughter of the father of my uncle.' How is the boy related to the girl?", "o": ["Brother", "Nephew", "Uncle", "Son-in-law"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Kalyani is mother-in-law of Veena who is sister-in-law of Ashok. Dheeraj is father of Sudeep, the only brother of Ashok. How is Kalyani related to Ashok?", "o": ["Mother-in-law", "Aunt", "Wife", "Mother"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "P is the father of T. T is the daughter of M. M is the daughter of K. What is P to K?", "o": ["Father", "Father-in-law", "Brother", "Son-in-law"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "A and B are married couple. X and Y are brothers. X is the brother of A. How is Y related to B?", "o": ["Brother-in-law", "Brother", "Cousin", "None of these"], "a": 0}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Deepak has a brother Anil. Deepak is the son of Prem. Bimal is Prem's father. In terms of relationship, what is Anil of Bimal?", "o": ["Son", "Grandson", "Brother", "Grandfather"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "B is the husband of P. Q is the only grandson of E, who is wife of D and mother-in-law of P. How is B related to D?", "o": ["Nephew", "Cousin", "Son-in-law", "Son"], "a": 3}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Find the odd one out in the series: 3, 5, 11, 14, 17, 21", "o": ["21", "17", "14", "3"], "a": 2}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Look at this series: 7, 10, 8, 11, 9, 12, ... What number should come next?", "o": ["7", "10", "12", "13"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "If 'MISTAKE' is coded as 9765412 and 'NAKED' is coded as 84123, how is 'ASSIST' coded?", "o": ["166762", "466765", "488976", "435985"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Statement: All mangoes are golden in colour. No golden-coloured things are cheap. Conclusion I: All mangoes are cheap. Conclusion II: Golden-coloured mangoes are not cheap.", "o": ["Only conclusion I follows", "Only conclusion II follows", "Either I or II follows", "Both I and II follow"], "a": 1}, {"s": "Mental Ability & Reasoning (Group 1 & 2)", "q": "Five friends P, Q, R, S and T are sitting in a row facing North. S is between T and Q, and Q is to the immediate left of R. P is to the immediate left of T. Who is in the middle?", "o": ["S", "T", "Q", "R"], "a": 0}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "As a Sub-Collector, you receive verified intelligence that an illegal sand-mining mafia is operating at night near a river bridge, threatening its structural safety. Your immediate step should be:", "o": ["Wait for a formal written complaint from the Roads & Buildings department", "Coordinate a surprise joint raid with Police and Mines officials to seize machinery and register FIRs", "Issue a public notice in newspapers warning against sand mining", "Transfer the complaint to the village revenue assistant"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During a severe heatwave, drinking water tankers sent to a drought-hit mandal are being diverted by local contractors for commercial construction. As the District Officer, you should:", "o": ["Cancel all tanker supplies until the issue is investigated", "Attach GPS tracking and village-level vigilance committees to every tanker and blacklist violating contractors", "Ask villagers to arrange their own water transport", "Increase the budget allocation to the same contractors"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A newly joined junior officer under your supervision is technically brilliant but frequently loses temper with elderly citizens visiting the office. How should you handle this?", "o": ["Publicly reprimand the officer in front of visitors", "Counsel the officer privately on public service empathy and conduct regular review of citizen feedback", "Ignore the behavior as long as file disposal is fast", "Immediately recommend suspension"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "While verifying beneficiaries for a state housing scheme, you find that a close relative of a local political leader is listed despite owning a multi-story house, while a deserving tribal family was excluded. You should:", "o": ["Approve both to maintain peace", "Remove the ineligible applicant based on documented verification and include the eligible tribal family", "Seek informal approval from the political leader first", "Postpone the entire beneficiary list indefinitely"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "In ethical governance, 'Conflict of Interest' primarily occurs when:", "o": ["Two government departments disagree on policy implementation", "A public official's private financial or personal interests could improperly influence their official duties", "Citizens protest against a new infrastructure project", "An officer is transferred before completing tenure"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You are heading a disaster relief camp where rumors spread that stored food packets are expired, causing panic among evacuees. What is the most effective administrative response?", "o": ["Lock the food warehouse to prevent unrest", "Publicly inspect the manufacturing/expiry dates in front of evacuee representatives and consume a sample yourself to build trust", "Deploy police to disperse the crowd forcefully", "Stop food distribution for 24 hours"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which leadership style is most effective when a cross-departmental team must execute an urgent vaccination drive within 72 hours?", "o": ["Laissez-faire (hands-off) leadership", "Directive and task-oriented leadership with clear role delegation and real-time monitoring", "Purely consensus-based leadership requiring daily voting", "Bureaucratic leadership focused only on paperwork"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A citizen files an RTI application seeking details of road repair expenditure in their ward, and a subordinate suggests delaying the reply because the contractor did substandard work. You should:", "o": ["Accept the subordinate's advice to protect the department's image", "Provide accurate, complete records within the statutory 30-day RTI timeline and initiate a quality audit of the contractor", "Reject the RTI citing third-party commercial confidentiality", "Ask the applicant to withdraw the RTI"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Emotional Intelligence in public administration helps a civil servant primarily to:", "o": ["Avoid making difficult policy decisions", "Manage personal stress, understand citizens' perspectives, and resolve conflicts calmly", "Favor emotionally distressed applicants over rules", "Delegate all public interactions to subordinates"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During an election duty assignment, a candidate offers you an expensive gift hamper as a 'courtesy gesture'. Your action should be:", "o": ["Accept it politely so as not to offend", "Firmly decline the gift and report the incident in the official election observer log", "Accept it and donate it to a local charity", "Keep it in the office until elections are over"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When implementing a digital land-records portal in a rural mandal with low digital literacy, what ensures inclusive service delivery?", "o": ["Shutting down all physical helpdesks immediately", "Setting up assisted MeeSeva/village secretariat helpdesks alongside the online portal during transition", "Making smartphone ownership mandatory for all farmers", "Delaying digitization by five years"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "What does 'Accountability' in public service require beyond merely following orders?", "o": ["Blaming subordinates when policies fail", "Answering for both the legality of actions and the measurable outcomes delivered to citizens", "Avoiding any initiative that carries risk", "Keeping all administrative decisions confidential"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A factory in your jurisdiction is a major local employer but is discharging untreated chemical effluents into an irrigation canal. As an administrator, you should:", "o": ["Ignore the pollution to protect local jobs", "Enforce Pollution Control Board norms, issue an immediate closure/remediation order, and mandate effluent treatment", "Fine the factory a nominal amount and allow discharge to continue", "Ask farmers to stop using canal water"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "In decision-making under uncertainty, 'Satisficing' refers to:", "o": ["Delaying a decision until 100% information is available", "Choosing the first workable option that meets minimum acceptable criteria within time constraints", "Following only past precedents without analysis", "Maximizing personal benefit"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which principle of the Nolan Committee (Standards in Public Life) requires holders of public office to take decisions solely in terms of the public interest?", "o": ["Selflessness", "Openness", "Leadership", "Objectivity"], "a": 0}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You notice that female enrollment in secondary schools in your division drops sharply after Class 8 due to lack of safe transport and sanitation. The best systemic intervention is:", "o": ["Issuing warnings to parents", "Coordinating with Education, Transport, and Panchayati Raj departments to provide girls' toilets and dedicated school bus passes", "Lowering passing marks for girls", "Closing remote schools"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When handling a peaceful protest by farmers demanding crop-loss compensation, the officer on duty should:", "o": ["Impose Section 144 immediately without dialogue", "Engage respectfully with farmer leaders, receive their memorandum, and explain the exact timeline of crop-loss assessment", "Promise compensation amounts beyond government rules to disperse them", "Refuse to meet the protesters"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Integrity in civil service is best defined as:", "o": ["Being honest only when under audit supervision", "Consistently upholding moral and ethical principles even when no one is watching", "Following popular opinion over constitutional law", "Prioritizing departmental loyalty over truth"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "If an urgent cyclone warning is issued for coastal villages at midnight, which communication strategy is most reliable?", "o": ["Posting a single PDF notice on the district website", "Using multi-channel alerts: sirens, village volunteers, loudspeakers, SMS, and local radio simultaneously", "Sending emails to Mandal Tahsildars to read the next morning", "Waiting for sunrise to begin evacuation"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A senior officer gives you a verbal instruction to bypass tender norms for an urgent purchase that is not an emergency. You should:", "o": ["Follow the verbal order without question", "Politely request the instruction in writing while noting the statutory financial rules", "Refuse rudely in front of staff", "Execute the purchase and hide the file"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Empathy differs from sympathy in public administration because empathy involves:", "o": ["Feeling sorry for citizens without taking action", "Understanding citizens' lived problems objectively and designing effective institutional solutions", "Breaking rules for anyone who cries", "Treating all citizens identically regardless of disability"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which cognitive bias causes an administrator to rely too heavily on the first piece of information received during an inquiry?", "o": ["Confirmation bias", "Anchoring bias", "Hindsight bias", "Self-serving bias"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "To reduce corruption in issuing caste and income certificates, the most effective structural reform is:", "o": ["Increasing the penalty on applicants", "Time-bound online faceless processing with auto-escalation if delayed beyond SLA", "Requiring three physical interviews per applicant", "Centralizing all approvals at the state capital"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During a communal tension situation, social media is flooded with doctored videos. Your immediate priority as District Magistrate is:", "o": ["Shutting down electricity across the district", "Issuing verified fact-checks through official handles, engaging peace committees, and requesting platforms to take down fake content", "Ignoring social media as informal", "Arresting anyone who shares news"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "What is the core objective of a 'Citizen's Charter' in government offices?", "o": ["To list disciplinary punishments for citizens", "To state clear service standards, timelines, and grievance redressal mechanisms for public services", "To replace statutory laws", "To advertise political achievements"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When delegating a complex project to a team, a good administrator must:", "o": ["Delegate responsibility without giving any authority", "Clearly define objectives, grant matching authority, and set periodic review milestones", "Micromanage every minor step daily", "Take all credit if it succeeds and blame the team if it fails"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A whistleblower in your office reports fund misappropriation in a rural employment scheme. Your first duty is to:", "o": ["Reveal the whistleblower's identity to the accused officer", "Protect the whistleblower's confidentiality and initiate an independent audit of the records", "Dismiss the report unless signed by ten people", "Transfer the whistleblower to a remote post"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "In administrative psychology, 'Burnout' among field officers during prolonged crisis duty is best prevented by:", "o": ["Continuous 18-hour shifts without breaks", "Structured shift rotations, peer support, and clear prioritization of critical tasks", "Threatening disciplinary action for fatigue", "Canceling all leave for six months"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Objectivity in public administration means:", "o": ["Making decisions based on personal intuition", "Basing decisions on merit, verifiable facts, and established criteria free from prejudice", "Always agreeing with majority opinion", "Avoiding written records"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When evaluating two competing locations for a Primary Health Centre (PHC), which criterion aligns best with equity and public welfare?", "o": ["Proximity to the local MLA's residence", "Accessibility for underserved, remote habitations with the highest disease burden and zero existing health facilities", "Availability of commercial shops nearby", "Lowest land-clearing effort regardless of population"], "a": 1}];
+  let timeLeft = 150 * 60;
+  let timerInterval;
+  let studentName = "";
+  let reportSummary = "";
+  let latestResults = [];
+
+  function startExam() {
+    const input = document.getElementById("student-name").value.trim();
+    if (!input) { alert("Please enter your full name before starting the exam."); return; }
+    studentName = input;
+    document.getElementById("display-name").innerText = "Student: " + studentName;
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+    renderQuestions();
+    renderPalette();
+    timerInterval = setInterval(updateTimer, 1000);
+    window.scrollTo(0, 0);
+  }
+
+  function renderPalette() {
+    const grid = document.getElementById("palette-grid");
+    grid.innerHTML = questions.map((_, idx) => `<div class="p-btn" id="pbtn-${idx}" onclick="document.getElementById('qcard-${idx}').scrollIntoView()">${idx + 1}</div>`).join("");
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questions-container");
+    container.innerHTML = questions.map((item, idx) => `
+      <div class="q-card" id="qcard-${idx}">
+        <div class="q-section">Question ${idx + 1} of 150 • ${item.s}</div>
+        <div class="q-text">${item.q}</div>
+        ${item.o.map((opt, oIdx) => `
+          <label class="option">
+            <input type="radio" name="q${idx}" value="${oIdx}" onchange="window.updateProgress(${idx})"> (${String.fromCharCode(65 + oIdx)}) ${opt}
+          </label>
+        `).join("")}
+        <button type="button" class="clear-opt" onclick="window.clearSelection(${idx})">Clear Selection</button>
+      </div>
+    `).join("");
+  }
+
+  window.updateProgress = function(idx) {
+    const pBtn = document.getElementById("pbtn-" + idx);
+    if (pBtn) pBtn.classList.add("answered");
+    let count = 0;
+    for (let i = 0; i < questions.length; i++) {
+      if (document.querySelector(`input[name="q${i}"]:checked`)) count++;
+    }
+    document.getElementById("progress-text").innerText = `Answered: ${count} / 150`;
+  };
+
+  window.clearSelection = function(idx) {
+    const radios = document.querySelectorAll(`input[name="q${idx}"]`);
+    radios.forEach(r => r.checked = false);
+    const pBtn = document.getElementById("pbtn-" + idx);
+    if (pBtn) pBtn.classList.remove("answered");
+    window.updateProgress(idx);
+  };
+
+  function updateTimer() {
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timer-display").innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(true); }
+  }
+
+  function generatePDFKeyBook(scoreVal, correctCount, wrongCount, skipCount) {
+    try {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        document.getElementById("pdf-status").innerText = "PDF library still loading—tap the purple Download PDF button below.";
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 14;
+      const maxLineWidth = pageWidth - margin * 2;
+      let y = 16;
+
+      // Header Banner
+      doc.setFillColor(30, 58, 138);
+      doc.rect(0, 0, pageWidth, 28, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text("APPSC GROUP 1 & GROUP 2 COMBINED EXAM - DAY 3 KEY BOOK", margin, 11);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.text(`Student: ${studentName}  |  Score: ${scoreVal.toFixed(2)} / 150  |  Right: ${correctCount}  |  Wrong: ${wrongCount}  |  Unanswered: ${skipCount}`, margin, 20);
+
+      y = 36;
+      doc.setTextColor(15, 23, 42);
+
+      latestResults.forEach((res) => {
+        const qLines = doc.splitTextToSize(`Q${res.num}. [${res.section}] ${res.question}`, maxLineWidth);
+        const optLines = res.options.map((o, i) => `   (${String.fromCharCode(65 + i)}) ${o}`);
+        const wrappedOpts = optLines.map(line => doc.splitTextToSize(line, maxLineWidth));
+        const ansSummary = `Your Answer: ${res.studentChoice}   |   Correct Answer: (${String.fromCharCode(65 + res.correctIdx)}) ${res.correctText}`;
+        const ansLines = doc.splitTextToSize(ansSummary, maxLineWidth);
+
+        const blockHeight = (qLines.length * 4.8) + wrappedOpts.reduce((acc, l) => acc + l.length * 4.3, 0) + (ansLines.length * 4.8) + 6;
+
+        if (y + blockHeight > pageHeight - 14) {
+          doc.addPage();
+          y = 16;
+        }
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text(qLines, margin, y);
+        y += qLines.length * 4.8;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(51, 65, 85);
+        wrappedOpts.forEach(wOpt => {
+          doc.text(wOpt, margin, y);
+          y += wOpt.length * 4.3;
+        });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        if (res.status === "CORRECT") {
+          doc.setTextColor(22, 163, 74);
+        } else if (res.status === "WRONG") {
+          doc.setTextColor(220, 38, 38);
+        } else {
+          doc.setTextColor(180, 83, 9);
+        }
+        doc.text(ansLines, margin, y + 1);
+        y += (ansLines.length * 4.8) + 4;
+
+        doc.setDrawColor(226, 232, 240);
+        doc.line(margin, y - 2, pageWidth - margin, y - 2);
+      });
+
+      const safeName = studentName.replace(/[^a-zA-Z0-9_-]/g, "_");
+      doc.save(`${safeName}_APPSC_Day3_150Q_KeyBook.pdf`);
+      document.getElementById("pdf-status").innerText = "150-Question Key Book PDF downloaded! (Tap button below to download again)";
+    } catch (err) {
+      document.getElementById("pdf-status").innerText = "Tap the purple button below to download your 150-Question Key Book PDF.";
+    }
+  }
+
+  function submitExam(auto = false) {
+    if (!auto) {
+      const confirmSubmit = confirm("Are you sure you want to submit your 150-question exam?");
+      if (!confirmSubmit) return;
+    }
+    clearInterval(timerInterval);
+
+    let correct = 0, wrong = 0, skip = 0;
+    let wrongDetails = [];
+    let wrongNumbers = [];
+    let unansweredNumbers = [];
+    latestResults = [];
+
+    questions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const qNum = idx + 1;
+      if (!selected) {
+        skip++;
+        unansweredNumbers.push(`Q${qNum}`);
+        latestResults.push({
+          num: qNum,
+          section: item.s,
+          question: item.q,
+          options: item.o,
+          correctIdx: item.a,
+          correctText: item.o[item.a],
+          studentChoice: "Unanswered",
+          status: "SKIPPED"
+        });
+      } else if (parseInt(selected.value) === item.a) {
+        correct++;
+        latestResults.push({
+          num: qNum,
+          section: item.s,
+          question: item.q,
+          options: item.o,
+          correctIdx: item.a,
+          correctText: item.o[item.a],
+          studentChoice: `(${String.fromCharCode(65 + item.a)}) ${item.o[item.a]}`,
+          status: "CORRECT"
+        });
+      } else {
+        wrong++;
+        const chosenIdx = parseInt(selected.value);
+        wrongNumbers.push(`Q${qNum}`);
+        wrongDetails.push({
+          num: qNum,
+          q: item.q,
+          chosen: `(${String.fromCharCode(65 + chosenIdx)}) ${item.o[chosenIdx]}`,
+          right: `(${String.fromCharCode(65 + item.a)}) ${item.o[item.a]}`
+        });
+        latestResults.push({
+          num: qNum,
+          section: item.s,
+          question: item.q,
+          options: item.o,
+          correctIdx: item.a,
+          correctText: item.o[item.a],
+          studentChoice: `(${String.fromCharCode(65 + chosenIdx)}) ${item.o[chosenIdx]}`,
+          status: "WRONG"
+        });
+      }
+    });
+
+    const finalScore = (correct * 1) - (wrong * (1/3));
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    document.getElementById("res-student").innerText = `Candidate: ${studentName}`;
+    document.getElementById("res-score").innerText = `${finalScore.toFixed(2)} / 150`;
+    document.getElementById("res-correct").innerText = correct;
+    document.getElementById("res-wrong").innerText = wrong;
+    document.getElementById("res-skip").innerText = skip;
+
+    const skipBox = document.getElementById("unanswered-summary-box");
+    skipBox.innerHTML = `<strong>Unanswered Questions (${skip}):</strong> ${unansweredNumbers.length ? unansweredNumbers.join(", ") : "None (All 150 attempted)"}`;
+
+    const reviewContainer = document.getElementById("wrong-review-list");
+    if (wrongDetails.length === 0) {
+      reviewContainer.innerHTML = "<p>Outstanding! Zero wrong answers.</p>";
+    } else {
+      reviewContainer.innerHTML = wrongDetails.map(w => `
+        <div class="wrong-item">
+          <strong>Q${w.num}: ${w.q}</strong><br>
+          <span style="color:#dc2626">Student Answer: ${w.chosen}</span><br>
+          <span style="color:#16a34a">Correct Answer: ${w.right}</span>
+        </div>
+      `).join("");
+    }
+
+    reportSummary = `APPSC Day 3 Combined Mock Test Report\nStudent: ${studentName}\nFinal Score: ${finalScore.toFixed(2)} / 150\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${skip}\nWrong Questions: ${wrongNumbers.length ? wrongNumbers.join(", ") : "None"}\nUnanswered Questions: ${unansweredNumbers.length ? unansweredNumbers.join(", ") : "None"}`;
+
+    window.latestMeta = { finalScore, correct, wrong, skip };
+    generatePDFKeyBook(finalScore, correct, wrong, skip);
+  }
+
+  document.getElementById("start-btn").addEventListener("click", startExam);
+  document.getElementById("student-name").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") startExam();
+  });
+  document.getElementById("toggle-palette-btn").addEventListener("click", function() {
+    document.getElementById("palette-box").classList.toggle("hidden");
+  });
+  document.getElementById("submit-btn").addEventListener("click", function() { submitExam(false); });
+  document.getElementById("whatsapp-btn").addEventListener("click", function() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(reportSummary), "_blank");
+  });
+  document.getElementById("pdf-btn").addEventListener("click", function() {
+    if (window.latestMeta) {
+      generatePDFKeyBook(window.latestMeta.finalScore, window.latestMeta.correct, window.latestMeta.wrong, window.latestMeta.skip);
+    }
+  });
+});
+</script>
+</body>
+</html>
