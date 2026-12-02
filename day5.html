@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSC Group 1 & 2 Combined Mock Test - Day 5 (150 Questions)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root { --primary: #1e3a8a; --secondary: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --danger: #dc2626; --success: #16a34a; --warn: #d97706; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; line-height: 1.5; }
+  .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  h1 { color: var(--primary); font-size: 1.45rem; margin-top: 0; }
+  .badge { display: inline-block; background: #dbeafe; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  input[type="text"] { width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin: 10px 0 16px; }
+  button { background: var(--secondary); color: white; border: none; padding: 12px 18px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; }
+  button:hover { background: var(--primary); }
+  .header-bar { position: sticky; top: 0; background: var(--primary); color: white; padding: 12px 16px; border-radius: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; z-index: 100; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .timer { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 6px; }
+  .palette-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 18px; }
+  .palette-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: #334155; display: flex; justify-content: space-between; }
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; max-height: 160px; overflow-y: auto; }
+  .p-btn { padding: 6px 0; font-size: 0.78rem; font-weight: 700; border: 1px solid #cbd5e1; background: white; color: #334155; border-radius: 4px; cursor: pointer; text-align: center; }
+  .p-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; scroll-margin-top: 85px; }
+  .q-section { font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 4px; }
+  .q-text { font-weight: 600; margin-bottom: 12px; white-space: pre-line; }
+  .option { display: block; padding: 10px 12px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+  .option:hover { background: #f1f5f9; }
+  .option input { margin-right: 10px; }
+  .score-box { background: #eff6ff; border: 2px solid var(--secondary); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 20px; }
+  .score-big { font-size: 2.3rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { background: white; padding: 10px; border-radius: 6px; font-size: 0.92rem; }
+  .btn-whatsapp { background: #16a34a; margin-top: 10px; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-pdf { background: #0f172a; margin-top: 10px; }
+  .btn-pdf:hover { background: #334155; }
+  .q-num-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 0.9rem; }
+  .wrong-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 12px; margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div id="start-screen">
+    <span class="badge">APPSC GROUP 1 & GROUP 2 COMBINED • 150 QUESTIONS</span>
+    <h1>Day 5: Ancient India, Syllogisms & Administrative Aptitude</h1>
+    <p><strong>Syllabus Covered:</strong> Indus Valley Civilization, Vedic Age, Buddhism & Jainism, Mauryas, Satavahanas, Guptas, Sangam Age, Pre-historic AP (Q1–75), Syllogisms & Analytical Reasoning (Q76–120), and Group 1 Administrative Aptitude (Q121–150).</p>
+    <ul>
+      <li><strong>Total Questions:</strong> 150 MCQs | <strong>Duration:</strong> 150 Minutes</li>
+      <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+      <li><strong>Instant Key Book:</strong> Full 150-Question Answer Key PDF downloads automatically upon submission</li>
+    </ul>
+    <label for="student-name"><strong>Enter Student Full Name:</strong></label>
+    <input type="text" id="student-name" placeholder="e.g., Sai Kiran">
+    <button type="button" id="start-btn">Start 150-Question Exam</button>
+  </div>
+
+  <div id="exam-screen" class="hidden">
+    <div class="header-bar">
+      <div id="display-name">Candidate</div>
+      <div id="progress-counter">Answered: 0 / 150</div>
+      <div class="timer" id="timer-display">150:00</div>
+    </div>
+    <div class="palette-box">
+      <div class="palette-title">
+        <span>Question Navigation Palette (Tap to Jump)</span>
+        <span>Green = Answered</span>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </div>
+    <div id="questions-container"></div>
+    <button type="button" id="submit-btn">Submit Exam & Download 150Q Key Book PDF</button>
+  </div>
+
+  <div id="result-screen" class="hidden">
+    <div class="score-box">
+      <div id="res-student" style="font-weight:700; font-size:1.15rem;"></div>
+      <div class="score-big" id="res-score">0.00 / 150</div>
+      <div class="stats-grid">
+        <div class="stat" style="color:var(--success)"><strong>Correct:</strong> <span id="res-correct">0</span></div>
+        <div class="stat" style="color:var(--danger)"><strong>Wrong:</strong> <span id="res-wrong">0</span></div>
+        <div class="stat" style="color:var(--warn)"><strong>Unanswered:</strong> <span id="res-skip">0</span></div>
+      </div>
+      <button type="button" class="btn-whatsapp" id="whatsapp-btn">Send Score, Wrong & Unanswered List to Teacher (WhatsApp)</button>
+      <button type="button" class="btn-pdf" id="pdf-btn">Download Full 150-Question Key Book (PDF)</button>
+    </div>
+
+    <div class="q-num-box">
+      <div style="margin-bottom:8px;"><strong style="color:var(--danger)">Wrong Question Numbers:</strong> <span id="wrong-nums-text">None</span></div>
+      <div><strong style="color:var(--warn)">Unanswered Question Numbers:</strong> <span id="skip-nums-text">None</span></div>
+    </div>
+
+    <h3>Detailed Wrong Answer Review</h3>
+    <div id="wrong-review-list"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const questions = [{"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Indus Valley site is famous for its tidal dockyard and bead-making factory?", "o": ["Harappa", "Mohenjo-daro", "Lothal", "Kalibangan"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Great Bath, a prominent public tank lined with bitumen, was excavated at which Harappan site?", "o": ["Mohenjo-daro", "Dholavira", "Rakhigarhi", "Banawali"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Harappan city was uniquely divided into three parts (Citadel, Middle Town, and Lower Town) instead of two?", "o": ["Chanhudaro", "Dholavira", "Surkotada", "Sutkagendor"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Evidence of ploughed field furrows from the Early Harappan phase has been found at:", "o": ["Kalibangan", "Alamgirpur", "Ropar", "Mitathal"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Pashupati seal depicting a horned yogic figure surrounded by animals was discovered at:", "o": ["Harappa", "Mohenjo-daro", "Lothal", "Dholavira"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which metal was completely unknown to the people of the Indus Valley Civilization?", "o": ["Copper", "Bronze", "Iron", "Gold"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The bronze statue of the 'Dancing Girl' crafted using the lost-wax technique was found at:", "o": ["Harappa", "Mohenjo-daro", "Chanhudaro", "Lothal"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Harappan site yielded actual skeletal remains of a horse?", "o": ["Surkotada", "Kalibangan", "Banawali", "Ropar"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Indus Valley script is generally written in which style?", "o": ["Left to right", "Boustrophedon (right to left, then left to right)", "Top to bottom", "Hieroglyphic vertical"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which crop was first cultivated by the Harappans, earning it the Greek name 'Sindon'?", "o": ["Wheat", "Barley", "Cotton", "Rice"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Veda contains the famous 'Purusha Sukta' describing the four-fold Varna system?", "o": ["Rigveda", "Samaveda", "Yajurveda", "Atharvaveda"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The 'Gayatri Mantra' dedicated to solar deity Savitr is found in which Mandala of the Rigveda?", "o": ["First Mandala", "Third Mandala", "Seventh Mandala", "Tenth Mandala"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The 'Battle of Ten Kings' (Dasharajna) mentioned in the Rigveda was fought on the banks of which river?", "o": ["Sindhu", "Parushni (Ravi)", "Vitasta (Jhelum)", "Shutudri (Sutlej)"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Veda is primarily a collection of melodies and chants forming the basis of Indian classical music?", "o": ["Rigveda", "Samaveda", "Yajurveda", "Atharvaveda"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The famous dialogue between Nachiketa and Yama on death and immortality appears in which Upanishad?", "o": ["Brihadaranyaka Upanishad", "Chandogya Upanishad", "Katha Upanishad", "Mundaka Upanishad"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The national motto of India, 'Satyameva Jayate', is taken from which Upanishad?", "o": ["Mandukya Upanishad", "Mundaka Upanishad", "Taittiriya Upanishad", "Isha Upanishad"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "In the Later Vedic period, the term 'Bali' evolved from a voluntary offering into:", "o": ["A mandatory royal tax", "A military rank", "A religious sacrifice", "A village assembly"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The two popular tribal assemblies during the Rigvedic period were:", "o": ["Sabha and Samiti", "Panchayat and Parishad", "Gana and Sangha", "Nigama and Shreni"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Vedic text deals extensively with spells, charms, and folk medicine?", "o": ["Rigveda", "Samaveda", "Yajurveda", "Atharvaveda"], "a": 3}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "During the Rigvedic age, 'Gavishti' was a term used for:", "o": ["Tax collection", "War or search for cows", "Marriage ceremony", "Agricultural ploughing"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Gautama Buddha delivered his first sermon (Dharmachakrapravartana) at:", "o": ["Bodh Gaya", "Sarnath", "Kushinagar", "Lumbini"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Where was the First Buddhist Council held immediately after Buddha's Mahaparinirvana?", "o": ["Vaishali", "Rajagriha", "Pataliputra", "Kundalavana"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "During which Buddhist Council did Buddhism split into Hinayana and Mahayana sects?", "o": ["First Council", "Second Council", "Third Council", "Fourth Council"], "a": 3}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Tripitakas (Sutta, Vinaya, and Abhidhamma) were originally composed in which language?", "o": ["Sanskrit", "Pali", "Prakrit", "Ardhamagadhi"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Buddhist text contains stories of the previous births of Gautama Buddha?", "o": ["Milindapanho", "Jataka Tales", "Dipavamsa", "Lalita Vistara"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who was the 23rd Tirthankara of Jainism, associated with the serpent symbol?", "o": ["Rishabhanatha", "Parshvanatha", "Mahavira", "Neminatha"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Vardhamana Mahavira attained 'Kaivalya' (supreme omniscience) on the banks of which river?", "o": ["Niranjana", "Rijupalika", "Ganga", "Yamuna"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which of the Five Vows (Panchamahavrata) of Jainism was added by Mahavira to the four taught by Parshvanatha?", "o": ["Ahimsa (Non-violence)", "Satya (Truth)", "Asteya (Non-stealing)", "Brahmacharya (Celibacy)"], "a": 3}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The First Jain Council was convened at Pataliputra under the leadership of:", "o": ["Bhadrabahu", "Sthulabhadra", "Devardhi Kshamasramana", "Hemachandra"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Jaina doctrine of 'Syadvada' refers to:", "o": ["Theory of Karma", "Theory of Conditional Predication / Relativity of Knowledge", "Ascetic fasting unto death", "Monastic discipline"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Among the 16 Mahajanapadas, which was the only one located in South India (on the Godavari river)?", "o": ["Avanti", "Asmaka (Assaka)", "Chedi", "Vatsa"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who founded the Mauryan Empire by overthrowing the last Nanda ruler Dhana Nanda?", "o": ["Bindusara", "Chandragupta Maurya", "Ashoka", "Brihadratha"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Megasthenes, the Greek ambassador sent by Seleucus Nicator to Chandragupta Maurya's court, authored:", "o": ["Arthashastra", "Indica", "Periplus of the Erythraean Sea", "Geography"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Rock Edict of Ashoka gives a vivid account of the Kalinga War and his remorse?", "o": ["Rock Edict II", "Rock Edict VII", "Rock Edict XIII", "Rock Edict I"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who deciphered the Brahmi script of Ashokan edicts for the first time in 1837?", "o": ["Alexander Cunningham", "James Prinsep", "William Jones", "John Marshall"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "In Mauryan administration, the officer responsible for collection of revenue was known as:", "o": ["Sannidhata", "Samaharta", "Sitadhyaksha", "Pradeshta"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Ashokan inscription in Andhra Pradesh is notable for containing Minor Rock Edicts I and II?", "o": ["Amaravati", "Erragudi (Yerragudi) in Kurnool", "Nagarjunakonda", "Bhattiprolu"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Sanchi Stupa was originally commissioned in brick by which ruler?", "o": ["Chandragupta Maurya", "Ashoka", "Pushyamitra Shunga", "Kanishka"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who was the last ruler of the Mauryan dynasty, assassinated by his commander Pushyamitra Shunga?", "o": ["Dasharatha", "Samprati", "Brihadratha", "Shalishuka"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Kautilya's 'Arthashastra' divides the state into how many constituent elements (Saptanga theory)?", "o": ["Five", "Six", "Seven", "Eight"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who founded the Satavahana dynasty in the Deccan?", "o": ["Gautamiputra Satakarni", "Simuka", "Hala", "Vashishtiputra Pulumavi"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The 'Nasik Prasasti' eulogizing Gautamiputra Satakarni was composed by his mother:", "o": ["Naganika", "Gautami Balashri", "Prabhavatigupta", "Rudramadevi"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Satavahana king compiled the famous Prakrit anthology 'Gatha Saptashati'?", "o": ["Satakarni I", "Hala", "Yajna Sri Satakarni", "Kuntala Satakarni"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Bhattiprolu casket inscriptions in Andhra Pradesh provide early evidence of which script?", "o": ["Kharosthi", "Dravidi / Southern Brahmi", "Grantha", "Vatteluttu"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Kushana ruler started the Shaka Era in 78 CE?", "o": ["Kujula Kadphises", "Vima Kadphises", "Kanishka", "Huvishka"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Gandhara School of Art flourished under Kushana patronage and blended Indian themes with:", "o": ["Persian styles", "Greco-Roman styles", "Chinese styles", "Egyptian styles"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who was the celebrated Buddhist philosopher associated with Nagarjunakonda (Sriparvata) in Andhra?", "o": ["Vasubandhu", "Acharya Nagarjuna", "Dignaga", "Buddhaghosa"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Gupta ruler assumed the title 'Vikramaditya' after defeating the Western Kshatrapas?", "o": ["Samudragupta", "Chandragupta I", "Chandragupta II", "Kumaragupta I"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Allahabad Pillar Inscription (Prayag Prashasti) describing Samudragupta's conquests was composed by:", "o": ["Kalidasa", "Harishena", "Banabhatta", "Ravikirti"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who was the Chinese Buddhist pilgrim who visited India during the reign of Chandragupta II?", "o": ["Hiuen Tsang", "Fa-Hien (Faxian)", "I-Tsing", "Sung Yun"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Gupta emperor founded the famous Nalanda University?", "o": ["Chandragupta II", "Kumaragupta I", "Skandagupta", "Samudragupta"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Iron Pillar at Mehrauli (Delhi), famous for its rust-resistant metallurgy, belongs to the reign of:", "o": ["Ashoka", "Chandragupta II", "Harshavardhana", "Samudragupta"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who authored the Sanskrit astronomical treatise 'Aryabhatiya' and calculated the value of Pi?", "o": ["Varahamihira", "Aryabhata", "Brahmagupta", "Bhaskara I"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Gupta ruler successfully repelled the fierce invasion of the White Huns (Hephthalites)?", "o": ["Kumaragupta I", "Skandagupta", "Budhagupta", "Vishnugupta"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The 'Navaratnas' (Nine Gems), including Kalidasa and Dhanvantari, adorned the court of:", "o": ["Samudragupta", "Chandragupta II", "Harshavardhana", "Pulakeshin II"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "In the Gupta Empire, gold coins were officially known as:", "o": ["Karshapana", "Dinara", "Rupaka", "Pana"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which famous Gupta-period medical text on Ayurveda was written by Sushruta?", "o": ["Charaka Samhita", "Sushruta Samhita", "Ashtanga Hridaya", "Navanitakam"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Dashavatara Temple at Deogarh, one of the earliest surviving Panchayatan stone temples, belongs to:", "o": ["Mauryan Period", "Gupta Period", "Pallava Period", "Chola Period"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who wrote 'Mrichchhakatika' (The Little Clay Cart), a notable Sanskrit drama of the Gupta age?", "o": ["Kalidasa", "Shudraka", "Vishakhadatta", "Bhasa"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Sangam assemblies of Tamil poets were patronized by which ancient South Indian dynasty?", "o": ["Cholas", "Cheras", "Pandyas", "Pallavas"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The earliest surviving Tamil grammar work from the Sangam period is:", "o": ["Silappadikaram", "Tolkappiyam", "Manimekalai", "Tirukkural"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who authored the famous Sangam epic 'Silappadikaram' (The Tale of an Anklet)?", "o": ["Sattanar", "Ilango Adigal", "Tiruvalluvar", "Kapilar"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "During the Sangam Age, the coastal town of Puhar (Kaveripattinam) was the chief port of the:", "o": ["Cheras", "Cholas", "Pandyas", "Satavahanas"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "In Sangam ecological classification (Tinai), 'Marutam' referred to which landscape?", "o": ["Hilly region", "Pastoral forest", "Fertile agricultural river valleys", "Coastal region"], "a": 2}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Chera ruler is celebrated in Sangam literature for establishing the Pattini cult (worship of Kannagi)?", "o": ["Uthiyan Cheralathan", "Senguttuvan", "Nedunjeliyan", "Karikala"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who was the greatest early Chola king who built the Grand Anicut (Kallanai) across the Kaveri river?", "o": ["Vijayalaya", "Karikala Chola", "Rajaraja I", "Kulottunga I"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The 'Tirukkural', a classic treatise on ethics, polity, and love, was composed by:", "o": ["Ilango Adigal", "Tiruvalluvar", "Avvaiyar", "Nakkirar"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "In Sangam polity, the land tax collected by the king was generally termed:", "o": ["Karai", "Irai", "Ulkhu", "Vari"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Roman historian lamented the drain of Roman gold to South India for spices and muslin?", "o": ["Herodotus", "Pliny the Elder", "Ptolemy", "Strabo"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who defeated Harshavardhana on the banks of the Narmada river, halting his southern expansion?", "o": ["Narasimhavarman I", "Pulakeshin II", "Mahendravarman I", "Vikramaditya I"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The Aihole Inscription praising Pulakeshin II was composed by his court poet:", "o": ["Harishena", "Ravikirti", "Dandin", "Bharavi"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Who authored 'Harshacharita' and 'Kadambari' during the 7th century CE?", "o": ["Harshavardhana", "Banabhatta", "Hiuen Tsang", "Mayura"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "The rock-cut Shore Temple and Pancha Rathas at Mahabalipuram were built by which dynasty?", "o": ["Cholas", "Pallavas", "Chalukyas", "Rashtrakutas"], "a": 1}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which Ikshvaku ruler of Vijayapuri (Nagarjunakonda) performed Vedic Ashvamedha sacrifices while his queens patronized Buddhism?", "o": ["Vashishthiputra Chamtamula", "Mathariputra Virapurushadatta", "Ehuvula Chamtamula", "Rudrapurushadatta"], "a": 0}, {"s": "Ancient India & AP Pre-History (Group 1 & 2)", "q": "Which pre-historic site in Kurnool district of Andhra Pradesh is famous for Upper Paleolithic bone tools and cave shelters?", "o": ["Bhimbetka", "Muchchatla Chintamanu Gavi", "Paiyampalli", "Brahmagiri"], "a": 1}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All pens are books. All books are tables.\nConclusions: I. All pens are tables. II. Some tables are pens.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some cats are dogs. No dog is a lion.\nConclusions: I. Some cats are not lions. II. Some lions are cats.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All apples are bananas. Some bananas are grapes.\nConclusions: I. Some apples are grapes. II. No apple is a grape.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: No car is a bus. All buses are trains.\nConclusions: I. No car is a train. II. Some trains are buses.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 1}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some doctors are teachers. All teachers are engineers.\nConclusions: I. Some doctors are engineers. II. All engineers are teachers.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All rivers are mountains. Some mountains are oceans.\nConclusions: I. Some oceans are rivers. II. All mountains are rivers.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 3}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some keys are locks. Some locks are doors.\nConclusions: I. Some keys are doors. II. No key is a door.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All flowers are trees. No tree is a fruit.\nConclusions: I. No flower is a fruit. II. Some trees are flowers.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All circles are squares. All squares are triangles.\nConclusions: I. All circles are triangles. II. All triangles are circles.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some birds are sparrows. No sparrow is a crow.\nConclusions: I. Some birds are not crows. II. No bird is a crow.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All laptops are computers. Some computers are tablets.\nConclusions: I. Some laptops are tablets. II. Some tablets are computers.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 1}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: No paper is a book. No book is a bag.\nConclusions: I. No paper is a bag. II. Some bags are papers.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All gold is silver. All silver is platinum. No platinum is copper.\nConclusions: I. No gold is copper. II. Some platinum is gold.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some windows are doors. All doors are walls. No wall is a roof.\nConclusions: I. No door is a roof. II. Some windows are not roofs.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Only a few cities are towns. All towns are villages.\nConclusions: I. Some cities are villages. II. All cities are villages.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some phones are chargers. No charger is a cable.\nConclusions: I. Some phones are not cables. II. All phones being cables is a possibility.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All cups are plates. Some plates are spoons. No spoon is a fork.\nConclusions: I. Some plates are not forks. II. Some cups are spoons.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: No rain is water. All water is blue.\nConclusions: I. Some blue is not rain. II. No rain is blue.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All stars are planets. All planets are galaxies.\nConclusions: I. All galaxies are stars. II. Some galaxies are planets.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 1}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some men are singers. All singers are dancers.\nConclusions: I. Some men are dancers. II. No man is a dancer.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All chairs are wood. Some wood is iron.\nConclusions: I. Some chairs are iron. II. Some iron is wood.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 1}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: No tiger is a deer. All lions are tigers.\nConclusions: I. No lion is a deer. II. Some tigers are lions.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some students are players. Some players are athletes.\nConclusions: I. Some students are athletes. II. All athletes are players.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 3}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All rings are bangles. No bangle is a chain.\nConclusions: I. No ring is a chain. II. Some bangles are rings.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some roads are lanes. All lanes are streets.\nConclusions: I. Some roads are streets. II. All streets are lanes.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All mirrors are glass. No glass is plastic.\nConclusions: I. No mirror is plastic. II. Some plastic is mirror.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some clouds are white. All white is bright.\nConclusions: I. Some clouds are bright. II. All bright is white.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All mangoes are fruits. Some fruits are sweet.\nConclusions: I. Some mangoes are sweet. II. All sweet are fruits.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 3}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: No chalk is a duster. Some dusters are boards.\nConclusions: I. Some boards are not chalks. II. No board is a chalk.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All bottles are caps. All caps are boxes.\nConclusions: I. Some boxes are bottles. II. All bottles are boxes.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some ants are bees. No bee is a fly.\nConclusions: I. Some ants are not flies. II. No ant is a fly.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All shirts are trousers. Some trousers are coats.\nConclusions: I. Some shirts are coats. II. No shirt is a coat.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: No bank is an office. All offices are schools.\nConclusions: I. Some schools are not banks. II. No school is a bank.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All lamps are bulbs. All bulbs are lights.\nConclusions: I. Some lights are lamps. II. Some bulbs are lamps.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some hats are caps. Some caps are helmets.\nConclusions: I. Some hats are helmets. II. No hat is a helmet.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All coins are notes. No note is a card.\nConclusions: I. No coin is a card. II. Some notes are coins.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some parks are gardens. All gardens are green.\nConclusions: I. Some parks are green. II. All green are parks.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All boats are ships. No ship is a plane.\nConclusions: I. No boat is a plane. II. Some planes are boats.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some desks are benches. No bench is a stool.\nConclusions: I. Some desks are not stools. II. All stools are desks.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All kings are queens. All queens are emperors.\nConclusions: I. All kings are emperors. II. Some emperors are queens.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some stamps are tickets. All tickets are passes.\nConclusions: I. Some stamps are passes. II. No stamp is a pass.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: No iron is steel. All steel is metal.\nConclusions: I. Some metal is not iron. II. All metal is steel.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All poets are writers. Some writers are artists.\nConclusions: I. Some poets are artists. II. No poet is an artist.", "o": ["Only I follows", "Only II follows", "Either I or II follows", "Neither I nor II follows"], "a": 2}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: Some leaves are roots. All roots are stems.\nConclusions: I. Some leaves are stems. II. All stems are roots.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 0}, {"s": "Syllogisms & Analytical Reasoning (Group 1 & 2)", "q": "Statements: All drums are flutes. No flute is a guitar.\nConclusions: I. No drum is a guitar. II. Some flutes are drums.", "o": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"], "a": 2}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You are heading an archaeological excavation team when local builders pressure you to clear an ancient Buddhist stupa site for a commercial complex. What should you do?", "o": ["Halt excavation quietly to avoid local conflict", "Enforce the Ancient Monuments Act immediately, secure the site with police protection, and report to higher authorities", "Allow construction on half the site as a compromise", "Delay filing the survey report until construction finishes"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During a drought, two neighboring villages clash over water release from a minor irrigation tank. As Mandal Revenue Officer, your best first step is:", "o": ["Shut down the sluice gates permanently", "Convene an urgent joint meeting with village elders and irrigation engineers to establish a transparent rotational water-sharing schedule", "Side with the larger village to prevent protests", "Wait for district court intervention"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "An RTI applicant requests copies of tender evaluation sheets for a rural road project, and a contractor offers you a favour to delay the reply. You should:", "o": ["Delay the reply by 30 days citing staff shortage", "Provide the complete, accurate RTI information within the statutory 30-day deadline and reject the inducement", "Provide partial pages omitting the evaluation scores", "Transfer the RTI to another department unnecessarily"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "While inspecting a government residential school, you notice the midday meal quality is below standard and stock registers are incomplete. What is your immediate action?", "o": ["Warn the warden verbally and leave", "Document the deficiency, arrange immediate hygienic meal supply for students, and initiate formal disciplinary action against the responsible staff", "Close the school hostel for a week", "Ignore it if students have not complained"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A senior officer verbally instructs you to approve a caste certificate for an applicant who lacks valid documentary proof. How do you respond?", "o": ["Approve it immediately to please your senior", "Politely inform the senior that rules require documentary verification and seek written orders while keeping the application pending for proper inquiry", "Reject the application rudely in front of the senior", "Keep the file hidden for six months"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "In public administration, 'empathy' toward marginalized citizens primarily means:", "o": ["Breaking statutory rules for every needy visitor", "Understanding citizens' practical difficulties and proactively guiding them through lawful entitlements without bias", "Giving personal money instead of processing government schemes", "Prioritizing acquaintances over strangers"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You notice a colleague regularly falsifying travel allowance bills by small amounts. What is the most ethical course of action?", "o": ["Ignore it since the amount is small", "Report the discrepancy through proper official audit/vigilance channels with factual records", "Start claiming similar bills yourself", "Confront the colleague angrily in public"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During an epidemic outbreak, rumors spread on social media causing panic buying of medicines. As District Medical & Health Officer, you should:", "o": ["Ban all social media apps", "Issue daily verified press bulletins, ensure adequate stock at government pharmacies, and penalize hoarding", "Remain silent until rumors die down", "Distribute medicines only to VIPs"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When leading a newly formed multi-departmental task force, you observe friction between senior and junior staff. How do you foster teamwork?", "o": ["Assign all credit to senior staff", "Define clear roles, encourage open ideas in review meetings, and recognize contributions fairly based on merit", "Work alone without involving the team", "Transfer the junior staff immediately"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A citizen complains that their online land mutation application has been pending for 45 days without reason. What reflects accountable governance?", "o": ["Tell the citizen to check back next month", "Check the portal status immediately, fix accountability on the delaying official, and ensure time-bound disposal", "Blame server downtime without checking", "Ask the citizen to submit a fresh application"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which leadership style is most effective during a sudden flash flood requiring rapid evacuation?", "o": ["Laissez-faire (delegating everything without supervision)", "Decisive, directive command with clear communication channels and rapid field coordination", "Long consensus-building workshops", "Avoiding field visits until waters recede"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "If a subordinate makes an honest clerical mistake in a draft report that you caught before dispatch, you should:", "o": ["Humiliate the subordinate in front of the entire office", "Point out the error privately, explain how to avoid it, and have it corrected before sending", "Dispatch the wrong report so the subordinate learns a lesson", "Recommend immediate suspension"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Objectivity in civil service decision-making requires that an officer:", "o": ["Relies on intuition and personal beliefs", "Bases decisions strictly on verifiable facts, evidence, and established rules", "Follows the loudest public opinion", "Favors applicants from their home district"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You are overseeing a recruitment exam center where power fails in one hall for 15 minutes during the test. What is the fairest administrative decision?", "o": ["End the exam at the original time for everyone", "Grant an exact 15-minute compensatory time extension to candidates in the affected hall and log the incident officially", "Cancel the entire state exam", "Give 10 grace marks to everyone in that hall"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A local NGO offers free digital literacy training for tribal youth in your division, provided they can display their logo on certificates. You should:", "o": ["Reject the offer outright", "Verify the NGO's credentials, ensure no commercial/political agenda is involved, and formalize a transparent MoU with departmental approval", "Allow them to operate without any oversight", "Demand a personal fee for permission"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When evaluating two competing welfare proposals within a fixed budget, the primary criterion for a public administrator should be:", "o": ["Which proposal gets more media publicity", "Maximizing sustainable social impact and equity for the most vulnerable beneficiaries", "Which proposal is easier to close on paper", "Which contractor is known to the office"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A distraught farmer visits your office complaining about crop loss due to unseasonal hailstorms. What is the right administrative approach?", "o": ["Tell him agriculture is a risky business", "Listen patiently, record his details, and deploy the joint agriculture-revenue team immediately for crop damage enumeration", "Ask him to come after elections", "Promise compensation without checking eligibility rules"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Emotional intelligence in an administrator helps most in:", "o": ["Suppressing all human feelings", "Remaining calm under pressure, resolving conflicts constructively, and communicating clearly during crises", "Avoiding difficult decisions", "Winning personal arguments with subordinates"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "If you discover an error in an order you signed yesterday that unfairly denies a pensioner their arrears, what should you do?", "o": ["Hide the mistake to protect your reputation", "Issue a formal corrigendum immediately to restore the pensioner's rightful arrears", "Wait for the pensioner to file a court case", "Blame the typist in writing"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Transparency in government procurement is best ensured by:", "o": ["Negotiating rates privately over phone", "Using open e-procurement portals with pre-published technical and financial evaluation criteria", "Awarding contracts only to previous vendors", "Keeping tender opening dates confidential"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "While conducting a public grievance camp (Spandana/Praja Darbar), a group shouts slogans accusing the administration of neglect. You should:", "o": ["Walk out of the camp immediately", "Stay composed, invite two representatives to present their written grievances calmly, and assure time-bound verification", "Order immediate arrest of everyone present", "Shout back at the crowd"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Delegation of authority by a senior administrator is successful only when:", "o": ["Responsibility is transferred without giving necessary resources", "Clear tasks, authority, and accountability timelines are assigned alongside periodic monitoring", "The senior officer completely forgets about the task", "Only trivial tasks are delegated"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A whistleblower employee informs you about leakages in fertilizer subsidy distribution. Your first duty is to:", "o": ["Reveal the whistleblower's identity to the accused", "Protect the whistleblower's confidentiality and initiate a discreet, fact-based verification", "Dismiss the complaint without inquiry", "Transfer the whistleblower to a remote post"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "In administrative ethics, a 'conflict of interest' arises when:", "o": ["Two departments disagree on policy", "An official's private financial or family interests could improperly influence their official duties", "A citizen appeals against an order", "An officer works overtime"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "To reduce recurring delays in issuing birth and income certificates at village secretariats, the best systemic reform is:", "o": ["Hiring twice as many clerks without changing rules", "Standardizing checklists, automating online verification, and enforcing strict service-level timelines", "Stopping offline applications completely", "Requiring Collector approval for every certificate"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When reviewing a subordinate's annual performance appraisal, fairness demands:", "o": ["Judging solely on the last week's behavior", "Evaluating objectively against predefined targets across the entire year with constructive feedback", "Giving everyone the exact same rating to avoid conflict", "Rating based on personal friendship"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During forest fire season near tribal habitations, proactive disaster management involves:", "o": ["Waiting until fires reach houses", "Creating fire lines, training local community volunteers, and pre-positioning firefighting equipment", "Evacuating all villages permanently", "Banning forest officials from entering the woods"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Integrity in public office is best defined as:", "o": ["Following rules only when seniors are watching", "Upholding honesty, moral principles, and public interest consistently even under pressure or temptation", "Never taking any risky decision", "Being polite to influential people"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A citizen offers an expensive Diwali gift box at your residence while their land conversion file is pending before you. You should:", "o": ["Accept it as a cultural gesture", "Politely decline and return the gift immediately, and decide the file strictly on merit", "Accept it and decide the file against them to prove honesty", "Ask them to leave it with your security guard"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which quality distinguishes a proactive administrator from a reactive one?", "o": ["Waiting for crises to escalate before acting", "Anticipating potential bottlenecks using data and putting preventive safeguards in place early", "Writing lengthy notes without field action", "Blaming external factors for every delay"], "a": 1}];
+  let timeLeft = 150 * 60;
+  let timerInterval;
+  let studentName = "";
+  let reportSummary = "";
+  let examResults = [];
+  let finalStats = {};
+
+  function startExam() {
+    const input = document.getElementById("student-name").value.trim();
+    if (!input) { alert("Please enter your full name before starting."); return; }
+    studentName = input;
+    document.getElementById("display-name").innerText = "Student: " + studentName;
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+    renderExam();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  function renderExam() {
+    const palette = document.getElementById("palette-grid");
+    const container = document.getElementById("questions-container");
+
+    palette.innerHTML = questions.map((_, idx) =>
+      `<div class="p-btn" id="pbtn-${idx}" onclick="document.getElementById('qcard-${idx}').scrollIntoView({behavior:'smooth'})">${idx + 1}</div>`
+    ).join("");
+
+    container.innerHTML = questions.map((item, idx) => `
+      <div class="q-card" id="qcard-${idx}">
+        <div class="q-section">Q${idx + 1} • ${item.s}</div>
+        <div class="q-text">${item.q}</div>
+        ${item.o.map((opt, oIdx) => `
+          <label class="option">
+            <input type="radio" name="q${idx}" value="${oIdx}" data-qidx="${idx}"> ${String.fromCharCode(65 + oIdx)}) ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    container.addEventListener("change", function(e) {
+      if (e.target && e.target.type === "radio") {
+        const qIdx = e.target.getAttribute("data-qidx");
+        document.getElementById("pbtn-" + qIdx).classList.add("answered");
+        const answeredCount = document.querySelectorAll(".p-btn.answered").length;
+        document.getElementById("progress-counter").innerText = `Answered: ${answeredCount} / ${questions.length}`;
+      }
+    });
+  }
+
+  function updateTimer() {
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timer-display").innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(true); }
+  }
+
+  function submitExam(auto = false) {
+    if (!auto && !confirm("Are you sure you want to submit your 150-question exam?")) return;
+    clearInterval(timerInterval);
+    let correct = 0, wrong = 0, skip = 0;
+    let wrongDetails = [];
+    let wrongNumbers = [];
+    let skipNumbers = [];
+    examResults = [];
+
+    questions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      if (!selected) {
+        skip++;
+        skipNumbers.push(`Q${idx + 1}`);
+        examResults.push({ num: idx + 1, s: item.s, q: item.q, o: item.o, chosenIdx: -1, rightIdx: item.a, status: "Unanswered" });
+      } else {
+        const cIdx = parseInt(selected.value);
+        if (cIdx === item.a) {
+          correct++;
+          examResults.push({ num: idx + 1, s: item.s, q: item.q, o: item.o, chosenIdx: cIdx, rightIdx: item.a, status: "Correct" });
+        } else {
+          wrong++;
+          wrongNumbers.push(`Q${idx + 1}`);
+          wrongDetails.push({ num: idx + 1, q: item.q, chosen: item.o[cIdx], right: item.o[item.a] });
+          examResults.push({ num: idx + 1, s: item.s, q: item.q, o: item.o, chosenIdx: cIdx, rightIdx: item.a, status: "Wrong" });
+        }
+      }
+    });
+
+    const finalScore = (correct * 1) - (wrong * (1/3));
+    finalStats = {
+      score: finalScore.toFixed(2),
+      correct,
+      wrong,
+      skip,
+      wrongList: wrongNumbers.length ? wrongNumbers.join(", ") : "None",
+      skipList: skipNumbers.length ? skipNumbers.join(", ") : "None"
+    };
+
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    document.getElementById("res-student").innerText = `Candidate: ${studentName}`;
+    document.getElementById("res-score").innerText = `${finalStats.score} / ${questions.length}`;
+    document.getElementById("res-correct").innerText = correct;
+    document.getElementById("res-wrong").innerText = wrong;
+    document.getElementById("res-skip").innerText = skip;
+    document.getElementById("wrong-nums-text").innerText = finalStats.wrongList;
+    document.getElementById("skip-nums-text").innerText = finalStats.skipList;
+
+    const reviewContainer = document.getElementById("wrong-review-list");
+    if (wrongDetails.length === 0) {
+      reviewContainer.innerHTML = "<p>Excellent! Zero wrong answers.</p>";
+    } else {
+      reviewContainer.innerHTML = wrongDetails.map(w => `
+        <div class="wrong-item">
+          <strong>Q${w.num}: ${w.q}</strong><br>
+          <span style="color:#dc2626">Student Answer: ${w.chosen}</span><br>
+          <span style="color:#16a34a">Correct Answer: ${w.right}</span>
+        </div>
+      `).join("");
+    }
+
+    reportSummary = `APPSC Day 5 Combined Mock Test (150Q)\nStudent: ${studentName}\nFinal Score: ${finalStats.score} / ${questions.length}\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${skip}\nWrong Questions: ${finalStats.wrongList}\nUnanswered Questions: ${finalStats.skipList}`;
+
+    generateKeyBookPDF();
+  }
+
+  function generateKeyBookPDF() {
+    if (!window.jspdf) {
+      alert("PDF library still loading. Please tap the Download Key Book PDF button in a few seconds.");
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const margin = 14;
+    const maxLineWidth = pageWidth - margin * 2;
+    let y = 18;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(14);
+    doc.text("APPSC Group 1 & 2 Combined Mock Test - Day 5 Key Book", margin, y);
+    y += 7;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.text(`Student: ${studentName} | Score: ${finalStats.score} / 150 (Correct: ${finalStats.correct}, Wrong: ${finalStats.wrong}, Unanswered: ${finalStats.skip})`, margin, y);
+    y += 8;
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 7;
+
+    examResults.forEach((item) => {
+      const qLines = doc.splitTextToSize(`Q${item.num}. ${item.q}`, maxLineWidth);
+      const optTexts = item.o.map((opt, i) => `   ${String.fromCharCode(65 + i)}) ${opt}`);
+      const optLines = doc.splitTextToSize(optTexts.join("\n"), maxLineWidth);
+      const studentAnsText = item.chosenIdx === -1 ? "Not Attempted" : `${String.fromCharCode(65 + item.chosenIdx)}) ${item.o[item.chosenIdx]}`;
+      const rightAnsText = `${String.fromCharCode(65 + item.rightIdx)}) ${item.o[item.rightIdx]}`;
+      const ansLines = doc.splitTextToSize(`Your Answer: ${studentAnsText} [${item.status}] | Correct Answer: ${rightAnsText}`, maxLineWidth);
+
+      const blockHeight = (qLines.length + optLines.length + ansLines.length) * 5 + 8;
+      if (y + blockHeight > 282) {
+        doc.addPage();
+        y = 16;
+      }
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(15, 23, 42);
+      doc.text(qLines, margin, y);
+      y += qLines.length * 5;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.setTextColor(51, 65, 85);
+      doc.text(optLines, margin, y);
+      y += optLines.length * 5;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      if (item.status === "Correct") doc.setTextColor(22, 163, 74);
+      else if (item.status === "Wrong") doc.setTextColor(220, 38, 38);
+      else doc.setTextColor(180, 83, 9);
+      doc.text(ansLines, margin, y);
+      y += ansLines.length * 5 + 4;
+    });
+
+    const safeName = studentName.replace(/[^a-z0-9]/gi, "_");
+    doc.save(`${safeName}_APPSC_Day5_150Q_KeyBook.pdf`);
+  }
+
+  document.getElementById("start-btn").addEventListener("click", startExam);
+  document.getElementById("student-name").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") startExam();
+  });
+  document.getElementById("submit-btn").addEventListener("click", function() { submitExam(false); });
+  document.getElementById("whatsapp-btn").addEventListener("click", function() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(reportSummary), "_blank");
+  });
+  document.getElementById("pdf-btn").addEventListener("click", generateKeyBookPDF);
+});
+</script>
+</body>
+</html>
