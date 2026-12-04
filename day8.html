@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSC Group 1 & 2 Combined Mock Test - Day 8</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root { --primary: #1e3a8a; --secondary: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --danger: #dc2626; --success: #16a34a; --warn: #d97706; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; line-height: 1.5; }
+  .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  h1 { color: var(--primary); font-size: 1.35rem; margin-top: 0; }
+  .badge { display: inline-block; background: #dbeafe; color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+  input[type="text"] { width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin: 10px 0 16px; }
+  button { background: var(--secondary); color: white; border: none; padding: 12px 18px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; }
+  button:hover { background: var(--primary); }
+  .header-bar { position: sticky; top: 0; background: var(--primary); color: white; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 100; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .timer { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 6px; }
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; background: #f8fafc; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 18px; max-height: 170px; overflow-y: auto; }
+  .p-btn { padding: 6px 0; font-size: 0.78rem; font-weight: 600; border: 1px solid #cbd5e1; border-radius: 4px; background: white; color: var(--text); text-align: center; cursor: pointer; }
+  .p-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 14px; scroll-margin-top: 70px; }
+  .q-section { font-size: 0.74rem; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 4px; }
+  .q-text { font-weight: 600; margin-bottom: 10px; }
+  .option { display: block; padding: 9px 12px; margin: 5px 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+  .option:hover { background: #f1f5f9; }
+  .option input { margin-right: 10px; }
+  .score-box { background: #eff6ff; border: 2px solid var(--secondary); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 20px; }
+  .score-big { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .stat { background: white; padding: 10px; border-radius: 6px; font-size: 0.9rem; border: 1px solid #dbeafe; }
+  .q-list-box { background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; text-align: left; margin-top: 10px; font-size: 0.88rem; }
+  .btn-whatsapp { background: #16a34a; margin-top: 12px; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-pdf { background: #0f172a; margin-top: 10px; }
+  .btn-pdf:hover { background: #334155; }
+  .wrong-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 12px; margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div id="start-screen">
+    <span class="badge">APPSC GROUP 1 & GROUP 2 COMBINED TEST • 150 QUESTIONS</span>
+    <h1>Day 8: Physical Geography of India, Percentages & Ratios</h1>
+    <p><strong>Syllabus Covered:</strong> Indian Physiography, Himalayas, Northern Plains, Peninsular Plateau, Coastal Plains, Islands & AP Hills (75Q); Quantitative Aptitude — Percentages & Ratios (45Q); Group 1 Administrative & Psychological Aptitude (30Q).</p>
+    <ul>
+      <li><strong>Duration:</strong> 150 Minutes (2 Hours 30 Minutes)</li>
+      <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+      <li><strong>Instant Student Key Book:</strong> Full 150-question & answer key PDF downloads automatically on submission</li>
+    </ul>
+    <label for="student-name"><strong>Enter Student Full Name:</strong></label>
+    <input type="text" id="student-name" placeholder="e.g., Ravi Kumar">
+    <button type="button" id="start-btn">Start 150-Question Exam Now</button>
+  </div>
+
+  <div id="exam-screen" class="hidden">
+    <div class="header-bar">
+      <div id="display-name">Candidate</div>
+      <div id="answered-counter">Answered: 0 / 150</div>
+      <div class="timer" id="timer-display">150:00</div>
+    </div>
+    <div class="palette" id="question-palette"></div>
+    <div id="questions-container"></div>
+    <button type="button" id="submit-btn">Submit Exam & Download Key Book PDF</button>
+  </div>
+
+  <div id="result-screen" class="hidden">
+    <div class="score-box">
+      <div id="res-student" style="font-weight:700; font-size:1.1rem;"></div>
+      <div class="score-big" id="res-score">0.00 / 150</div>
+      <div class="stats-grid">
+        <div class="stat" style="color:var(--success)"><strong>Correct:</strong> <span id="res-correct">0</span></div>
+        <div class="stat" style="color:var(--danger)"><strong>Wrong:</strong> <span id="res-wrong">0</span></div>
+        <div class="stat" style="color:var(--warn)"><strong>Unanswered:</strong> <span id="res-skip">0</span></div>
+      </div>
+      <div class="q-list-box">
+        <div style="margin-bottom:6px;"><strong style="color:var(--danger)">Wrong Question Numbers:</strong> <span id="res-wrong-nums">None</span></div>
+        <div><strong style="color:var(--warn)">Unanswered Question Numbers:</strong> <span id="res-skip-nums">None</span></div>
+      </div>
+      <button type="button" class="btn-whatsapp" id="whatsapp-btn">Send Score, Wrong & Unanswered List to Teacher (WhatsApp)</button>
+      <button type="button" class="btn-pdf" id="pdf-btn">Download Full 150-Question Answer Key Book (PDF)</button>
+    </div>
+    <h3>Wrong Answers Detailed Review</h3>
+    <div id="wrong-review-list"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const questions = [{"s": "Physical Geography of India (Group 1 & 2)", "q": "Which latitude passes almost halfway through India, dividing the country into tropical and subtropical zones?", "o": ["Equator", "Tropic of Cancer", "Tropic of Capricorn", "Arctic Circle"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "What is the Standard Meridian of India, passing through Mirzapur in Uttar Pradesh?", "o": ["82°30' E", "80°30' E", "84°30' E", "78°30' E"], "a": 0}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which is the southernmost point of the Indian Union, submerged under sea water in 2004?", "o": ["Kanyakumari", "Indira Point", "Minicoy Island", "Rameswaram"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "India shares its longest international land border with which neighboring country?", "o": ["China", "Pakistan", "Bangladesh", "Myanmar"], "a": 2}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which channel separates the Andaman Islands from the Nicobar Islands?", "o": ["8 Degree Channel", "9 Degree Channel", "10 Degree Channel", "Duncan Passage"], "a": 2}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Palk Strait and Gulf of Mannar separate India from which country?", "o": ["Maldives", "Sri Lanka", "Indonesia", "Myanmar"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which is the highest mountain peak located entirely within the territory of India?", "o": ["Mount Everest", "Kanchenjunga", "Nanda Devi", "Kamet"], "a": 2}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The northernmost range of the Himalayas, characterized by perennial snow cover, is known as:", "o": ["Himadri", "Himachal", "Shiwalik", "Purvanchal"], "a": 0}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Longitudinal valleys lying between the Lesser Himalayas and the Shiwaliks are known as:", "o": ["Doabs", "Duns", "Karewas", "Bhabar"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which pass connects Srinagar with Leh across the Zaskar Range?", "o": ["Banihal Pass", "Zoji La", "Rohtang Pass", "Nathu La"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Karewa formations, famous for the cultivation of Zafran (saffron), are found in which region?", "o": ["Kumaon Himalayas", "Kashmir Himalayas", "Sikkim Himalayas", "Arunachal Himalayas"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which Himalayan pass connects Sikkim with China's Tibet Autonomous Region?", "o": ["Lipulekh Pass", "Nathu La", "Shipki La", "Bomdi La"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Patkai Bum, Naga Hills, Manipur Hills, and Mizo Hills collectively form which part of the Himalayas?", "o": ["Trans-Himalayas", "Purvanchal", "Shiwaliks", "Karakoram"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Loktak Lake, famous for floating Phumdis and Keibul Lamjao National Park, is situated in:", "o": ["Assam", "Manipur", "Mizoram", "Tripura"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which belt of the Northern Plains consists of coarse pebbles where rivers disappear underground?", "o": ["Bhabar", "Terai", "Bhangar", "Khadar"], "a": 0}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The newer, younger alluvial deposits of the floodplains renewed almost every year are called:", "o": ["Bhangar", "Khadar", "Bhabar", "Reh"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which is the largest inhabited riverine island in the world, located in the Brahmaputra River?", "o": ["Srirangam", "Majuli", "Bhavani Island", "Diviseema"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Peninsular Plateau of India was formed primarily due to the breaking and drifting of:", "o": ["Laurasia", "Gondwana Land", "Angara Land", "Tethys Sea"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which is the highest peak of Peninsular India and the Western Ghats?", "o": ["Doddabetta", "Anamudi", "Arma Konda", "Mahendragiri"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Where do the Western Ghats and the Eastern Ghats meet each other?", "o": ["Anamalai Hills", "Nilgiri Hills", "Cardamom Hills", "Nallamala Hills"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which is the highest peak of the Eastern Ghats, located in Andhra Pradesh?", "o": ["Mahendragiri", "Jindhagada Peak (Arma Konda)", "Niyamgiri", "Shevaroy Hills"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which mountain range is the oldest fold mountain system in India?", "o": ["Himalayas", "Aravalli Range", "Vindhya Range", "Satpura Range"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Guru Shikhar is the highest peak of which mountain range?", "o": ["Satpura", "Aravalli", "Vindhya", "Mahadeo"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which mountain range acts as a traditional water divide between North India and South India?", "o": ["Aravalli Range", "Vindhya Range", "Nilgiri Hills", "Rajmahal Hills"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Dhupgarh is the highest peak of which mountain range?", "o": ["Vindhya Range", "Satpura Range", "Eastern Ghats", "Aravalli Range"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Deccan Trap region of Peninsular India is composed predominantly of which type of rock?", "o": ["Granite", "Basalt (volcanic)", "Sandstone", "Limestone"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which hill station is famously known as the 'Princess of Hill Stations' in the Palani Hills?", "o": ["Ooty", "Kodaikanal", "Munnar", "Coonoor"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Bhor Ghat pass connects Mumbai with which major city?", "o": ["Nashik", "Pune", "Surat", "Goa"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Palghat Gap (Palakkad Gap) connects Tamil Nadu with which state?", "o": ["Karnataka", "Kerala", "Andhra Pradesh", "Telangana"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which coastal plain lies between the Western Ghats and the Arabian Sea from Goa to Kanyakumari?", "o": ["Konkan Coast", "Malabar Coast", "Coromandel Coast", "Northern Circars"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Kayals (backwaters), used for fishing and inland navigation, are a distinguishing feature of:", "o": ["Konkan Coast", "Malabar Coast", "Utkal Coast", "Coromandel Coast"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which coastal region receives significant rainfall during the winter retreating monsoon?", "o": ["Konkan Coast", "Coromandel Coast", "Malabar Coast", "Kathiawar Coast"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Chilika Lake, the largest brackish water lagoon in India, is located in which state?", "o": ["Andhra Pradesh", "Odisha", "Tamil Nadu", "West Bengal"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Pulicat Lake, the second largest brackish water lagoon in India, lies on the border of:", "o": ["Odisha and AP", "Andhra Pradesh and Tamil Nadu", "Tamil Nadu and Kerala", "AP and Telangana"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which island in Andhra Pradesh houses India's primary satellite launch center (SDSC SHAR)?", "o": ["Hope Island", "Sriharikota", "Bhavani Island", "Vypin Island"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Lakshadweep Islands are primarily of which geological origin?", "o": ["Volcanic origin", "Coral origin (atolls)", "Alluvial deposits", "Tectonic uplift"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which channel separates Minicoy Island from the main Lakshadweep archipelago?", "o": ["8 Degree Channel", "9 Degree Channel", "10 Degree Channel", "11 Degree Channel"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Barren Island, India's only confirmed active volcano, is located in:", "o": ["Lakshadweep", "Andaman and Nicobar Islands", "Gulf of Kutch", "Gulf of Mannar"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Saddle Peak, the highest peak in the Andaman and Nicobar Islands, is located in:", "o": ["South Andaman", "North Andaman", "Great Nicobar", "Middle Andaman"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which Indian state has the longest mainland coastline?", "o": ["Andhra Pradesh", "Gujarat", "Tamil Nadu", "Maharashtra"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which state has the second-longest mainland coastline in India?", "o": ["Tamil Nadu", "Andhra Pradesh", "Maharashtra", "Kerala"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Sundarbans delta is formed by the confluence of which major river systems?", "o": ["Ganga and Yamuna", "Ganga and Brahmaputra", "Mahanadi and Godavari", "Krishna and Godavari"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Barchans (crescent-shaped sand dunes) are prominently found in which physiographic division?", "o": ["Northern Plains", "Indian Desert (Thar)", "Malwa Plateau", "Deccan Plateau"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which river is the only major seasonal river draining the Great Indian Desert?", "o": ["Sabarmati", "Luni", "Mahi", "Banas"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Chotanagpur Plateau is drained primarily by which river?", "o": ["Narmada", "Damodar", "Tapi", "Chambal"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which region of India is known as the 'Storehouse of Minerals' or 'Ruhr of India'?", "o": ["Malwa Plateau", "Chotanagpur Plateau", "Bundelkhand", "Meghalaya Plateau"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Garo, Khasi, and Jaintia hills are geologically an extension of which landmass?", "o": ["Shiwalik Range", "Peninsular Plateau", "Purvanchal Hills", "Tibetan Plateau"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which fault separates the Meghalaya Plateau from the main Peninsular block?", "o": ["Main Boundary Thrust", "Malda Fault (Garo-Rajmahal Gap)", "Narmada Rift", "Himalayan Frontal Fault"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "How many Indian states does the Tropic of Cancer pass through?", "o": ["6", "8", "7", "9"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which of the following states does NOT lie on the Tropic of Cancer?", "o": ["Tripura", "Odisha", "Mizoram", "Jharkhand"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Siachen Glacier, the world's highest battlefield, is located in which mountain range?", "o": ["Pir Panjal", "Karakoram Range", "Zaskar Range", "Ladakh Range"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which range separates the Kashmir Valley from the outer plains of Jammu?", "o": ["Karakoram", "Pir Panjal Range", "Zaskar", "Dhauladhar"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Valley of Flowers National Park is located in which Himalayan subdivision?", "o": ["Kashmir Himalayas", "Uttarakhand (Kumaon) Himalayas", "Sikkim Himalayas", "Arunachal Himalayas"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Dhuandhar Falls near Jabalpur is formed by which river cutting through marble rocks?", "o": ["Tapi", "Narmada", "Son", "Mahi"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Gersoppa (Jog) Falls, one of India's highest plunge waterfalls, is on which river?", "o": ["Kaveri", "Sharavathi", "Krishna", "Mandovi"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which geological era witnessed the formation of the Gondwana coal deposits in India?", "o": ["Archean", "Carboniferous-Permian", "Cretaceous", "Quaternary"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Kuttanad in Kerala is famous in Indian physical geography for:", "o": ["Highest rainfall", "Farming below sea level", "Active mud volcanoes", "Glacial moraines"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Rann of Kutch is best described geographically as a:", "o": ["Coral reef", "Seasonal salt marsh", "Freshwater delta", "Glacial valley"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which mountain pass connects Himachal Pradesh with Ladakh?", "o": ["Nathu La", "Bara-lacha La", "Jelep La", "Diphu Pass"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The easternmost point of India, Kibithu, is located in which state?", "o": ["Assam", "Arunachal Pradesh", "Nagaland", "Manipur"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Guhar Moti, the westernmost point of India, is located in which district of Gujarat?", "o": ["Jamnagar", "Kutch", "Porbandar", "Surat"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which boundary line demarcates India and China in the eastern sector (Arunachal Pradesh)?", "o": ["Radcliffe Line", "McMahon Line", "Durand Line", "Line of Control"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Radcliffe Line was drawn in 1947 to demarcate the boundary between India and:", "o": ["China", "Pakistan", "Nepal", "Myanmar"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which Indian state is surrounded on three sides by Bangladesh?", "o": ["Meghalaya", "Tripura", "Mizoram", "Assam"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "How many Indian states share a land border with Nepal?", "o": ["4", "5", "6", "3"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Malwa Plateau is located primarily between which two mountain ranges?", "o": ["Himalayas and Aravallis", "Aravalli and Vindhya Ranges", "Satpura and Western Ghats", "Eastern Ghats and Nilgiris"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Badland topography (ravines) is a characteristic feature of which river basin?", "o": ["Kaveri", "Chambal", "Godavari", "Brahmaputra"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which soil type covers the largest geographical area in India?", "o": ["Black Soil", "Alluvial Soil", "Red Soil", "Laterite Soil"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Black soil (Regur), ideal for cotton cultivation, is predominantly found in:", "o": ["Indo-Gangetic Plain", "Deccan Trap region", "Thar Desert", "Himalayan foothills"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which of the following rivers flows through a rift valley between the Vindhya and Satpura ranges?", "o": ["Godavari", "Narmada", "Mahanadi", "Krishna"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Vembanad Lake, the longest lake in India, is situated in which state?", "o": ["Tamil Nadu", "Kerala", "Odisha", "Karnataka"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Which hill range in Andhra Pradesh is known for the Tirumala Venkateswara Temple?", "o": ["Nallamala Hills", "Seshachalam Hills", "Velikonda Hills", "Papi Hills"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "The Kondapalli Hills and Mogalarajapuram caves are located near which city in Andhra Pradesh?", "o": ["Visakhapatnam", "Vijayawada", "Tirupati", "Kurnool"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Lambasingi, often called the 'Kashmir of Andhra Pradesh' for winter frost, is located in:", "o": ["Chittoor", "Alluri Sitharama Raju district", "Anantapur", "Prakasam"], "a": 1}, {"s": "Physical Geography of India (Group 1 & 2)", "q": "Borra Caves, famous for karst limestone stalactites and stalagmites, are located in:", "o": ["Nallamala Hills", "Ananthagiri Hills", "Horsley Hills", "Seshachalam Hills"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If 20% of a number is 120, what is 120% of that same number?", "o": ["600", "720", "480", "840"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A student scored 30% marks and failed by 15 marks. Another student scored 40% marks and got 35 marks more than the passing marks. Find the maximum marks.", "o": ["400", "500", "600", "450"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If the price of sugar increases by 25%, by what percentage must a household reduce its consumption so that expenditure remains unchanged?", "o": ["25%", "20%", "15%", "30%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "The population of a town increases by 10% annually. If its present population is 10,000, what will it be after 2 years?", "o": ["12,000", "12,100", "11,100", "12,200"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "In an election between two candidates, one got 55% of total valid votes and won by a majority of 2,000 votes. What was the total number of valid votes?", "o": ["18,000", "20,000", "22,000", "25,000"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A's salary is 20% less than B's salary. By what percent is B's salary more than A's salary?", "o": ["20%", "25%", "30%", "16.67%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If the radius of a circle is increased by 10%, its area increases by:", "o": ["20%", "21%", "10%", "100%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "What percent of 4.5 liters is 900 milliliters?", "o": ["15%", "20%", "25%", "10%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "When a number is first increased by 20% and then decreased by 20%, the net change is:", "o": ["0% (No change)", "4% decrease", "4% increase", "2% decrease"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "In a class of 60 students, 40% are girls. How many boys are in the class?", "o": ["24", "36", "30", "40"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If 35% of a number is 175, then what percent of 175 is that number?", "o": ["250%", "285.7%", "300%", "175%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A man spends 75% of his income. If his income increases by 20% and expenditure increases by 10%, by what percent do his savings increase?", "o": ["40%", "50%", "30%", "25%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Fresh fruit contains 68% water and dry fruit contains 20% water. How much dry fruit can be obtained from 100 kg of fresh fruits?", "o": ["32 kg", "40 kg", "52 kg", "80 kg"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If X is 80% of Y, what percent of X is Y?", "o": ["80%", "125%", "120%", "75%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Two numbers are respectively 20% and 50% more than a third number. The ratio of the two numbers is:", "o": ["2:5", "4:5", "3:5", "6:7"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "The value of a machine depreciates at 10% per annum. If its present value is ₹81,000, what was its value 2 years ago?", "o": ["₹90,000", "₹1,00,000", "₹99,000", "₹95,000"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If 15% of (A + B) = 25% of (A - B), then what percent of B is A?", "o": ["100%", "400%", "200%", "300%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "In an examination, 65% students passed in Civics and 60% passed in History, while 40% passed in both. If 90 students failed in both subjects, find total students.", "o": ["500", "600", "700", "800"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A number reduced by 25% becomes 225. What percent should it be increased so that it becomes 375?", "o": ["20%", "25%", "30%", "35%"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "What is 0.05% written as a decimal?", "o": ["0.05", "0.0005", "0.005", "0.5"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If the numerator of a fraction is increased by 200% and the denominator by 300%, the resultant fraction is 6/11. What was the original fraction?", "o": ["7/11", "8/11", "9/11", "5/11"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A solution of salt and water contains 5% salt. If 20 liters of water evaporates, the salt becomes 15%. Find the initial quantity of solution.", "o": ["25 liters", "30 liters", "35 liters", "40 liters"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Out of an earning of ₹720, Pankaj spends 65%. How much does he save?", "o": ["₹242", "₹252", "₹262", "₹232"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If 60% of 3/5 of a number is 36, then the number is:", "o": ["80", "100", "75", "90"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A reduction of 20% in the price of apples enables a buyer to get 2 dozen more for ₹320. Find the reduced price per dozen.", "o": ["₹40", "₹32", "₹36", "₹28"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If A:B = 2:3 and B:C = 4:5, find A:B:C.", "o": ["6:12:15", "8:12:15", "8:10:15", "2:4:5"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Divide ₹1,200 among A, B, and C in the ratio 2:3:5. What is B's share?", "o": ["₹240", "₹360", "₹600", "₹400"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Two numbers are in the ratio 3:5. If 9 is subtracted from each, the new numbers are in the ratio 12:23. Find the smaller number.", "o": ["27", "33", "49", "55"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Find the fourth proportional to 4, 9, and 12.", "o": ["18", "27", "36", "24"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Find the mean proportional between 9 and 25.", "o": ["12", "15", "17", "20"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A bag contains ₹1, 50p, and 25p coins in the ratio 5:6:8 amounting to ₹240. Find the number of 25p coins.", "o": ["120", "192", "144", "160"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "The ratio of ages of Ram and Shyam is 4:5. After 5 years, the ratio becomes 5:6. What is Ram's present age?", "o": ["16 years", "20 years", "25 years", "24 years"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "In a mixture of 60 liters, the ratio of milk and water is 2:1. How much water must be added to make the ratio 1:2?", "o": ["40 liters", "60 liters", "30 liters", "50 liters"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If 3A = 4B = 5C, then A:B:C is equal to:", "o": ["3:4:5", "20:15:12", "15:12:20", "12:15:20"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Salaries of Ravi and Sumit are in the ratio 2:3. If the salary of each is increased by ₹4,000, the new ratio becomes 40:57. What is Sumit's present salary?", "o": ["₹32,000", "₹34,000", "₹38,000", "₹40,000"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Two vessels contain milk and water in ratios 3:2 and 7:3. In what ratio should they be mixed to get a new mixture with ratio 2:1?", "o": ["1:1", "1:2", "2:1", "3:2"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If x : y = 3 : 4, find the value of (4x + 5y) : (5x - 2y).", "o": ["32:5", "32:7", "28:7", "30:7"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "The sum of three numbers is 98. If the ratio of the first to second is 2:3 and that of the second to third is 5:8, find the second number.", "o": ["20", "30", "48", "35"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "A sum of money is distributed among A, B, C, D in the proportion 5:2:4:3. If C gets ₹1,000 more than D, what is B's share?", "o": ["₹1,500", "₹2,000", "₹2,500", "₹3,000"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Seats for Mathematics, Physics, and Biology in a school are in the ratio 5:7:8. There is a proposal to increase these seats by 40%, 50%, and 75% respectively. What will be the ratio of increased seats?", "o": ["6:8:9", "2:3:4", "4:5:6", "5:7:9"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "If 0.75 : x :: 5 : 8, then x is equal to:", "o": ["1.12", "1.20", "1.25", "1.30"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "The ratio of the number of boys and girls in a college is 7:8. If the percentage increase in boys and girls is 20% and 10% respectively, what will be the new ratio?", "o": ["8:9", "21:22", "17:18", "14:15"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Zinc and copper are melted together in the ratio 9:11. What is the weight of melted mixture if 28.8 kg of zinc has been consumed in it?", "o": ["58 kg", "64 kg", "60 kg", "70 kg"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "What least number must be subtracted from each of the numbers 14, 17, 34, and 42 so that the remainders are proportional?", "o": ["1", "2", "3", "4"], "a": 1}, {"s": "Quantitative Aptitude: Percentages & Ratios (Group 1 & 2)", "q": "Gold is 19 times as heavy as water and copper is 9 times as heavy as water. In what ratio should these be mixed to get an alloy 15 times as heavy as water?", "o": ["2:3", "3:2", "1:2", "2:1"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "As District Collector during a severe flash flood warning, a downstream village refuses to evacuate because of a local religious festival. What is your best course of action?", "o": ["Respect their religious sentiments and leave them at their own risk", "Invoke Disaster Management Act powers, involve respected village elders to persuade them, and ensure safe evacuation", "Wait until water enters the village before sending boats", "Arrest the temple priests immediately without dialogue"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A file containing sensitive tender bids for an irrigation project is leaked to one contractor. As the head of the procurement committee, you should:", "o": ["Ignore the leak if that contractor offers the lowest price", "Cancel the current tender immediately, initiate an inquiry into the leak, and float a fresh transparent tender", "Award the contract to the second-lowest bidder quietly", "Ask the contractor not to tell anyone"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You are an officer overseeing midday meals. You notice the contractor is supplying watered-down milk, though his political connections are strong. You should:", "o": ["Accept it to avoid transfer", "Document samples, issue a formal show-cause notice, impose penalties, and blacklist the vendor if unrectified", "Buy milk from your own salary silently", "Transfer the school headmaster"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Emotional intelligence in public administration primarily helps a civil servant to:", "o": ["Avoid taking tough decisions", "Manage personal stress and understand citizens' emotions while staying objective", "Favor emotional petitioners over rule-bound applicants", "Delegate all public hearings to juniors"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During a peaceful protest outside your office, a small group starts throwing stones. What is the standard administrative protocol?", "o": ["Order immediate lethal firing", "Issue clear warnings via loudspeaker, separate peaceful protesters, and use calibrated minimum force to disperse rioters", "Lock the office gates and leave the premises", "Negotiate only with the stone-pelters"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "If an RTI applicant seeks information that is partially exempted under Section 8 of the RTI Act, what should the Public Information Officer (PIO) do?", "o": ["Reject the entire application outright", "Apply the Doctrine of Severability: sever the exempted portion and provide the rest of the information", "Delay the reply beyond 30 days", "Ask the applicant to withdraw the request"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A junior officer under your supervision consistently misses deadlines due to lack of technical training on a new portal, not laziness. How should you respond?", "o": ["Suspend the officer immediately", "Arrange hands-on training/mentoring for the officer and monitor weekly progress", "Do all their work yourself", "Humiliate them in front of other staff"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which principle of public service ethics requires an officer to declare any personal financial stake in a company applying for a government license?", "o": ["Anonymity", "Conflict of Interest disclosure & Integrity", "Secrecy", "Hierarchy"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "While distributing compensation for land acquisition, an elderly illiterate farmer brings incomplete documents, though his possession is verified by neighbors. You should:", "o": ["Reject his claim permanently", "Assist him through the village revenue staff to obtain the missing records so his rightful compensation is paid", "Give his compensation to his distant relatives", "Keep the funds unspent"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "In crisis management, 'situational awareness' refers to:", "o": ["Remembering past disasters only", "Real-time comprehension of ground facts, available resources, and evolving risks", "Waiting for media reports before acting", "Following rigid textbook rules without ground checks"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A colleague offers you an expensive gift during Diwali while a file related to his brother's firm is pending on your desk. You should:", "o": ["Accept it as a cultural gesture", "Politely decline the gift and record the recusal or handle the file strictly on merit", "Accept it and expedite his file", "Keep it in the office drawer"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "What does 'Citizen Charter' primarily aim to achieve in government offices?", "o": ["Increase bureaucratic paperwork", "Ensure transparency, accountability, and time-bound service delivery standards", "Restrict public entry into offices", "Protect officials from public scrutiny"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You discover an inadvertent accounting error made by you six months ago that overpaid a vendor by ₹50,000. No one else has noticed. What should you do?", "o": ["Stay silent and hope audit misses it", "Report the error proactively in writing, initiate recovery from the vendor, and rectify the ledger", "Alter the old ledger dates", "Blame the junior accountant"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When handling a complex policy implementation involving multiple departments, the most effective leadership style is:", "o": ["Autocratic micromanagement", "Collaborative coordination with clear role allocation and periodic review milestones", "Laissez-faire (leaving departments completely alone)", "Punitive action at every minor delay"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which cognitive bias causes an administrator to rely too heavily on the first piece of information received during an inquiry?", "o": ["Confirmation bias", "Anchoring bias", "Hindsight bias", "Availability heuristic"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A cyclone has snapped all mobile networks in a coastal mandal. As the Mandal Special Officer, how do you establish emergency communication?", "o": ["Wait for telecom towers to be repaired next week", "Activate police VHF wireless sets, satellite phones, and physical dispatch riders", "Drive back to district headquarters", "Post updates on social media"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Social Audit in schemes like MGNREGA is designed to:", "o": ["Replace government financial auditors", "Empower local beneficiaries to verify actual ground work and expenditure publicly", "Audit private companies", "Reduce wages of workers"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "If a superior gives you an oral instruction that clearly violates a statutory rule, what is your ethical and administrative duty?", "o": ["Follow it blindly because they are senior", "Politely point out the rule violation and request written instructions if they still insist", "Leak the conversation to the press", "Refuse to speak to the superior"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Empathy in civil services differs from sympathy because empathy involves:", "o": ["Feeling sorry without taking action", "Understanding the citizen's perspective deeply and designing fair, systemic solutions", "Breaking laws for poor citizens", "Ignoring rules for acquaintances"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "During a vaccination drive, rumors cause vaccine hesitancy in a tribal hamlet. What is the most effective intervention?", "o": ["Threaten to stop their ration cards", "Engage local tribal leaders, ASHA workers, and doctors to hold community awareness sessions in their local dialect", "Cancel the drive in that hamlet", "Forcefully vaccinate people"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Which quality best reflects 'Probity in Governance'?", "o": ["Fast file clearance regardless of rules", "Uprightness, incorruptibility, and strict adherence to moral and legal standards", "Popularity among politicians", "High expenditure of budget"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "You notice long queues of senior citizens waiting in the sun outside a bank/office for pension disbursement. What immediate administrative step helps?", "o": ["Tell them to come next week", "Arrange shade, drinking water, seating, and a dedicated fast-track counter for senior citizens", "Close the counter early", "Ask them to bring younger relatives"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Groupthink in an administrative committee can be prevented by:", "o": ["Discouraging dissenting opinions", "Encouraging devil's advocacy and independent critical evaluation before consensus", "Letting the senior-most member speak first and decide", "Shortening meeting times to 5 minutes"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Under ethical governance, 'Accountability' means:", "o": ["Blaming subordinates when projects fail", "Being answerable for one's decisions, actions, and use of public resources", "Keeping all government files confidential", "Avoiding risky developmental projects"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "A factory is polluting a river used by downstream farmers, but closing it immediately will render 500 workers jobless. What is the balanced administrative approach?", "o": ["Ignore the pollution to save jobs", "Enforce immediate installation of effluent treatment plants within a strict deadline while imposing environmental compensation", "Shut the factory permanently without notice", "Ask farmers to dig borewells"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Active listening during a public grievance redressal (Spandana/PGRS) session requires:", "o": ["Interrupting the petitioner to save time", "Giving undivided attention, noting key facts, and verifying the grievance objectively", "Checking your phone while they speak", "Giving false promises just to clear the room"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "When allocating scarce drought relief funds across 10 mandals, the fairest criterion is:", "o": ["Equal division across all 10 mandals", "Objective vulnerability metrics such as rainfall deficit, crop loss percentage, and groundwater depletion", "Allocating most funds to the largest town", "First-come, first-served"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Whistleblower protection in administration is crucial because it:", "o": ["Encourages false anonymous complaints", "Safeguards honest employees who expose corruption or grave misconduct from retaliation", "Weakens organizational discipline", "Replaces vigilance departments"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "Resilience as a psychological trait in an administrator is demonstrated by:", "o": ["Never experiencing stress", "Recovering quickly from setbacks and maintaining composure under sustained pressure", "Avoiding difficult postings", "Suppressing all emotions permanently"], "a": 1}, {"s": "Administrative & Psychological Aptitude (Group 1)", "q": "The ultimate test of any administrative decision in a democracy is:", "o": ["Whether it pleases the media", "Whether it upholds the Constitution, rule of law, and welfare of the weakest citizen", "Whether it saves maximum money", "Whether it avoids paperwork"], "a": 1}];
+  let timeLeft = 150 * 60;
+  let timerInterval;
+  let studentName = "";
+  let reportSummary = "";
+  let examResults = null;
+
+  function startExam() {
+    const input = document.getElementById("student-name").value.trim();
+    if (!input) { alert("Please enter your full name before starting."); return; }
+    studentName = input;
+    document.getElementById("display-name").innerText = "Student: " + studentName;
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+    renderExam();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  function renderExam() {
+    const palette = document.getElementById("question-palette");
+    const container = document.getElementById("questions-container");
+
+    palette.innerHTML = questions.map((_, idx) => `
+      <div class="p-btn" id="pbtn-${idx}" onclick="document.getElementById('qcard-${idx}').scrollIntoView()">${idx + 1}</div>
+    `).join("");
+
+    container.innerHTML = questions.map((item, idx) => `
+      <div class="q-card" id="qcard-${idx}">
+        <div class="q-section">Q${idx + 1} • ${item.s}</div>
+        <div class="q-text">${item.q}</div>
+        ${item.o.map((opt, oIdx) => `
+          <label class="option">
+            <input type="radio" name="q${idx}" value="${oIdx}" data-qidx="${idx}"> (${String.fromCharCode(65 + oIdx)}) ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    container.addEventListener("change", function(e) {
+      if (e.target && e.target.matches("input[type='radio']")) {
+        const qIdx = e.target.getAttribute("data-qidx");
+        document.getElementById("pbtn-" + qIdx).classList.add("answered");
+        const totalAnswered = document.querySelectorAll("input[type='radio']:checked").length;
+        document.getElementById("answered-counter").innerText = `Answered: ${totalAnswered} / ${questions.length}`;
+      }
+    });
+  }
+
+  function updateTimer() {
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timer-display").innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+  }
+
+  function generatePDF(results) {
+    if (!window.jspdf) {
+      alert("PDF library is still loading. Please tap the Download PDF button again in a second.");
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let y = 15;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(14);
+    doc.text("APPSC Group 1 & 2 Combined Mock Test - Day 8 Key Book", 14, y);
+    y += 7;
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "normal");
+    doc.text(`Student: ${studentName} | Score: ${results.finalScore.toFixed(2)} / 150 | Correct: ${results.correct} | Wrong: ${results.wrong} | Unanswered: ${results.skip}`, 14, y);
+    y += 8;
+    doc.line(14, y, 196, y);
+    y += 7;
+
+    results.fullBreakdown.forEach((item) => {
+      const qLines = doc.splitTextToSize(`Q${item.num}. ${item.q}`, 180);
+      const optText = item.o.map((op, i) => `(${String.fromCharCode(65 + i)}) ${op}`).join("   ");
+      const optLines = doc.splitTextToSize(optText, 178);
+      const ansText = `Your Answer: ${item.chosenText}  |  Correct Answer: ${item.rightText} [${item.status}]`;
+      const ansLines = doc.splitTextToSize(ansText, 178);
+
+      const blockHeight = (qLines.length + optLines.length + ansLines.length) * 5 + 6;
+      if (y + blockHeight > 282) {
+        doc.addPage();
+        y = 15;
+      }
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text(qLines, 14, y);
+      y += qLines.length * 4.8;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(51, 65, 85);
+      doc.text(optLines, 16, y);
+      y += optLines.length * 4.5;
+
+      doc.setFont("helvetica", "bold");
+      if (item.status === "Correct") doc.setTextColor(22, 163, 74);
+      else if (item.status === "Wrong") doc.setTextColor(220, 38, 38);
+      else doc.setTextColor(217, 119, 6);
+      doc.text(ansLines, 16, y);
+      y += ansLines.length * 4.8 + 3;
+    });
+
+    const safeName = studentName.replace(/[^a-zA-Z0-9]/g, "_") || "Student";
+    doc.save(`${safeName}_APPSC_Day8_150Q_KeyBook.pdf`);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    let correct = 0, wrong = 0, skip = 0;
+    let wrongDetails = [];
+    let wrongNumbers = [];
+    let skipNumbers = [];
+    let fullBreakdown = [];
+
+    questions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const rightLabel = `(${String.fromCharCode(65 + item.a)}) ${item.o[item.a]}`;
+      if (!selected) {
+        skip++;
+        skipNumbers.push(`Q${idx + 1}`);
+        fullBreakdown.push({ num: idx + 1, q: item.q, o: item.o, chosenText: "Not Attempted", rightText: rightLabel, status: "Unanswered" });
+      } else {
+        const chosenIdx = parseInt(selected.value);
+        const chosenLabel = `(${String.fromCharCode(65 + chosenIdx)}) ${item.o[chosenIdx]}`;
+        if (chosenIdx === item.a) {
+          correct++;
+          fullBreakdown.push({ num: idx + 1, q: item.q, o: item.o, chosenText: chosenLabel, rightText: rightLabel, status: "Correct" });
+        } else {
+          wrong++;
+          wrongNumbers.push(`Q${idx + 1}`);
+          wrongDetails.push({ num: idx + 1, q: item.q, chosen: chosenLabel, right: rightLabel });
+          fullBreakdown.push({ num: idx + 1, q: item.q, o: item.o, chosenText: chosenLabel, rightText: rightLabel, status: "Wrong" });
+        }
+      }
+    });
+
+    const finalScore = (correct * 1) - (wrong * (1/3));
+    examResults = { finalScore, correct, wrong, skip, fullBreakdown };
+
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+
+    document.getElementById("res-student").innerText = `Candidate: ${studentName}`;
+    document.getElementById("res-score").innerText = `${finalScore.toFixed(2)} / ${questions.length}`;
+    document.getElementById("res-correct").innerText = correct;
+    document.getElementById("res-wrong").innerText = wrong;
+    document.getElementById("res-skip").innerText = skip;
+    document.getElementById("res-wrong-nums").innerText = wrongNumbers.length ? wrongNumbers.join(", ") : "None";
+    document.getElementById("res-skip-nums").innerText = skipNumbers.length ? skipNumbers.join(", ") : "None";
+
+    const reviewContainer = document.getElementById("wrong-review-list");
+    if (wrongDetails.length === 0) {
+      reviewContainer.innerHTML = "<p>Excellent! Zero wrong answers.</p>";
+    } else {
+      reviewContainer.innerHTML = wrongDetails.map(w => `
+        <div class="wrong-item">
+          <strong>Q${w.num}: ${w.q}</strong><br>
+          <span style="color:#dc2626">Student Answer: ${w.chosen}</span><br>
+          <span style="color:#16a34a">Correct Answer: ${w.right}</span>
+        </div>
+      `).join("");
+    }
+
+    reportSummary = `APPSC Day 8 Mock Test Report\nStudent: ${studentName}\nFinal Score: ${finalScore.toFixed(2)} / ${questions.length}\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${skip}\nWrong Questions: ${wrongNumbers.length ? wrongNumbers.join(", ") : "None"}\nUnanswered Questions: ${skipNumbers.length ? skipNumbers.join(", ") : "None"}`;
+
+    setTimeout(() => generatePDF(examResults), 500);
+  }
+
+  document.getElementById("start-btn").addEventListener("click", startExam);
+  document.getElementById("student-name").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") startExam();
+  });
+  document.getElementById("submit-btn").addEventListener("click", function() {
+    if (confirm("Are you sure you want to submit the exam? Your 150-question Key Book PDF will download automatically.")) {
+      submitExam();
+    }
+  });
+  document.getElementById("whatsapp-btn").addEventListener("click", function() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(reportSummary), "_blank");
+  });
+  document.getElementById("pdf-btn").addEventListener("click", function() {
+    if (examResults) generatePDF(examResults);
+  });
+});
+</script>
+</body>
+</html>
