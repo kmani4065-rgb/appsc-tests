@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSC Group 1 & 2 Combined Mock Test - Day 7 (Weekly Revision)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root { --primary: #1e3a8a; --secondary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --danger: #dc2626; --success: #16a34a; --warn: #d97706; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; line-height: 1.5; }
+  .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  h1 { color: var(--primary); font-size: 1.35rem; margin-top: 0; }
+  .badge { display: inline-block; background: #dbeafe; color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+  input[type="text"] { width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin: 10px 0 14px; }
+  button { background: var(--secondary); color: white; border: none; padding: 12px 18px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; }
+  button:hover { background: var(--primary); }
+  .header-bar { position: sticky; top: 0; background: var(--primary); color: white; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 100; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .timer { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 6px; }
+  .palette-toggle { background: #3b82f6; width: auto; padding: 6px 12px; font-size: 0.85rem; }
+  .palette-box { background: #f1f5f9; padding: 12px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #cbd5e1; }
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; max-height: 200px; overflow-y: auto; }
+  .p-btn { padding: 6px 0; font-size: 0.8rem; border-radius: 4px; border: 1px solid #94a3b8; background: white; color: #0f172a; cursor: pointer; text-align: center; font-weight: 600; }
+  .p-btn.answered { background: #16a34a; color: white; border-color: #15803d; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 14px; scroll-margin-top: 70px; }
+  .q-section { font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 4px; }
+  .q-text { font-weight: 600; margin-bottom: 10px; }
+  .option { display: block; padding: 9px 12px; margin: 5px 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+  .option:hover { background: #f1f5f9; }
+  .option input { margin-right: 10px; }
+  .score-box { background: #eff6ff; border: 2px solid var(--secondary); border-radius: 10px; padding: 18px; text-align: center; margin-bottom: 20px; }
+  .score-big { font-size: 2.1rem; font-weight: 800; color: var(--primary); }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .stat { background: white; padding: 10px; border-radius: 6px; font-size: 0.9rem; }
+  .btn-whatsapp { background: #16a34a; margin-top: 10px; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-pdf { background: #0f172a; margin-top: 10px; }
+  .btn-pdf:hover { background: #334155; }
+  .wrong-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 12px; margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div id="start-screen">
+    <span class="badge">APPSC GROUP 1 & GROUP 2 COMBINED WEEKLY TEST</span>
+    <h1>Day 7: Complete Indian History Mega-Revision & Mixed Aptitude</h1>
+    <p><strong>Syllabus Covered:</strong> Comprehensive Weekly Consolidation of Ancient, Medieval & Modern Indian History + Andhra History (75 Qs), Mixed Logical & Quantitative Reasoning (45 Qs), and Group 1 Administrative & Psychological Aptitude (30 Qs).</p>
+    <ul>
+      <li><strong>Total Questions:</strong> 150 MCQs | <strong>Duration:</strong> 150 Minutes</li>
+      <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+      <li><strong>Auto-Deliverables:</strong> Instant Score + Wrong & Unanswered Q-Numbers for Teacher + Auto-Downloading 150Q PDF Key Book</li>
+    </ul>
+    <label for="student-name"><strong>Enter Student Full Name:</strong></label>
+    <input type="text" id="student-name" placeholder="e.g., Sai Kiran">
+    <button type="button" id="start-btn">Start Exam Now</button>
+  </div>
+
+  <div id="exam-screen" class="hidden">
+    <div class="header-bar">
+      <div><strong id="display-name">Candidate</strong> • <span id="answered-count">0/150 Answered</span></div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="palette-toggle" id="toggle-palette-btn">Grid</button>
+        <div class="timer" id="timer-display">150:00</div>
+      </div>
+    </div>
+    <div id="palette-box" class="palette-box hidden">
+      <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">Question Palette (Green = Answered)</div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </div>
+    <div id="questions-container"></div>
+    <button type="button" id="submit-btn">Submit Exam & Download Key Book PDF</button>
+  </div>
+
+  <div id="result-screen" class="hidden">
+    <div class="score-box">
+      <div id="res-student" style="font-weight:700; font-size:1.1rem;"></div>
+      <div class="score-big" id="res-score">0.00 / 150</div>
+      <div class="stats-grid">
+        <div class="stat" style="color:var(--success)"><strong>Correct:</strong> <span id="res-correct">0</span></div>
+        <div class="stat" style="color:var(--danger)"><strong>Wrong:</strong> <span id="res-wrong">0</span></div>
+        <div class="stat" style="color:var(--warn)"><strong>Unanswered:</strong> <span id="res-skip">0</span></div>
+      </div>
+      <button type="button" class="btn-whatsapp" id="whatsapp-btn">Send Score, Wrong & Unanswered Qs to Teacher (WhatsApp)</button>
+      <button type="button" class="btn-pdf" id="pdf-btn">Download 150-Question Key Book (PDF)</button>
+    </div>
+    <h3>Wrong Answer Review</h3>
+    <div id="wrong-review-list"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const questions = [
+    // SECTION A: COMPLETE HISTORY REVISION (Q1 - Q75)
+    { s: "History Revision (Group 1 & 2)", q: "Which Indus Valley site is famous for its tidal dockyard and bead-making factory?", o: ["Kalibangan", "Lothal", "Banawali", "Rakhigarhi"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The famous 'Battle of Ten Kings' (Dasharajna) mentioned in the Rigveda was fought on the banks of river:", o: ["Sindhu", "Parushni (Ravi)", "Vitasta (Jhelum)", "Shutudri (Sutlej)"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Buddhist council resulted in the division of Buddhism into Hinayana and Mahayana sects?", o: ["First Buddhist Council", "Second Buddhist Council", "Third Buddhist Council", "Fourth Buddhist Council"], a: 3 },
+    { s: "History Revision (Group 1 & 2)", q: "In Jainism, which Tirthankara added the fifth vow of 'Brahmacharya' (celibacy)?", o: ["Rishabhanatha", "Parshvanatha", "Vardhamana Mahavira", "Neminatha"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Ashokan Major Rock Edict expresses remorse over the Kalinga War and advocates Dhamma-Vijaya?", o: ["Rock Edict II", "Rock Edict VII", "Rock Edict XIII", "Rock Edict X"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the author of 'Gatha Saptashati' composed in Maharashtri Prakrit during the Satavahana period?", o: ["Gautamiputra Satakarni", "Hala", "Simuka", "Vashishthiputra Pulomavi"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Nasik inscription of Gautami Balasri celebrates the victories of which Satavahana ruler?", o: ["Yajna Sri Satakarni", "Gautamiputra Satakarni", "Kanha", "Satakarni I"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Gupta ruler assumed the title 'Kaviraja' and was depicted playing the Veena on gold coins?", o: ["Chandragupta I", "Samudragupta", "Chandragupta II", "Skandagupta"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The famous Allahabad Pillar Inscription (Prayag Prashasti) was composed by:", o: ["Kalidasa", "Harishena", "Banabhatta", "Ravikirti"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Ikshvaku ruler patronized Buddhism and constructed major stupas at Nagarjunakonda?", o: ["Vashishthiputra Chamtamula", "Virapurushadatta", "Ehuvula Chamtamula", "Rudrapurushadatta"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who composed the 'Aihole Inscription' detailing Pulakeshin II's victory over Harshavardhana?", o: ["Harishena", "Ravikirti", "Bharavi", "Dandin"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The famous 'Uttaramerur Inscription' provides detailed information about village self-government under:", o: ["Pallavas", "Cholas", "Pandyas", "Rashtrakutas"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who founded the Eastern Chalukya dynasty of Vengi in Andhra?", o: ["Pulakeshin II", "Kubja Vishnuvardhana", "Rajaraja Narendra", "Gunaga Vijayaditya"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Under whose patronage did Nannaya Bhattaraka begin translating the Mahabharata into Telugu?", o: ["Rajaraja Narendra", "Amma I", "Vijayaditya VII", "Kulottunga Chola"], a: 0 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Delhi Sultan introduced the market control policy and 'Dagh' (branding of horses) system?", o: ["Iltutmish", "Ghiyasuddin Balban", "Alauddin Khalji", "Muhammad bin Tughluq"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "Ibn Battuta, the Moroccan traveler, visited India during the reign of:", o: ["Alauddin Khalji", "Muhammad bin Tughluq", "Firoz Shah Tughluq", "Sikandar Lodi"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Kakatiya ruler Rudramadevi belonged to which dynasty and shifted the capital to Orugallu?", o: ["Chalukya", "Kakatiya", "Reddi", "Velama"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Venetian traveler Marco Polo visited the Motupalli port in Andhra during the reign of:", o: ["Ganapatideva", "Rudramadevi", "Prataparudra II", "Prola II"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who founded the Vijayanagara Empire in 1336 AD on the banks of the Tungabhadra River?", o: ["Bukka I alone", "Harihara I and Bukka I", "Deva Raya II", "Saluva Narasimha"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Sri Krishnadevaraya belonged to which dynasty of the Vijayanagara Empire?", o: ["Sangama", "Saluva", "Tuluva", "Aravidu"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "Which work was authored by Sri Krishnadevaraya in Telugu on statecraft and devotion?", o: ["Manucharitramu", "Amuktamalyada", "Parijatapaharanamu", "Panduranga Mahatmyamu"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Battle of Talikota (Rakshasi-Tangadi), which led to the decline of Vijayanagara, was fought in:", o: ["1526", "1556", "1565", "1576"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the founder of the Qutb Shahi dynasty of Golconda?", o: ["Ibrahim Quli Qutb Shah", "Sultan Quli Qutb-ul-Mulk", "Muhammad Quli Qutb Shah", "Abul Hasan Tana Shah"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Qutb Shahi ruler founded the city of Hyderabad and built the Charminar?", o: ["Sultan Quli", "Ibrahim Quli", "Muhammad Quli Qutb Shah", "Abdullah Qutb Shah"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "Who propounded the philosophy of 'Vishishtadvaita' (Qualified Non-Dualism)?", o: ["Adi Shankaracharya", "Ramanujacharya", "Madhvacharya", "Vallabhacharya"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Bhakti saint composed devotional songs in Telugu known as 'Sankirtanas' dedicated to Lord Venkateswara?", o: ["Bhadrachala Ramadasu", "Annamacharya", "Tyagaraja", "Kshetrayya"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Mansabdari system in the Mughal Empire was introduced by:", o: ["Babur", "Humayun", "Akbar", "Shah Jahan"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "Who among the following translated the Upanishads into Persian under the title 'Sirr-i-Akbar'?", o: ["Abul Fazl", "Faizi", "Dara Shikoh", "Badauni"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "The 'Ashtapradhan' council of eight ministers assisted which ruler in administration?", o: ["Sri Krishnadevaraya", "Chhatrapati Shivaji Maharaj", "Ranjit Singh", "Tipu Sultan"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Where did the Portuguese establish their first factory in India in 1500 AD?", o: ["Goa", "Calicut", "Cochin", "Cannanore"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Dutch East India Company established its first factory in Andhra at:", o: ["Masulipatnam", "Pulicat", "Bheemunipatnam", "Narasapuram"], a: 0 },
+    { s: "History Revision (Group 1 & 2)", q: "Which battle in 1764 cemented British supremacy in Bengal and led to the Treaty of Allahabad?", o: ["Battle of Plassey", "Battle of Buxar", "Battle of Wandiwash", "Battle of Chinsurah"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who introduced the Permanent Settlement (Zamindari System) in Bengal in 1793?", o: ["Warren Hastings", "Lord Cornwallis", "Thomas Munro", "Lord Wellesley"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Ryotwari System was primarily implemented in Madras and Bombay Presidencies by:", o: ["Holt Mackenzie", "Thomas Munro and Alexander Read", "Lord Dalhousie", "John Shore"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which state was the first to be annexed by Lord Dalhousie under the Doctrine of Lapse in 1848?", o: ["Jhansi", "Satara", "Nagpur", "Sambalpur"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who led the 1857 Revolt in Kanpur?", o: ["Begum Hazrat Mahal", "Nana Saheb and Tantia Tope", "Kunwar Singh", "Khan Bahadur Khan"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who led the tribal uprising against the British in the Rampa/Golconda agency in 1857-58?", o: ["Alluri Sitarama Raju", "Korukonda Subba Reddy", "Uyyalawada Narasimha Reddy", "Potti Sriramulu"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which Act transferred the governance of India from the East India Company to the British Crown?", o: ["Charter Act of 1853", "Government of India Act 1858", "Indian Councils Act 1861", "Indian Councils Act 1892"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who founded the Brahmo Samaj in 1828?", o: ["Swami Dayananda Saraswati", "Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar", "Keshab Chandra Sen"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who established the Arya Samaj in Bombay in 1875?", o: ["Swami Vivekananda", "Swami Dayananda Saraswati", "Atmaram Pandurang", "M.G. Ranade"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who founded the Ramakrishna Mission in 1897?", o: ["Ramakrishna Paramahamsa", "Swami Vivekananda", "Sarada Devi", "Sister Nivedita"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Kandukuri Veeresalingam founded which organization in Rajahmundry in 1878 for social reform?", o: ["Hitakarini Samaj", "Rajahmundry Social Reform Association", "Prarthana Samaj", "Andhra Mahasabha"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who wrote the famous Telugu play 'Kanyasulkam'?", o: ["Kandukuri Veeresalingam", "Gurajada Apparao", "Gidugu Ramamurthy", "Tripuraneni Ramaswamy"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the first President of the Indian National Congress at its 1885 Bombay session?", o: ["A.O. Hume", "W.C. Bonnerjee", "Dadabhai Naoroji", "Badruddin Tyabji"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who propounded the 'Drain of Wealth' theory in 'Poverty and Un-British Rule in India'?", o: ["R.C. Dutt", "Dadabhai Naoroji", "G.K. Gokhale", "M.G. Ranade"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Partition of Bengal came into effect on October 16, 1905, during the viceroyalty of:", o: ["Lord Lytton", "Lord Curzon", "Lord Minto", "Lord Hardinge"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "During the Swadeshi Movement in Andhra, Bipin Chandra Pal delivered inspiring speeches in:", o: ["Kurnool and Anantapur", "Rajahmundry, Kakinada, and Masulipatnam", "Tirupati and Chittoor", "Guntur and Nellore"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who established the Andhra Jateeya Kalashala in Masulipatnam in 1907 during the Swadeshi Movement?", o: ["Kopalle Hanumantha Rao", "Tanguturi Prakasam", "Pattabhi Sitaramayya", "Konda Venkatappayya"], a: 0 },
+    { s: "History Revision (Group 1 & 2)", q: "The Split between Moderates and Extremists in the INC occurred at which session?", o: ["Calcutta 1906", "Surat 1907", "Lucknow 1916", "Lahore 1929"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who led the Home Rule League in Andhra Pradesh?", o: ["Gadicherla Harisarvottama Rao", "Duggirala Gopalakrishnayya", "Alluri Sitarama Raju", "N.G. Ranga"], a: 0 },
+    { s: "History Revision (Group 1 & 2)", q: "The Lucknow Pact of 1916 brought together:", o: ["British and Congress", "Indian National Congress and All-India Muslim League", "Swarajists and No-Changers", "Gandhi and Ambedkar"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Mahatma Gandhi launched his first Satyagraha in India in 1917 at:", o: ["Kheda", "Champaran", "Ahmedabad", "Bardoli"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Jallianwala Bagh massacre occurred in Amritsar on:", o: ["April 13, 1919", "March 12, 1919", "February 5, 1922", "August 8, 1942"], a: 0 },
+    { s: "History Revision (Group 1 & 2)", q: "Who led the Chirala-Perala movement against the conversion of the town into a municipality in 1921?", o: ["Tanguturi Prakasam", "Duggirala Gopalakrishnayya", "Konda Venkatappayya", "Unnava Lakshminarayana"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Pedanandipadu No-Tax Campaign in Guntur district during the Non-Cooperation Movement was led by:", o: ["Parvataneni Veeraiah Chowdary", "Gadicherla Harisarvottama Rao", "Bulushu Sambamurti", "Kalluri Subba Rao"], a: 0 },
+    { s: "History Revision (Group 1 & 2)", q: "Alluri Sitarama Raju led the Rampa Rebellion (1922–1924) primarily against:", o: ["Zamindari taxation", "Madras Forest Act restrictions on Podu cultivation", "Salt tax", "Municipal taxes"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The 'Purna Swaraj' (Complete Independence) resolution was adopted at the 1929 Lahore session presided over by:", o: ["Motilal Nehru", "Jawaharlal Nehru", "Sardar Vallabhbhai Patel", "Subhas Chandra Bose"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Mahatma Gandhi began the historic Dandi March on:", o: ["January 26, 1930", "March 12, 1930", "April 6, 1930", "March 5, 1931"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who led the Salt Satyagraha in Nellore district in 1930?", o: ["Bezawada Gopala Reddy", "Tenneti Viswanadham", "Kala Venkata Rao", "Krovvidi Lingaraju"], a: 0 },
+    { s: "History Revision (Group 1 & 2)", q: "The Poona Pact of 1932 was signed between Mahatma Gandhi and:", o: ["Muhammad Ali Jinnah", "Dr. B.R. Ambedkar", "Lord Irwin", "Tej Bahadur Sapru"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who gave the call 'Do or Die' during the Quit India Movement in August 1942?", o: ["Subhas Chandra Bose", "Mahatma Gandhi", "Jawaharlal Nehru", "Jayaprakash Narayan"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who founded the Forward Bloc in 1939 after resigning as INC President?", o: ["M.N. Roy", "Subhas Chandra Bose", "Acharya Narendra Dev", "C.R. Das"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The Cabinet Mission Plan of 1946 was headed by:", o: ["Sir Stafford Cripps", "Lord Pethick-Lawrence", "A.V. Alexander", "Lord Wavell"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the first Chief Minister of Andhra State formed on October 1, 1953?", o: ["Neelam Sanjiva Reddy", "Tanguturi Prakasam Pantulu", "Kasu Brahmananda Reddy", "Bezawada Gopala Reddy"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Potti Sriramulu fasted unto death for 56 days demanding a separate state for Telugu speakers in:", o: ["1950", "1952", "1953", "1956"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which commission recommended the reorganization of states on a linguistic basis in 1955?", o: ["Dhar Commission", "JVP Committee", "Fazl Ali Commission", "Wanchoo Committee"], a: 2 },
+    { s: "History Revision (Group 1 & 2)", q: "The Gentlemen's Agreement of 1956 was signed prior to the formation of:", o: ["Andhra State", "United Andhra Pradesh", "Madras State", "Telangana State"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the Viceroy of India when the Quit India Movement was launched in 1942?", o: ["Lord Wavell", "Lord Linlithgow", "Lord Mountbatten", "Lord Willingdon"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who authored the famous book 'The Indian War of Independence 1857'?", o: ["R.C. Majumdar", "V.D. Savarkar", "S.N. Sen", "Tara Chand"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the founder of the 'Servants of India Society' in 1905?", o: ["Bal Gangadhar Tilak", "Gopal Krishna Gokhale", "Lala Lajpat Rai", "Annie Besant"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Which newspaper was edited by Bal Gangadhar Tilak in Marathi?", o: ["Mahratta", "Kesari", "Young India", "New India"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the first woman President of the Indian National Congress (Calcutta, 1917)?", o: ["Sarojini Naidu", "Annie Besant", "Nellie Sengupta", "Sucheta Kripalani"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who was the first Indian woman President of the Indian National Congress (Kanpur, 1925)?", o: ["Annie Besant", "Sarojini Naidu", "Vijaya Lakshmi Pandit", "Aruna Asaf Ali"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "The 'Chauri Chaura' incident in February 1922 led Gandhi to withdraw which movement?", o: ["Swadeshi Movement", "Non-Cooperation Movement", "Civil Disobedience Movement", "Quit India Movement"], a: 1 },
+    { s: "History Revision (Group 1 & 2)", q: "Who presided over the Karachi Session of the INC in 1931 where Fundamental Rights were adopted?", o: ["Jawaharlal Nehru", "Sardar Vallabhbhai Patel", "Subhas Chandra Bose", "Rajendra Prasad"], a: 1 },
+
+    // SECTION B: MIXED LOGICAL & QUANTITATIVE REASONING (Q76 - Q120)
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Find the next number in the series: 3, 7, 15, 31, 63, ?", o: ["95", "127", "125", "115"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Find the missing term: 2, 6, 12, 20, 30, ?", o: ["40", "42", "44", "36"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Find the odd number out: 8, 27, 64, 100, 125, 216", o: ["27", "100", "125", "216"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Complete the letter series: B, E, H, K, N, ?", o: ["P", "Q", "R", "S"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "If 'VIJAYAWADA' is coded as 'WJKBZBXBEB', how is 'TIRUPATI' coded?", o: ["UJSVQBUJ", "UJSVQBUK", "UJSWQBUJ", "TJSVQBUJ"], a: 0 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "In a certain code, 'MANGO' is written as '13-1-14-7-15'. How is 'APPLE' written?", o: ["1-16-16-12-5", "1-15-15-12-5", "1-16-16-11-5", "2-16-16-12-5"], a: 0 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "If 'CLOCK' is coded as 'KCOLC', how is 'WATCH' coded?", o: ["HCTAW", "HCTWA", "HTCAW", "WCTAH"], a: 0 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "If 'Red' means 'Blue', 'Blue' means 'Green', 'Green' means 'Yellow', what is the color of clear sky?", o: ["Red", "Green", "Yellow", "Blue"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Pointing to a photograph, Ravi said, 'She is the daughter of my grandfather's only son.' How is the girl related to Ravi?", o: ["Mother", "Sister", "Aunt", "Cousin"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "A is B's sister. C is B's mother. D is C's father. E is D's mother. How is A related to D?", o: ["Grandmother", "Granddaughter", "Daughter", "Aunt"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Introducing a man, a woman said, 'His wife is the only daughter of my father.' How is that man related to the woman?", o: ["Brother", "Husband", "Father-in-law", "Uncle"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "P + Q means P is the brother of Q; P - Q means P is the mother of Q; P x Q means P is the sister of Q. Which means M is the maternal uncle of R?", o: ["M + K - R", "M - K + R", "M x K - R", "M + K x R"], a: 0 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Raju walks 10 km towards North. From there, he walks 6 km towards South. Then he walks 3 km towards East. How far and in which direction is he from his starting point?", o: ["5 km North-East", "7 km North-East", "5 km South-East", "4 km North"], a: 0 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "A man is facing West. He turns 45 degrees clockwise, then 180 degrees clockwise, and then 270 degrees anti-clockwise. Which direction is he facing now?", o: ["South", "South-West", "West", "North-West"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "One morning after sunrise, Suresh was standing facing a pole. The shadow of the pole fell exactly to his right. Which direction was he facing?", o: ["North", "South", "East", "West"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "If South-East becomes North and North-East becomes West, what will West become?", o: ["North-East", "South-East", "South-West", "North-West"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.", o: ["Only I follows", "Both I and II follow", "Only II follows", "Neither follows"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Statements: Some cats are dogs. No dog is a lion. Conclusions: I. Some cats are not lions. II. All lions are cats.", o: ["Only I follows", "Only II follows", "Both follow", "Neither follows"], a: 0 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Statements: No apple is a mango. All mangoes are bananas. Conclusions: I. No apple is a banana. II. Some bananas are mangoes.", o: ["Only I follows", "Only II follows", "Both follow", "Neither follows"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Statements: All rivers are mountains. Some mountains are forests. Conclusions: I. Some rivers are forests. II. Some forests are mountains.", o: ["Only I follows", "Only II follows", "Both follow", "Neither follows"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "What is the angle between the hour hand and the minute hand of a clock at 3:30?", o: ["90 degrees", "75 degrees", "60 degrees", "105 degrees"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "How many times do the hands of a clock coincide in a 24-hour day?", o: ["24", "22", "20", "11"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "If January 1, 2026 was a Thursday, what day of the week will January 1, 2027 be?", o: ["Thursday", "Friday", "Saturday", "Wednesday"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Which of the following is NOT a leap year?", o: ["2000", "1900", "2024", "1600"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "In a row of 40 students, Ravi is 14th from the left end. What is his rank from the right end?", o: ["26th", "27th", "25th", "28th"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Five friends A, B, C, D, and E are sitting in a row facing North. C is in the middle. A and B are at the ends. D is to the immediate right of A. Who is to the immediate left of B?", o: ["C", "E", "D", "A"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Doctor : Hospital :: Teacher : ?", o: ["Student", "School", "Book", "Chalk"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "4 : 64 :: 5 : ?", o: ["25", "125", "100", "625"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Find the odd word out: Krishna, Godavari, Penna, Kaveri, Himalayas", o: ["Krishna", "Himalayas", "Penna", "Kaveri"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Arrange in meaningful order: 1. District 2. Village 3. State 4. Mandal 5. Country", o: ["2, 4, 1, 3, 5", "2, 1, 4, 3, 5", "5, 3, 1, 4, 2", "1, 2, 3, 4, 5"], a: 0 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "If 20% of a number is 45, what is 60% of that same number?", o: ["90", "135", "150", "180"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "A student scores 45 correct and 15 wrong in an exam with +1 for correct and -1/3 for wrong. What is the net score?", o: ["45", "40", "35", "42"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "The ratio of two numbers is 3:5 and their sum is 160. Find the larger number.", o: ["60", "100", "80", "120"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "The average of 5 consecutive odd numbers is 25. What is the largest of these numbers?", o: ["27", "29", "31", "25"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "A shopkeeper buys an article for Rs. 500 and sells it for Rs. 600. What is his profit percentage?", o: ["15%", "20%", "25%", "10%"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "A can complete a piece of work in 10 days and B can complete it in 15 days. How many days will they take working together?", o: ["5 days", "6 days", "8 days", "12 days"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "A train 150 meters long passes a pole in 15 seconds. What is its speed in km/hr?", o: ["30 km/hr", "36 km/hr", "45 km/hr", "54 km/hr"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Find the simple interest on Rs. 4,000 at 5% per annum for 3 years.", o: ["Rs. 500", "Rs. 600", "Rs. 750", "Rs. 450"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "In a class of 50 students, 30 play Cricket, 25 play Football, and 10 play both. How many play neither?", o: ["10", "5", "15", "0"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "If '+' means 'x', '-' means '/', 'x' means '-', and '/' means '+', find the value of: 16 / 4 + 3 - 2 x 5", o: ["15", "17", "19", "21"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "How many triangles are there in a square with both diagonals drawn?", o: ["4", "8", "6", "10"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Choose the word that cannot be formed using the letters of 'ADMINISTRATION':", o: ["RATION", "MINISTER", "STATION", "TRADITION"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "A cube is painted red on all faces and cut into 27 small equal cubes. How many small cubes have NO face painted?", o: ["6", "1", "8", "12"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "What is the probability of getting an even number when a fair six-sided die is rolled once?", o: ["1/3", "1/2", "1/6", "2/3"], a: 1 },
+    { s: "Mixed Reasoning (Group 1 & 2)", q: "Find the missing number: 5, 11, 23, 47, 95, ?", o: ["190", "191", "189", "195"], a: 1 },
+
+    // SECTION C: GROUP 1 ADMINISTRATIVE & PSYCHOLOGICAL APTITUDE (Q121 - Q150)
+    { s: "Administrative Aptitude (Group 1)", q: "You are the District Collector during a severe flash flood. A bridge connecting three isolated villages collapses. What is your immediate priority?", o: ["Order a judicial inquiry into contractor negligence", "Deploy NDRF/SDRF teams for air-dropping food/medicines and establishing emergency boat/rope rescue", "Issue a press release blaming heavy rainfall", "Wait for state cabinet approval for bridge reconstruction"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "An elderly widow approaches your office claiming her social security pension was stopped due to a biometric mismatch. What should you do?", o: ["Tell her to come back next month when the server updates", "Use alternative authentication (IRIS/OTP/VRO physical verification) to restore her pension immediately", "Ask her to submit a fresh application online", "Refer her to the District Magistrate"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "While inspecting a government primary school, you find mid-day meal grains are of poor quality and two teachers are absent without leave. Your best course of action is:", o: ["Ignore it since attendance is usually low", "Seize grain samples for quality testing, arrange immediate fresh rations, and issue show-cause notices to absent staff", "Close the school temporarily", "Warn the cook verbally and leave"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "A local political representative pressures you to allot government land to an ineligible beneficiary. As an upright civil servant, you should:", o: ["Allot the land to maintain good relations", "Politely decline, citing statutory eligibility rules in writing on the file", "Keep the file pending indefinitely without action", "Apply for an immediate transfer"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "What does 'Emotional Intelligence' in public administration primarily help an officer achieve?", o: ["Avoiding difficult field postings", "Managing personal stress while empathetically resolving citizen grievances under pressure", "Enforcing rules without listening to citizens", "Delegating all conflict resolution to juniors"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "Rumors on social media falsely claim that water supplied by the municipality is contaminated, causing panic buying. As Municipal Commissioner, you should:", o: ["Ignore social media rumors", "Publish real-time water lab test reports publicly, issue an official clarification, and coordinate with police against rumor-mongers", "Shut down water supply for 48 hours", "Arrest everyone who shared the message"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "Which principle of natural justice requires that no person should be a judge in their own cause?", o: ["Audi Alteram Partem", "Nemo Judex in Causa Sua", "Res Judicata", "Habeas Corpus"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "During an election duty assignment, you notice a polling booth lacks a wheelchair ramp for differently-abled voters. You should:", o: ["Tell differently-abled voters to use postal ballots next time", "Arrange an immediate makeshift ramp and assign volunteers to assist voters on the spot", "Report it after polling ends", "Shift the polling booth to another village"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "A subordinate officer consistently misses deadlines due to lack of technical training on a new portal, not laziness. As team leader, you should:", o: ["Suspend the officer immediately", "Arrange hands-on training and mentorship while setting clear weekly milestones", "Do all their work yourself", "Transfer them to a remote office"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "In ethical decision-making, when a strict rule causes unintended hardship to a terminally ill patient seeking emergency aid, an administrator should:", o: ["Reject the request mechanically", "Invoke discretionary humanitarian provisions within legal bounds while recording reasons transparently", "Bypass all records secretly", "Ask the patient to approach the High Court"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "A fire breaks out in a crowded market complex. Which agency coordinates immediate fire suppression and rescue?", o: ["Revenue Department", "State Disaster Response & Fire Services Department alongside Local Police", "Transport Department", "Forest Department"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "If a citizen files an RTI application seeking information that involves third-party commercial trade secrets, the Public Information Officer (PIO) must:", o: ["Reject the application outright without notice", "Issue a written notice to the third party inviting representation before deciding disclosure in public interest", "Provide all confidential documents immediately", "Forward the RTI to the Chief Secretary"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "Which leadership style is most effective during an acute life-threatening crisis (such as a chemical gas leak)?", o: ["Laissez-faire (hands-off)", "Decisive, command-and-control leadership with clear delegation", "Slow consensus-building over several days", "Passive observation"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "You discover an accounting error in a welfare disbursement file that you approved last week. What is the ethical action?", o: ["Hide the file so auditors do not find it", "Proactively report the discrepancy, initiate recovery/rectification, and update internal controls", "Blame the data entry operator", "Wait until the annual audit"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "Two villages are on the verge of a clash over sharing canal water during a dry spell. As Revenue Divisional Officer, you should:", o: ["Impose curfew and ban all farming", "Convene peace committee meetings with elders of both villages and enforce a transparent, rotational water-release schedule", "Favor the larger village", "Leave the matter to civil courts"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "What is the primary objective of a 'Citizen's Charter' in government offices?", o: ["To increase government revenue", "To commit to transparent service delivery standards, timelines, and grievance redressal", "To restrict public entry into offices", "To evaluate employee promotions only"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "While conducting a raid against illegal sand mining, your vehicle is blocked by an aggressive crowd. Your safest and most effective response is:", o: ["Engage in a physical altercation", "Maintain composure, record video evidence, request immediate police reinforcement, and follow legal protocol", "Abandon all seized vehicles and retreat permanently", "Confiscate mobile phones of bystanders"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "Which cognitive bias causes an administrator to rely too heavily on the very first piece of information received during an inquiry?", o: ["Confirmation Bias", "Anchoring Bias", "Hindsight Bias", "Survivorship Bias"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "A whistleblower inside your department submits documented proof of tender rigging by a senior engineer. You must:", o: ["Reveal the whistleblower's identity to the senior engineer", "Protect the whistleblower's confidentiality and initiate an independent vigilance investigation", "Destroy the documents to protect department reputation", "Ignore anonymous or internal complaints"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "In project management, what does the 'Critical Path' represent?", o: ["The cheapest sequence of tasks", "The longest sequence of dependent tasks that determines the minimum project completion time", "Tasks that can be skipped", "Post-project audit steps"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "During a heatwave alert, outdoor construction workers are collapsing due to dehydration. As Labour Officer, what immediate step should you take?", o: ["Wait for winter", "Enforce revised working hours (avoiding 12 PM–4 PM peak heat) and mandate shaded rest areas and drinking water at sites", "Fine the workers", "Close all industries permanently"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "What distinguishes 'Empathy' from 'Sympathy' in public service?", o: ["Empathy means feeling sorry from a distance", "Empathy involves understanding the citizen's perspective and acting constructively to solve their problem", "Sympathy is required by law while empathy is optional", "There is no difference"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "If a department receives 500 identical complaints about delayed caste certificates, what is the smartest systemic fix?", o: ["Hire 500 temporary clerks", "Audit the workflow bottleneck, digitize verification, and hold special camps at schools/colleges", "Close the online portal temporarily", "Reject half the applications"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "Which value from the Nolan Committee's Seven Principles of Public Life requires holders of public office to take decisions solely in terms of the public interest?", o: ["Openness", "Selflessness", "Leadership", "Objectivity"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "You notice a colleague taking credit for a data dashboard you built for the District Collector. How should you handle this professionally?", o: ["Argue loudly in front of the Collector", "Maintain calm, share your technical documentation/version history during review meetings, and focus on future deliverables", "Sabotage the dashboard", "Refuse to work on future projects"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "When allocating limited funds between preventive healthcare (clean water/sanitation) and curative hospital beds, a balanced administrator prioritizes:", o: ["Only hospital buildings", "Strong investment in preventive primary care to reduce disease burden while maintaining emergency hospital capacity", "Returning the funds unspent", "Spending purely on advertisements"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "In disaster management, what does the 'Golden Hour' refer to?", o: ["The time when media arrives", "The critical first hour after a traumatic injury/disaster when prompt medical intervention saves the maximum lives", "The hour when relief funds are sanctioned", "The final hour of rescue"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "A contractor offers you an expensive gift during Diwali while his billing file is pending on your desk. You should:", o: ["Accept it as a cultural gesture", "Politely refuse and return the gift immediately in accordance with Civil Services Conduct Rules", "Ask him to deliver it to your home instead", "Accept it and donate it to charity without reporting"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "What is 'Social Audit' in government welfare programs like MGNREGA?", o: ["Audit by chartered accountants only", "Verification of program implementation and expenditure by the local community and beneficiaries themselves", "Audit by foreign donors", "Secret police surveillance"], a: 1 },
+    { s: "Administrative Aptitude (Group 1)", q: "Which approach best resolves chronic absenteeism among field-level staff in remote tribal areas?", o: ["Issuing mass suspension orders every month", "Combining biometric/geo-tagged attendance with hardship allowances, safe housing, and regular supportive supervision", "Ignoring remote postings", "Shutting down field offices"], a: 1 }
+  ];
+
+  let timeLeft = 150 * 60;
+  let timerInterval;
+  let studentName = "";
+  let reportSummary = "";
+  let lastResultData = null;
+
+  function buildPalette() {
+    const grid = document.getElementById("palette-grid");
+    grid.innerHTML = questions.map((_, idx) => `<div class="p-btn" id="pbtn-${idx}" data-idx="${idx}">${idx + 1}</div>`).join("");
+    grid.addEventListener("click", function(e) {
+      if (e.target.classList.contains("p-btn")) {
+        const idx = e.target.getAttribute("data-idx");
+        document.getElementById(`qcard-${idx}`).scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
+  function updateAnsweredCount() {
+    let count = 0;
+    questions.forEach((_, idx) => {
+      const checked = document.querySelector(`input[name="q${idx}"]:checked`);
+      const pbtn = document.getElementById(`pbtn-${idx}`);
+      if (checked) {
+        count++;
+        if (pbtn) pbtn.classList.add("answered");
+      }
+    });
+    document.getElementById("answered-count").innerText = `${count}/150 Answered`;
+  }
+
+  function startExam() {
+    const input = document.getElementById("student-name").value.trim();
+    if (!input) { alert("Please enter your full name before starting."); return; }
+    studentName = input;
+    document.getElementById("display-name").innerText = "Student: " + studentName;
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+    renderQuestions();
+    buildPalette();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questions-container");
+    container.innerHTML = questions.map((item, idx) => `
+      <div class="q-card" id="qcard-${idx}">
+        <div class="q-section">Q${idx + 1} • ${item.s}</div>
+        <div class="q-text">${item.q}</div>
+        ${item.o.map((opt, oIdx) => `
+          <label class="option">
+            <input type="radio" name="q${idx}" value="${oIdx}"> ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+    container.addEventListener("change", updateAnsweredCount);
+  }
+
+  function updateTimer() {
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timer-display").innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+  }
+
+  function generateKeyBookPDF(data) {
+    if (!window.jspdf) { alert("PDF library loading, please tap Download PDF again in 2 seconds."); return; }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let y = 15;
+
+    doc.setFontSize(14);
+    doc.setFont(undefined, "bold");
+    doc.text("APPSC Group 1 & 2 Combined Mock Test - Day 7 Key Book", 14, y);
+    y += 7;
+    doc.setFontSize(10);
+    doc.setFont(undefined, "normal");
+    doc.text(`Student: ${data.studentName} | Score: ${data.finalScore.toFixed(2)} / 150 (Correct: ${data.correct}, Wrong: ${data.wrong}, Unanswered: ${data.skip})`, 14, y);
+    y += 8;
+    doc.line(14, y, 196, y);
+    y += 7;
+
+    data.allDetails.forEach((item) => {
+      const qLines = doc.splitTextToSize(`Q${item.num}. ${item.q}`, 180);
+      const optLines = doc.splitTextToSize(`Options: A) ${item.options[0]}  |  B) ${item.options[1]}  |  C) ${item.options[2]}  |  D) ${item.options[3]}`, 180);
+      const ansLine = `Your Answer: ${item.chosen}   |   Correct Answer: ${item.right}`;
+      const blockHeight = (qLines.length + optLines.length + 2) * 5 + 4;
+
+      if (y + blockHeight > 282) {
+        doc.addPage();
+        y = 15;
+      }
+
+      doc.setFont(undefined, "bold");
+      doc.setTextColor(15, 23, 42);
+      doc.text(qLines, 14, y);
+      y += qLines.length * 5;
+
+      doc.setFont(undefined, "normal");
+      doc.setTextColor(71, 85, 105);
+      doc.text(optLines, 14, y);
+      y += optLines.length * 5;
+
+      doc.setFont(undefined, "bold");
+      if (item.status === "correct") doc.setTextColor(22, 163, 74);
+      else if (item.status === "wrong") doc.setTextColor(220, 38, 38);
+      else doc.setTextColor(217, 119, 6);
+
+      doc.text(ansLine, 14, y);
+      y += 7;
+    });
+
+    const safeName = data.studentName.replace(/[^a-zA-Z0-9]/g, "_");
+    doc.save(`${safeName}_APPSC_Day7_150Q_KeyBook.pdf`);
+  }
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    let correct = 0, wrong = 0, skip = 0;
+    let wrongDetails = [];
+    let wrongNumbers = [];
+    let skipNumbers = [];
+    let allDetails = [];
+
+    questions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      let chosenText = "Unanswered";
+      let status = "skip";
+
+      if (!selected) {
+        skip++;
+        skipNumbers.push(`Q${idx + 1}`);
+      } else if (parseInt(selected.value) === item.a) {
+        correct++;
+        chosenText = item.o[parseInt(selected.value)];
+        status = "correct";
+      } else {
+        wrong++;
+        chosenText = item.o[parseInt(selected.value)];
+        status = "wrong";
+        wrongNumbers.push(`Q${idx + 1}`);
+        wrongDetails.push({
+          num: idx + 1,
+          q: item.q,
+          chosen: chosenText,
+          right: item.o[item.a]
+        });
+      }
+
+      allDetails.push({
+        num: idx + 1,
+        q: item.q,
+        options: item.o,
+        chosen: chosenText,
+        right: item.o[item.a],
+        status: status
+      });
+    });
+
+    const finalScore = (correct * 1) - (wrong * (1/3));
+    lastResultData = { studentName, finalScore, correct, wrong, skip, allDetails };
+
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    document.getElementById("res-student").innerText = `Candidate: ${studentName}`;
+    document.getElementById("res-score").innerText = `${finalScore.toFixed(2)} / 150`;
+    document.getElementById("res-correct").innerText = correct;
+    document.getElementById("res-wrong").innerText = wrong;
+    document.getElementById("res-skip").innerText = skip;
+
+    const reviewContainer = document.getElementById("wrong-review-list");
+    if (wrongDetails.length === 0) {
+      reviewContainer.innerHTML = "<p>Excellent! Zero wrong answers.</p>";
+    } else {
+      reviewContainer.innerHTML = wrongDetails.map(w => `
+        <div class="wrong-item">
+          <strong>Q${w.num}: ${w.q}</strong><br>
+          <span style="color:#dc2626">Student Answer: ${w.chosen}</span><br>
+          <span style="color:#16a34a">Correct Answer: ${w.right}</span>
+        </div>
+      `).join("");
+    }
+
+    reportSummary = `APPSC Day 7 Weekly Mock Test Report\nStudent: ${studentName}\nFinal Score: ${finalScore.toFixed(2)} / 150\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${skip}\nWrong Questions: ${wrongNumbers.length ? wrongNumbers.join(", ") : "None"}\nUnanswered Questions: ${skipNumbers.length ? skipNumbers.join(", ") : "None"}`;
+
+    generateKeyBookPDF(lastResultData);
+  }
+
+  document.getElementById("start-btn").addEventListener("click", startExam);
+  document.getElementById("student-name").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") startExam();
+  });
+  document.getElementById("toggle-palette-btn").addEventListener("click", function() {
+    document.getElementById("palette-box").classList.toggle("hidden");
+  });
+  document.getElementById("submit-btn").addEventListener("click", submitExam);
+  document.getElementById("whatsapp-btn").addEventListener("click", function() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(reportSummary), "_blank");
+  });
+  document.getElementById("pdf-btn").addEventListener("click", function() {
+    if (lastResultData) generateKeyBookPDF(lastResultData);
+  });
+});
+</script>
+</body>
+</html>
