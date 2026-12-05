@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptitude Zero-to-Hero & Current Affairs — Day 1</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { margin: 0; background: #f4f6f9; color: #1e293b; }
+  header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  header h1 { margin: 0; font-size: 1.1rem; }
+  header .sub { font-size: 0.8rem; color: #94a3b8; }
+  .timer { background: #dc2626; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+  .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .btn { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: #1d4ed8; }
+  .btn-secondary { background: #475569; }
+  .btn-secondary:hover { background: #334155; }
+  .btn-success { background: #16a34a; }
+  .btn-success:hover { background: #15803d; }
+  .btn-warning { background: #d97706; }
+  .btn-danger { background: #dc2626; }
+  input[type="text"] { width: 100%; max-width: 380px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; margin-top: 6px; }
+  .exam-layout { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .q-panel { flex: 1 1 640px; }
+  .nav-panel { flex: 0 0 280px; position: sticky; top: 76px; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: #64748b; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+  .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.5; margin-bottom: 16px; }
+  .option { display: block; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: 0.15s; }
+  .option:hover { background: #f8fafc; border-color: #94a3b8; }
+  .option.selected { background: #eff6ff; border-color: #2563eb; font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+  .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; max-height: 360px; overflow-y: auto; }
+  .p-btn { padding: 8px 0; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+  .p-btn.active { outline: 2px solid #0f172a; }
+  .p-btn.answered { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .p-btn.review { background: #d97706; color: #fff; border-color: #d97706; }
+  .legend { display: flex; gap: 12px; font-size: 0.78rem; margin-top: 10px; color: #475569; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; }
+  .stat-val { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+  .stat-lbl { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+  .review-item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .review-item.wrong { border-left: 5px solid #dc2626; background: #fef2f2; }
+  .review-item.unanswered { border-left: 5px solid #d97706; background: #fffbeb; }
+  .review-item.correct { border-left: 5px solid #16a34a; background: #f0fdf4; }
+  .hidden { display: none !important; }
+  @media print {
+    header, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Aptitude Zero-to-Hero & Current Affairs — Day 1</h1>
+    <div class="sub">Number System (Day 1 of 3) + 1-Year Monthly Current Affairs Capsule | 50 Questions | 50 Mins | +1 / -0.33</div>
+  </div>
+  <div id="timerBox" class="timer hidden">Time Left: <span id="timerText">50:00</span></div>
+</header>
+
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <h2>Exam Instructions</h2>
+    <ul>
+      <li><strong>Total Questions:</strong> 50 Multiple Choice Questions (MCQs)</li>
+      <li><strong>Duration:</strong> 50 Minutes</li>
+      <li><strong>Marking Scheme:</strong> +1 mark for each correct answer, -0.33 negative mark for each wrong answer, 0 for unattempted questions.</li>
+      <li><strong>Post-Exam Key Book:</strong> After submission, you can view wrong/unattempted questions with explanations and print/save the complete Answer Key PDF.</li>
+    </ul>
+    <div style="margin: 18px 0;">
+      <label for="studentName"><strong>Enter Student Full Name / Roll No:</strong></label><br>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta P - Batch A" />
+    </div>
+    <button type="button" class="btn" onclick="startExam()">Start Exam Now</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="examScreen" class="exam-layout hidden">
+    <div class="card q-panel">
+      <div class="q-meta">
+        <span id="qNumber">Question 1 of 50</span>
+        <span id="qTopic">Section</span>
+      </div>
+      <div id="qText" class="q-text"></div>
+      <div id="optionsContainer"></div>
+      <div class="controls">
+        <button type="button" class="btn btn-secondary" onclick="prevQ()">Previous</button>
+        <button type="button" class="btn" onclick="nextQ()">Save &amp; Next</button>
+        <button type="button" class="btn btn-warning" onclick="toggleReview()">Mark for Review</button>
+        <button type="button" class="btn btn-secondary" onclick="clearResponse()">Clear</button>
+        <button type="button" class="btn btn-danger" style="margin-left:auto;" onclick="confirmSubmit()">Submit Exam</button>
+      </div>
+    </div>
+
+    <div class="card nav-panel">
+      <strong>Question Palette</strong>
+      <div class="legend">
+        <span><i class="dot" style="background:#16a34a;"></i>Answered</span>
+        <span><i class="dot" style="background:#d97706;"></i>Review</span>
+        <span><i class="dot" style="background:#cbd5e1;"></i>Not Visited</span>
+      </div>
+      <div id="palette" class="palette"></div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="margin:0;">Scorecard &amp; Detailed Key Book</h2>
+        <p id="candidateLabel" style="color:#475569; margin:4px 0 0 0;"></p>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" onclick="filterReview('all')">All (50)</button>
+        <button type="button" class="btn btn-danger" onclick="filterReview('wrong')">Wrong Only</button>
+        <button type="button" class="btn btn-warning" onclick="filterReview('unanswered')">Unattempted Only</button>
+        <button type="button" class="btn btn-success" onclick="window.print()">Download / Print PDF Key Book</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+    <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;">
+    <div id="reviewContainer"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"topic": "Aptitude — Number System (Day 1)", "q": "Which of the following is the smallest prime number?", "options": ["0", "1", "2", "3"], "ans": 2, "exp": "2 is the smallest prime number and the only even prime number. 1 is neither prime nor composite."}, {"topic": "Aptitude — Number System (Day 1)", "q": "How many prime numbers lie between 1 and 50?", "options": ["14", "15", "16", "17"], "ans": 1, "exp": "There are 15 prime numbers between 1 and 50: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47."}, {"topic": "Aptitude — Number System (Day 1)", "q": "What is the unit digit of 7^105?", "options": ["1", "3", "7", "9"], "ans": 2, "exp": "Cyclicity of 7 is 4 (7, 9, 3, 1). 105 mod 4 = 1, so unit digit is 7^1 = 7."}, {"topic": "Aptitude — Number System (Day 1)", "q": "If the 6-digit number 481x67 is completely divisible by 9, what is the value of digit x?", "options": ["1", "2", "5", "7"], "ans": 0, "exp": "Sum of digits = 4 + 8 + 1 + x + 6 + 7 = 26 + x. Next multiple of 9 is 27 => x = 1."}, {"topic": "Aptitude — Number System (Day 1)", "q": "What is the difference between the place value and face value of 6 in 5,86,432?", "options": ["5,994", "5,996", "6,000", "594"], "ans": 0, "exp": "Place value of 6 = 6,000; Face value = 6. Difference = 6000 - 6 = 5,994."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Find the total number of positive factors (divisors) of 120.", "options": ["12", "14", "16", "18"], "ans": 2, "exp": "120 = 2^3 * 3^1 * 5^1. Total factors = (3+1)(1+1)(1+1) = 4 * 2 * 2 = 16."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Which of the following numbers is divisible by 11?", "options": ["4832718", "4832719", "4832728", "4832818"], "ans": 0, "exp": "Odd positions sum: 4+3+7+8 = 22; Even positions sum: 8+2+1 = 11. Difference = 22 - 11 = 11 (divisible by 11)."}, {"topic": "Aptitude — Number System (Day 1)", "q": "What is the sum of the first 25 natural numbers?", "options": ["300", "325", "350", "625"], "ans": 1, "exp": "Sum = n(n+1)/2 = 25 * 26 / 2 = 325."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Find the unit digit of the product: 246 * 319 * 483 * 527.", "options": ["2", "4", "6", "8"], "ans": 1, "exp": "Multiply unit digits: 6 * 9 = 54 (4) -> 4 * 3 = 12 (2) -> 2 * 7 = 14 (4)."}, {"topic": "Aptitude — Number System (Day 1)", "q": "A number when divided by 56 leaves a remainder of 29. What remainder will it leave when divided by 8?", "options": ["3", "4", "5", "6"], "ans": 2, "exp": "Since 56 is divisible by 8, divide 29 by 8: 29 = 8*3 + 5. Remainder = 5."}, {"topic": "Aptitude — Number System (Day 1)", "q": "How many zeros are there at the end of 50! (50 factorial)?", "options": ["10", "11", "12", "15"], "ans": 2, "exp": "Trailing zeros = floor(50/5) + floor(50/25) = 10 + 2 = 12."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Which pair of numbers is co-prime?", "options": ["(14, 35)", "(18, 25)", "(31, 93)", "(32, 62)"], "ans": 1, "exp": "Co-prime numbers have HCF = 1. HCF(18, 25) = 1."}, {"topic": "Aptitude — Number System (Day 1)", "q": "What is the remainder when 2^31 is divided by 5?", "options": ["1", "2", "3", "4"], "ans": 2, "exp": "2^4 = 16 ≡ 1 (mod 5). 2^31 = (2^4)^7 * 2^3 ≡ 1 * 8 ≡ 3 (mod 5)."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Find the sum of all even numbers from 2 to 40.", "options": ["400", "410", "420", "440"], "ans": 2, "exp": "There are 20 even numbers. Sum = n(n+1) = 20 * 21 = 420."}, {"topic": "Aptitude — Number System (Day 1)", "q": "If 1^2 + 2^2 + 3^2 + ... + 10^2 = 385, then find 2^2 + 4^2 + 6^2 + ... + 20^2.", "options": ["770", "1155", "1540", "3850"], "ans": 2, "exp": "Factor out 2^2 = 4: 4 * 385 = 1540."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Which of the following is an irrational number?", "options": ["0.333...", "sqrt(49)", "22/7", "sqrt(5)"], "ans": 3, "exp": "sqrt(5) cannot be written as a ratio of two integers p/q and has a non-terminating non-repeating decimal."}, {"topic": "Aptitude — Number System (Day 1)", "q": "What is the smallest 4-digit number completely divisible by 18?", "options": ["1000", "1008", "1018", "1026"], "ans": 1, "exp": "1000 / 18 = 55 remainder 10. Smallest 4-digit multiple = 1000 + (18 - 10) = 1008."}, {"topic": "Aptitude — Number System (Day 1)", "q": "The sum of two numbers is 45 and their difference is 13. Find the larger number.", "options": ["26", "28", "29", "32"], "ans": 2, "exp": "Larger number = (45 + 13) / 2 = 58 / 2 = 29."}, {"topic": "Aptitude — Number System (Day 1)", "q": "What is the unit digit of (4387)^245 * (621)^72?", "options": ["1", "3", "7", "9"], "ans": 2, "exp": "Unit digit of 7^245 (245 mod 4 = 1) is 7; unit digit of 1^72 is 1. 7 * 1 = 7."}, {"topic": "Aptitude — Number System (Day 1)", "q": "How many 3-digit numbers are divisible by 7?", "options": ["127", "128", "129", "130"], "ans": 1, "exp": "First = 105 (7*15), Last = 994 (7*142). Count = 142 - 15 + 1 = 128."}, {"topic": "Aptitude — Number System (Day 1)", "q": "If n is a natural number, then (6n^2 + 6n) is always divisible by:", "options": ["6 only", "12", "18", "24"], "ans": 1, "exp": "6n(n+1): n(n+1) is always even (divisible by 2), so 6 * 2 = 12 always divides it."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Convert the recurring decimal 0.454545... into a fraction in simplest form.", "options": ["45/100", "5/11", "9/20", "4/9"], "ans": 1, "exp": "0.45 bar = 45/99 = 5/11."}, {"topic": "Aptitude — Number System (Day 1)", "q": "What is the sum of the first 15 odd natural numbers?", "options": ["150", "200", "225", "255"], "ans": 2, "exp": "Sum of first n odd numbers = n^2 = 15^2 = 225."}, {"topic": "Aptitude — Number System (Day 1)", "q": "Find the remainder when (17^23 + 29^23) is divided by 23.", "options": ["0", "1", "17", "22"], "ans": 0, "exp": "a^n + b^n is always divisible by (a + b) when n is odd. 17 + 29 = 46, which is divisible by 23."}, {"topic": "Aptitude — Number System (Day 1)", "q": "The product of two consecutive even integers is 528. What is the smaller integer?", "options": ["20", "22", "24", "26"], "ans": 1, "exp": "22 * 24 = 528, so the smaller even integer is 22."}, {"topic": "Current Affairs — National & Governance", "q": "Under Article 356 of the Constitution of India, President's Rule in a state can be extended beyond one year only if:", "options": ["The Governor recommends it twice", "A National Emergency is in operation and Election Commission certifies elections cannot be held", "The Rajya Sabha passes a special resolution", "The Supreme Court approves"], "ans": 1, "exp": "44th Amendment restricts extension beyond 1 year unless National Emergency is active and ECI certifies elections cannot be conducted."}, {"topic": "Current Affairs — Economy & Banking", "q": "Which body determines the policy repo rate in India under the flexible inflation targeting framework?", "options": ["Ministry of Finance", "Monetary Policy Committee (MPC)", "NITI Aayog", "Financial Stability and Development Council"], "ans": 1, "exp": "The 6-member Monetary Policy Committee (MPC) chaired by the RBI Governor sets the benchmark repo rate."}, {"topic": "Current Affairs — Government Schemes", "q": "PM Surya Ghar: Muft Bijli Yojana aims to provide free electricity up to how many units per month to 1 crore households?", "options": ["100 units", "200 units", "300 units", "400 units"], "ans": 2, "exp": "PM Surya Ghar provides subsidies for rooftop solar installations enabling up to 300 units of free electricity per month."}, {"topic": "Current Affairs — International Relations", "q": "Which African regional bloc was admitted as a permanent member of the G20 during India's Presidency?", "options": ["ECOWAS", "African Union (AU)", "SADC", "COMESA"], "ans": 1, "exp": "The African Union (55 member states) became a permanent G20 member at the New Delhi Summit."}, {"topic": "Current Affairs — Polity & Law", "q": "The three new criminal laws (BNS, BNSS, BSA) replaced which colonial-era statutes respectively?", "options": ["IPC, CrPC, Indian Evidence Act", "CrPC, IPC, Contract Act", "IPC, Evidence Act, Civil Procedure Code", "IT Act, IPC, CrPC"], "ans": 0, "exp": "Bharatiya Nyaya Sanhita (IPC), Bharatiya Nagarik Suraksha Sanhita (CrPC), and Bharatiya Sakshya Adhiniyam (Evidence Act)."}, {"topic": "Current Affairs — Economy", "q": "What is India's target year to achieve Net Zero carbon emissions as announced at COP26?", "options": ["2047", "2050", "2060", "2070"], "ans": 3, "exp": "India committed to the Panchamrit targets, including achieving Net Zero emissions by 2070."}, {"topic": "Current Affairs — Science & AI", "q": "The IndiaAI Mission approved by the Union Cabinet primarily aims to build sovereign computing capacity of over how many GPUs?", "options": ["1,000 GPUs", "5,000 GPUs", "10,000 GPUs", "50,000 GPUs"], "ans": 2, "exp": "The IndiaAI Mission targets over 10,000 GPUs via public-private partnerships to democratize AI compute access."}, {"topic": "Current Affairs — Environment & Ecology", "q": "Which international alliance was launched by India to conserve seven major big cat species globally?", "options": ["Global Tiger Forum", "International Big Cat Alliance (IBCA)", "Project Snow Leopard", "CA|TS Coalition"], "ans": 1, "exp": "IBCA focuses on conserving Tiger, Lion, Leopard, Snow Leopard, Cheetah, Jaguar, and Puma."}, {"topic": "Current Affairs — Economy & Infrastructure", "q": "What does 'PM Gati Shakti' primarily integrate across 16 central ministries?", "options": ["Rural health insurance", "Multimodal logistics and infrastructure planning", "Direct benefit transfer for farmers", "Digital university courses"], "ans": 1, "exp": "PM Gati Shakti is a GIS-based National Master Plan for multimodal connectivity and logistics efficiency."}, {"topic": "Current Affairs — Defence & Security", "q": "Exercise 'Dharma Guardian' is a bilateral annual military exercise conducted between India and:", "options": ["France", "Japan", "Australia", "Singapore"], "ans": 1, "exp": "Dharma Guardian is a joint army exercise between India and Japan."}, {"topic": "Current Affairs — Social Sector", "q": "Which constitutional amendment provides 33% reservation for women in the Lok Sabha and State Legislative Assemblies?", "options": ["104th Amendment", "105th Amendment", "106th Amendment", "107th Amendment"], "ans": 2, "exp": "The 106th Constitutional Amendment Act (Nari Shakti Vandan Adhiniyam) mandates 33% seats for women."}, {"topic": "Current Affairs — Economy", "q": "Unified Payments Interface (UPI) is operated by which umbrella organization?", "options": ["SEBI", "NPCI", "SIDBI", "NABARD"], "ans": 1, "exp": "National Payments Corporation of India (NPCI) operates UPI, RuPay, IMPS, and NACH."}, {"topic": "Current Affairs — State & Regional (AP)", "q": "Polavaram Irrigation Project is a multi-purpose national project constructed across which river in Andhra Pradesh?", "options": ["Krishna", "Godavari", "Pennar", "Tungabhadra"], "ans": 1, "exp": "The Polavaram project is built on the Godavari River in Eluru/Alluri Sitharama Raju districts of Andhra Pradesh."}, {"topic": "Current Affairs — Environment", "q": "Ramsar Sites in India are wetlands designated under an international treaty originally signed in 1971 in which country?", "options": ["Switzerland", "Iran", "Kenya", "Japan"], "ans": 1, "exp": "The Ramsar Convention on Wetlands was signed in Ramsar, Iran in 1971."}, {"topic": "Current Affairs — Reports & Indices", "q": "The Human Development Index (HDI) is published annually by:", "options": ["World Bank", "UNDP", "IMF", "WEF"], "ans": 1, "exp": "United Nations Development Programme (UNDP) publishes the HDI based on life expectancy, education, and per capita GNI."}, {"topic": "Current Affairs — Science & Space", "q": "Gaganyaan mission aims to demonstrate India's human spaceflight capability by sending a crew to an orbit of:", "options": ["100 km", "400 km", "1,200 km", "36,000 km"], "ans": 1, "exp": "Gaganyaan will carry a 3-member crew to a Low Earth Orbit (LEO) of around 400 km."}, {"topic": "Current Affairs — Economy", "q": "Which committee recommended the '4% (+/- 2%)' Consumer Price Index (CPI) inflation target for the RBI?", "options": ["Narasimham Committee", "Urjit Patel Committee", "Rangarajan Committee", "Kelkar Committee"], "ans": 1, "exp": "The Urjit Patel Committee recommended CPI-based flexible inflation targeting of 4% with a +/- 2% band."}, {"topic": "Current Affairs — Polity", "q": "Which schedule of the Indian Constitution deals with anti-defection provisions?", "options": ["Eighth Schedule", "Ninth Schedule", "Tenth Schedule", "Eleventh Schedule"], "ans": 2, "exp": "The Tenth Schedule, added by the 52nd Amendment Act (1985), contains anti-defection rules."}, {"topic": "Current Affairs — Awards & Culture", "q": "Classical Language status in India was recently extended to five more languages in October 2024, bringing the total number of Classical Languages to:", "options": ["6", "9", "11", "14"], "ans": 2, "exp": "With Marathi, Pali, Prakrit, Assamese, and Bengali added to Tamil, Sanskrit, Kannada, Telugu, Malayalam, and Odia, the total is 11."}, {"topic": "Current Affairs — Economy & Trade", "q": "India's Production Linked Incentive (PLI) scheme covers how many key manufacturing sectors?", "options": ["10", "12", "14", "16"], "ans": 2, "exp": "The PLI scheme spans 14 strategic sectors including electronics, pharma, solar PV, automobiles, and textiles."}, {"topic": "Current Affairs — Geography & Disaster Mgmt", "q": "The National Disaster Management Authority (NDMA) is ex-officio chaired by the:", "options": ["Union Home Minister", "Prime Minister of India", "Cabinet Secretary", "President of India"], "ans": 1, "exp": "Under the Disaster Management Act, 2005, the Prime Minister is the ex-officio Chairperson of NDMA."}, {"topic": "Current Affairs — International Organizations", "q": "Where is the headquarters of the International Solar Alliance (ISA) located?", "options": ["New Delhi", "Gurugram", "Bengaluru", "Gandhinagar"], "ans": 1, "exp": "The ISA Secretariat is headquartered at the National Institute of Solar Energy (NISE) campus in Gurugram, Haryana."}, {"topic": "Current Affairs — Economy", "q": "What does 'CBDC' stand for in the context of RBI's e-Rupee pilot?", "options": ["Central Bank Digital Currency", "Commercial Banking Direct Credit", "Central Board of Direct Currency", "Cross-Border Digital Clearing"], "ans": 0, "exp": "CBDC stands for Central Bank Digital Currency, issued in digital form by the Reserve Bank of India."}, {"topic": "Current Affairs — Agriculture", "q": "Minimum Support Price (MSP) in India is recommended to the Government by:", "options": ["FCI", "CACP", "NABARD", "APEDA"], "ans": 1, "exp": "The Commission for Agricultural Costs and Prices (CACP) recommends MSPs for 22 mandated crops."}, {"topic": "Current Affairs — Polity & Institutions", "q": "Who appoints the Chief Election Commissioner and Election Commissioners under the 2023 Act?", "options": ["President on advice of a Selection Committee (PM, Union Minister, Leader of Opposition)", "Chief Justice of India alone", "Lok Sabha Speaker", "UPSC Chairperson"], "ans": 0, "exp": "The Chief Election Commissioner and Other Election Commissioners Act, 2023 establishes a 3-member selection committee comprising the PM, a Union Cabinet Minister, and the Leader of Opposition in Lok Sabha."}];
+const DURATION_SECONDS = 50 * 60;
+const POS_MARK = 1;
+const NEG_MARK = 0.33;
+
+let currentIdx = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let markedReview = new Array(QUESTIONS.length).fill(false);
+let remaining = DURATION_SECONDS;
+let timerInterval = null;
+let studentName = "Candidate";
+
+function startExam() {
+  const input = document.getElementById("studentName").value.trim();
+  if (!input) {
+    alert("Please enter your name or roll number before starting.");
+    return;
+  }
+  studentName = input;
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  document.getElementById("timerBox").classList.remove("hidden");
+  buildPalette();
+  renderQuestion();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function tick() {
+  remaining--;
+  if (remaining <= 0) {
+    clearInterval(timerInterval);
+    submitExam();
+    return;
+  }
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  document.getElementById("timerText").textContent =
+    String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function buildPalette() {
+  const pal = document.getElementById("palette");
+  pal.innerHTML = "";
+  QUESTIONS.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "p-btn";
+    btn.id = "pal_" + idx;
+    btn.textContent = idx + 1;
+    btn.onclick = () => { currentIdx = idx; renderQuestion(); };
+    pal.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  QUESTIONS.forEach((_, idx) => {
+    const btn = document.getElementById("pal_" + idx);
+    btn.className = "p-btn";
+    if (idx === currentIdx) btn.classList.add("active");
+    if (markedReview[idx]) btn.classList.add("review");
+    else if (answers[idx] !== null) btn.classList.add("answered");
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIdx];
+  document.getElementById("qNumber").textContent = "Question " + (currentIdx + 1) + " of " + QUESTIONS.length;
+  document.getElementById("qTopic").textContent = q.topic;
+  document.getElementById("qText").textContent = (currentIdx + 1) + ". " + q.q;
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option" + (answers[currentIdx] === i ? " selected" : "");
+    div.textContent = letters[i] + ". " + opt;
+    div.onclick = () => {
+      answers[currentIdx] = i;
+      renderQuestion();
+    };
+    container.appendChild(div);
+  });
+  updatePalette();
+}
+
+function prevQ() {
+  if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+}
+
+function nextQ() {
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; renderQuestion(); }
+}
+
+function toggleReview() {
+  markedReview[currentIdx] = !markedReview[currentIdx];
+  updatePalette();
+}
+
+function clearResponse() {
+  answers[currentIdx] = null;
+  markedReview[currentIdx] = false;
+  renderQuestion();
+}
+
+function confirmSubmit() {
+  const answeredCount = answers.filter(a => a !== null).length;
+  if (confirm("You have answered " + answeredCount + " out of " + QUESTIONS.length + " questions. Submit exam now?")) {
+    submitExam();
+  }
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("timerBox").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  QUESTIONS.forEach((q, idx) => {
+    if (answers[idx] === null) unattempted++;
+    else if (answers[idx] === q.ans) correct++;
+    else wrong++;
+  });
+
+  const score = (correct * POS_MARK - wrong * NEG_MARK).toFixed(2);
+  const maxScore = (QUESTIONS.length * POS_MARK).toFixed(2);
+  const accuracy = (correct + wrong) > 0 ? ((correct / (correct + wrong)) * 100).toFixed(1) + "%" : "0%";
+
+  document.getElementById("candidateLabel").textContent =
+    "Student: " + studentName + " | Submitted on: " + new Date().toLocaleString();
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-box"><div class="stat-val">${score} / ${maxScore}</div><div class="stat-lbl">Net Score</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:#16a34a;">${correct}</div><div class="stat-lbl">Correct (+${POS_MARK})</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:#dc2626;">${wrong}</div><div class="stat-lbl">Wrong (-${NEG_MARK})</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:#d97706;">${unattempted}</div><div class="stat-lbl">Unattempted (0)</div></div>
+    <div class="stat-box"><div class="stat-val">${accuracy}</div><div class="stat-lbl">Accuracy</div></div>
+  `;
+
+  renderReview("all");
+}
+
+function filterReview(mode) {
+  renderReview(mode);
+}
+
+function renderReview(mode) {
+  const container = document.getElementById("reviewContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  QUESTIONS.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const status = userAns === null ? "unanswered" : (userAns === q.ans ? "correct" : "wrong");
+    if (mode !== "all" && mode !== status) return;
+
+    const div = document.createElement("div");
+    div.className = "review-item " + status;
+    const yourText = userAns === null ? "Not Attempted" : letters[userAns] + ". " + q.options[userAns];
+    const corrText = letters[q.ans] + ". " + q.options[q.ans];
+
+    div.innerHTML = `
+      <div style="font-size:0.8rem; color:#475569; margin-bottom:4px;"><strong>Q${idx + 1}</strong> | ${q.topic} | Status: <strong>${status.toUpperCase()}</strong></div>
+      <div style="font-weight:600; margin-bottom:8px;">${q.q}</div>
+      <div style="font-size:0.92rem;"><strong>Your Answer:</strong> ${yourText}</div>
+      <div style="font-size:0.92rem; color:#15803d;"><strong>Correct Answer:</strong> ${corrText}</div>
+      <div style="font-size:0.88rem; color:#334155; margin-top:6px;"><strong>Explanation:</strong> ${q.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
