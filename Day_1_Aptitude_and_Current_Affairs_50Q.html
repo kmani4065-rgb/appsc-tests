@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1: Aptitude & Current Affairs (50 Questions Practice Module)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --correct: #15803d;
+    --correct-bg: #dcfce7;
+    --wrong: #b91c1c;
+    --wrong-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+    color: #fff; padding: 1.5rem 2rem; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 1rem;
+  }
+  header h1 { font-size: 1.35rem; font-weight: 700; }
+  header p { font-size: 0.88rem; opacity: 0.9; }
+  .timer-box {
+    background: rgba(255,255,255,0.16); padding: 0.5rem 1rem; border-radius: 8px;
+    font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px;
+  }
+  .container { max-width: 1100px; margin: 1.5rem auto 4rem; padding: 0 1.25rem; }
+  .tabs { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 0.65rem 1.25rem; border: 1px solid var(--border); background: var(--card);
+    border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text); transition: 0.2s;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  /* Notes Grid */
+  .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+  .note-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.35rem; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .note-card h3 { color: var(--primary); margin-bottom: 0.75rem; font-size: 1.1rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 0.4rem; }
+  .note-card.ca h3 { color: var(--accent); border-bottom-color: var(--accent-light); }
+  .note-card ul { padding-left: 1.2rem; }
+  .note-card li { margin-bottom: 0.45rem; font-size: 0.94rem; }
+
+  /* Controls & Filters */
+  .toolbar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 0.75rem;
+  }
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 0.45rem 0.95rem; border: 1px solid var(--border); background: var(--bg);
+    border-radius: 6px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .progress-pill { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.35rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; font-size: 0.82rem; }
+  .badge {
+    padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 700; text-transform: uppercase;
+  }
+  .badge-apt { background: var(--primary-light); color: var(--primary); }
+  .badge-ca { background: var(--accent-light); color: var(--accent); }
+  .q-text { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.9rem; }
+  .options { display: grid; gap: 0.55rem; }
+  .opt-label {
+    display: flex; align-items: center; gap: 0.65rem; padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.15s;
+  }
+  .opt-label:hover { background: #f1f5f9; }
+  .opt-label.correct-opt { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+  .opt-label.wrong-opt { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); font-weight: 600; }
+  .explanation {
+    display: none; margin-top: 0.85rem; padding: 0.8rem 1rem; background: #f8fafc;
+    border-left: 4px solid var(--primary); border-radius: 6px; font-size: 0.9rem;
+  }
+  .submit-bar {
+    position: sticky; bottom: 1rem; background: var(--card); border: 1px solid var(--border);
+    padding: 1rem 1.5rem; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .btn-primary {
+    background: var(--primary); color: #fff; border: none; padding: 0.75rem 1.6rem;
+    border-radius: 8px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-secondary {
+    background: #e2e8f0; color: var(--text); border: none; padding: 0.75rem 1.2rem;
+    border-radius: 8px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+  }
+  #scorecard {
+    display: none; background: var(--card); border: 2px solid var(--primary);
+    border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .score-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem; margin-top: 1rem;
+  }
+  .stat-box {
+    background: var(--bg); padding: 1rem; border-radius: 8px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .stat-box h4 { font-size: 1.4rem; color: var(--primary); }
+  .stat-box span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Day 1: Aptitude & Current Affairs Practice Module</h1>
+      <p>APPSC Group 1 / Group 2 & UPSC CSE | 50 MCQs (25 Aptitude + 25 Current Affairs)</p>
+    </div>
+    <div class="timer-box">Time Left: <span id="timer">50:00</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('test-panel', this)">50-Question Practice Test</button>
+    <button class="tab-btn" onclick="switchTab('notes-panel', this)">Day 1 Study Notes (Aptitude + CA)</button>
+  </div>
+
+  <!-- NOTES TAB -->
+  <div id="notes-panel" class="section-panel">
+    <div class="notes-grid">
+      <div class="note-card">
+        <h3>1. Divisibility Rules Quick Sheet</h3>
+        <ul>
+          <li><strong>Divisible by 3 or 9:</strong> Sum of all digits is divisible by 3 or 9.</li>
+          <li><strong>Divisible by 4 / 8:</strong> Last 2 digits divisible by 4; last 3 digits divisible by 8.</li>
+          <li><strong>Divisible by 11:</strong> Difference between sum of digits at odd places and even places is 0 or a multiple of 11.</li>
+          <li><strong>7, 11, 13 Rule:</strong> Any 6-digit number of form <em>abcabc</em> is divisible by 1001 (7 × 11 × 13).</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>2. Unit Digit Cyclicity & Series Formulas</h3>
+        <ul>
+          <li><strong>0, 1, 5, 6:</strong> Always end in the same digit for any positive power.</li>
+          <li><strong>4 & 9:</strong> Odd power → 4, 9; Even power → 6, 1.</li>
+          <li><strong>2, 3, 7, 8:</strong> Cyclicity of 4. Divide exponent by 4; use remainder (if 0, use power 4).</li>
+          <li><strong>First n natural numbers:</strong> n(n+1)/2 | <strong>First n odd numbers:</strong> n² | <strong>First n even numbers:</strong> n(n+1).</li>
+        </ul>
+      </div>
+      <div class="note-card ca">
+        <h3>3. Polity, Economy & Governance Digest</h3>
+        <ul>
+          <li><strong>Article 112:</strong> Annual Financial Statement (Union Budget); <strong>Article 279A:</strong> GST Council (101st Amendment).</li>
+          <li><strong>MPC (RBI):</strong> 6-member committee fixing benchmark policy repo rate under RBI Act, 1934.</li>
+          <li><strong>New Criminal Laws:</strong> BNS (replaces IPC), BNSS (replaces CrPC), BSA (replaces Evidence Act).</li>
+          <li><strong>Flagship Schemes:</strong> PM-KISAN (₹6,000/yr in 3 installments); PM Surya Ghar (up to 300 units free rooftop solar).</li>
+        </ul>
+      </div>
+      <div class="note-card ca">
+        <h3>4. Science, Environment & AP Focus</h3>
+        <ul>
+          <li><strong>ISRO Milestones:</strong> Aditya-L1 at Sun-Earth L1 point; Vyommitra humanoid robot for Gaganyaan.</li>
+          <li><strong>Biodiversity:</strong> Kunming-Montreal GBF '30x30' target (conserve 30% land & oceans by 2030).</li>
+          <li><strong>Andhra Pradesh Highlights:</strong> Polavaram Project (Godavari River); Kolleru Lake (freshwater Ramsar site); VCIC industrial corridor; Sri City (Tirupati district).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEST TAB -->
+  <div id="test-panel" class="section-panel active">
+    <div id="scorecard">
+      <h2>Test Result Summary (Marking: +1 Correct | -0.33 Wrong)</h2>
+      <div class="score-grid">
+        <div class="stat-box"><h4 id="total-score">0.00</h4><span>Total Score / 50</span></div>
+        <div class="stat-box"><h4 id="apt-score">0 / 25</h4><span>Aptitude Correct</span></div>
+        <div class="stat-box"><h4 id="ca-score">0 / 25</h4><span>Current Affairs Correct</span></div>
+        <div class="stat-box"><h4 id="wrong-count">0</h4><span>Incorrect (-0.33 each)</span></div>
+        <div class="stat-box"><h4 id="unattempted-count">50</h4><span>Unattempted</span></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterQuestions('ALL', this)">All (50)</button>
+        <button class="filter-btn" onclick="filterQuestions('Aptitude', this)">Aptitude (25)</button>
+        <button class="filter-btn" onclick="filterQuestions('Current Affairs', this)">Current Affairs (25)</button>
+      </div>
+      <div class="progress-pill">Attempted: <span id="attempted-count">0</span> / 50</div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="submit-bar">
+      <div><strong>Ready to evaluate?</strong> Negative marking (-0.33) applies to wrong answers.</div>
+      <div style="display:flex; gap:0.75rem;">
+        <button class="btn-secondary" onclick="resetQuiz()">Reset Test</button>
+        <button class="btn-primary" id="submit-btn" onclick="submitQuiz()">Submit & View Solutions</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "section": "Aptitude", "topic": "Number System", "q": "Find the unit digit in the product: (2467)^153 × (341)^72.", "options": ["1", "3", "7", "9"], "ans": 2, "exp": "Unit digit of 7^153: 153 ÷ 4 leaves remainder 1, so 7^1 = 7. Unit digit of 1^72 is always 1. Product: 7 × 1 = 7."}, {"id": 2, "section": "Aptitude", "topic": "Number System", "q": "If the 6-digit number 479xyz is exactly divisible by 7, 11, and 13, then what is the value of (y + z) ÷ x?", "options": ["2", "4", "11/4", "7/4"], "ans": 1, "exp": "LCM(7, 11, 13) = 1001. Any 3-digit number abc multiplied by 1001 gives abcabc. Thus 479xyz = 479479, so x=4, y=7, z=9. (7 + 9) ÷ 4 = 16 ÷ 4 = 4."}, {"id": 3, "section": "Aptitude", "topic": "Number System", "q": "What is the least number that must be subtracted from 13601 so that the remainder is divisible by 87?", "options": ["23", "29", "31", "37"], "ans": 1, "exp": "Divide 13601 by 87: 13601 = 87 × 156 + 29. Therefore, subtracting the remainder 29 makes it exactly divisible by 87."}, {"id": 4, "section": "Aptitude", "topic": "Number System", "q": "Find the remainder when (67^67 + 67) is divided by 68.", "options": ["1", "63", "66", "67"], "ans": 2, "exp": "67 ≡ -1 (mod 68). So 67^67 + 67 ≡ (-1)^67 + (-1) = -1 - 1 = -2 ≡ 66 (mod 68)."}, {"id": 5, "section": "Aptitude", "topic": "Number System", "q": "How many 3-digit numbers are completely divisible by 6?", "options": ["149", "150", "151", "166"], "ans": 1, "exp": "Smallest 3-digit multiple of 6 is 102; largest is 996. Count = ((996 - 102) / 6) + 1 = (894 / 6) + 1 = 149 + 1 = 150."}, {"id": 6, "section": "Aptitude", "topic": "Number System", "q": "If a number 54k31m82 is divisible by 11, what is the maximum value of (k + m)?", "options": ["12", "13", "15", "18"], "ans": 1, "exp": "Alternating sum: (5 + k + 1 + 8) - (4 + 3 + m + 2) = 5 + k - m. For divisibility by 11, 5 + k - m = 0 or 11. If m - k = 5, max digits are m=9, k=4 (sum = 13). If k - m = 6, max digits are k=9, m=3 (sum = 12). Hence max (k + m) = 13."}, {"id": 7, "section": "Aptitude", "topic": "Number System", "q": "Find the number of trailing zeros in 100! (100 factorial).", "options": ["20", "24", "25", "28"], "ans": 1, "exp": "Number of zeros = ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24."}, {"id": 8, "section": "Aptitude", "topic": "Simplification", "q": "Simplify: (0.87 × 0.87 × 0.87 + 0.13 × 0.13 × 0.13) ÷ (0.87 × 0.87 - 0.87 × 0.13 + 0.13 × 0.13).", "options": ["0.74", "1.00", "0.87", "1.13"], "ans": 1, "exp": "Using algebraic identity (a³ + b³) / (a² - ab + b²) = a + b. Here a = 0.87, b = 0.13, so a + b = 0.87 + 0.13 = 1.00."}, {"id": 9, "section": "Aptitude", "topic": "Number System", "q": "The sum of two numbers is 45 and their difference is 1/9 of their sum. What is their LCM?", "options": ["100", "150", "200", "250"], "ans": 0, "exp": "a + b = 45; a - b = 45/9 = 5. Adding both: 2a = 50 => a = 25, b = 20. LCM(25, 20) = 100."}, {"id": 10, "section": "Aptitude", "topic": "Number System", "q": "What is the total number of prime factors in the expression: 4^11 × 7^5 × 11^2?", "options": ["18", "22", "29", "31"], "ans": 2, "exp": "Express in prime bases: (2²)^11 × 7^5 × 11^2 = 2^22 × 7^5 × 11^2. Total prime factors = 22 + 5 + 2 = 29."}, {"id": 11, "section": "Aptitude", "topic": "Simplification", "q": "Evaluate: 1 + 1 / (1 + 1 / (1 + 1/3)).", "options": ["7/4", "11/7", "4/7", "11/4"], "ans": 1, "exp": "1 + 1/3 = 4/3. Next: 1 + 1/(4/3) = 1 + 3/4 = 7/4. Finally: 1 + 1/(7/4) = 1 + 4/7 = 11/7."}, {"id": 12, "section": "Aptitude", "topic": "Number System", "q": "A number when divided by 296 leaves 75 as remainder. If the same number is divided by 37, what will be the remainder?", "options": ["1", "2", "8", "11"], "ans": 0, "exp": "Since 296 is exactly divisible by 37 (296 = 37 × 8), divide the first remainder 75 by 37: 75 = 37 × 2 + 1. Remainder is 1."}, {"id": 13, "section": "Aptitude", "topic": "Number System", "q": "Find the sum of all odd numbers between 1 and 100.", "options": ["2450", "2500", "2550", "5050"], "ans": 1, "exp": "There are 50 odd numbers from 1 to 99. Sum of first n odd numbers = n² = 50² = 2500."}, {"id": 14, "section": "Aptitude", "topic": "Number System", "q": "Which of the following numbers is completely divisible by 99?", "options": ["114345", "135792", "3572404", "913464"], "ans": 0, "exp": "A number divisible by 99 must be divisible by both 9 and 11. For 114345: sum of digits = 1+1+4+3+4+5 = 18 (divisible by 9). Alternating sum = (1+4+4) - (1+3+5) = 9 - 9 = 0 (divisible by 11)."}, {"id": 15, "section": "Aptitude", "topic": "Number System", "q": "What is the unit digit of (1234)^102 + (1234)^103?", "options": ["0", "2", "4", "6"], "ans": 0, "exp": "4^even ends in 6, and 4^odd ends in 4. Thus 6 + 4 = 10, giving unit digit 0."}, {"id": 16, "section": "Aptitude", "topic": "Simplification", "q": "Find the value of: √(15612 + √(154 + √225)).", "options": ["115", "125", "135", "145"], "ans": 1, "exp": "√225 = 15. Then √(154 + 15) = √169 = 13. Finally √(15612 + 13) = √15625 = 125."}, {"id": 17, "section": "Aptitude", "topic": "Number System", "q": "In a division sum, the divisor is 10 times the quotient and 5 times the remainder. If the remainder is 46, find the dividend.", "options": ["4236", "4306", "4336", "5336"], "ans": 3, "exp": "Remainder = 46. Divisor = 5 × 46 = 230. Quotient = 230 ÷ 10 = 23. Dividend = (230 × 23) + 46 = 5290 + 46 = 5336."}, {"id": 18, "section": "Aptitude", "topic": "Number System", "q": "How many factors does the number 360 have?", "options": ["18", "20", "24", "30"], "ans": 2, "exp": "Prime factorization: 360 = 2³ × 3² × 5¹. Total factors = (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24."}, {"id": 19, "section": "Aptitude", "topic": "Number System", "q": "What is the largest 4-digit number exactly divisible by 88?", "options": ["9944", "9768", "9988", "8888"], "ans": 0, "exp": "Largest 4-digit number is 9999. 9999 ÷ 88 gives quotient 113 and remainder 55. Required number = 9999 - 55 = 9944."}, {"id": 20, "section": "Aptitude", "topic": "Simplification", "q": "If x + 1/x = 5, find the value of x³ + 1/x³.", "options": ["110", "115", "125", "140"], "ans": 0, "exp": "x³ + 1/x³ = (x + 1/x)³ - 3(x + 1/x) = 5³ - 3(5) = 125 - 15 = 110."}, {"id": 21, "section": "Aptitude", "topic": "Number System", "q": "Find the sum of the first 20 terms of the series: 1/(1×2) + 1/(2×3) + 1/(3×4) + ... + 1/(20×21).", "options": ["19/20", "20/21", "21/20", "1/21"], "ans": 1, "exp": "Telescoping series: (1 - 1/2) + (1/2 - 1/3) + ... + (1/20 - 1/21) = 1 - 1/21 = 20/21."}, {"id": 22, "section": "Aptitude", "topic": "Number System", "q": "The difference between a two-digit number and the number obtained by interchanging its digits is 36. What is the difference between the two digits of the number?", "options": ["3", "4", "6", "9"], "ans": 1, "exp": "(10x + y) - (10y + x) = 9(x - y) = 36 => x - y = 36 ÷ 9 = 4."}, {"id": 23, "section": "Aptitude", "topic": "Simplification", "q": "Convert the recurring decimal 0.454545... into a vulgar fraction in simplest form.", "options": ["45/99", "5/11", "9/20", "45/100"], "ans": 1, "exp": "0.45̅ = 45/99. Dividing numerator and denominator by 9 gives 5/11."}, {"id": 24, "section": "Aptitude", "topic": "Number System", "q": "Find the remainder when 2^31 is divided by 5.", "options": ["1", "2", "3", "4"], "ans": 2, "exp": "2^4 = 16 ≡ 1 (mod 5). 2^31 = (2^4)^7 × 2^3 ≡ 1^7 × 8 = 8 ≡ 3 (mod 5)."}, {"id": 25, "section": "Aptitude", "topic": "Number System", "q": "If 'n' is a natural number, then (6n² + 6n) is always divisible by:", "options": ["6 only", "12 only", "Both 6 and 12", "18 only"], "ans": 2, "exp": "6n² + 6n = 6n(n + 1). Since n(n + 1) is the product of two consecutive integers, it is always even (divisible by 2). Hence 6 × 2 = 12, so it is always divisible by both 6 and 12."}, {"id": 26, "section": "Current Affairs", "topic": "Polity & Governance", "q": "Under which Article of the Indian Constitution is the Annual Financial Statement (Union Budget) laid before both Houses of Parliament?", "options": ["Article 110", "Article 112", "Article 117", "Article 280"], "ans": 1, "exp": "Article 112 mandates the President to cause the Annual Financial Statement to be laid before both Houses of Parliament every financial year."}, {"id": 27, "section": "Current Affairs", "topic": "Economy & Banking", "q": "Which body in India is responsible for deciding the benchmark policy repo rate under the inflation-targeting framework?", "options": ["Financial Stability and Development Council (FSDC)", "Monetary Policy Committee (MPC)", "Department of Economic Affairs", "NITI Aayog Governing Council"], "ans": 1, "exp": "The 6-member Monetary Policy Committee (MPC), constituted under Section 45ZB of the RBI Act, 1934, fixes the benchmark policy repo rate."}, {"id": 28, "section": "Current Affairs", "topic": "Andhra Pradesh Affairs", "q": "The Polavaram Irrigation Project, accorded National Project status under the AP Reorganization Act, 2014, is constructed across which river?", "options": ["Krishna", "Godavari", "Pennar", "Tungabhadra"], "ans": 1, "exp": "The Polavaram multi-purpose irrigation project is built on the Godavari River in Andhra Pradesh."}, {"id": 29, "section": "Current Affairs", "topic": "Science & Space", "q": "ISRO's Aditya-L1 mission is positioned in a halo orbit around Lagrange Point 1 (L1) primarily to study:", "options": ["Lunar south pole water-ice deposits", "Solar corona, photosphere, and space weather", "Venusian atmospheric sulfuric clouds", "Deep-space gravitational waves"], "ans": 1, "exp": "Aditya-L1 is India's first space-based solar observatory placed at the Sun-Earth L1 point (~1.5 million km from Earth) to continuously observe the Sun."}, {"id": 30, "section": "Current Affairs", "topic": "Environment & Ecology", "q": "Which wetland in Andhra Pradesh is the largest freshwater lake in India and a designated Ramsar site located between the Krishna and Godavari deltas?", "options": ["Pulicat Lake", "Kolleru Lake", "Kambalakonda", "Coringa Sanctuary"], "ans": 1, "exp": "Kolleru Lake is a major freshwater wetland and Ramsar site situated between the Krishna and Godavari river basins in Andhra Pradesh."}, {"id": 31, "section": "Current Affairs", "topic": "Polity & Constitution", "q": "Which Constitutional Amendment Act introduced the Goods and Services Tax (GST) Council under Article 279A?", "options": ["99th Amendment Act", "100th Amendment Act", "101st Amendment Act", "102nd Amendment Act"], "ans": 2, "exp": "The 101st Constitutional Amendment Act, 2016 introduced GST and inserted Article 279A establishing the GST Council."}, {"id": 32, "section": "Current Affairs", "topic": "International Relations", "q": "Which of the following countries is NOT a member of the QUAD (Quadrilateral Security Dialogue)?", "options": ["India", "Australia", "Japan", "South Korea"], "ans": 3, "exp": "The QUAD comprises four democracies: Australia, India, Japan, and the United States."}, {"id": 33, "section": "Current Affairs", "topic": "Science & Technology", "q": "What is the primary objective of the 'IndiaAI Mission' approved by the Union Cabinet?", "options": ["Building sovereign compute infrastructure, foundation models, and AI datasets", "Replacing all state board exams with AI grading", "Banning open-source large language models", "Privatizing ISRO launch vehicles"], "ans": 0, "exp": "The IndiaAI Mission aims to build a comprehensive AI ecosystem through high-end GPU compute capacity, indigenous foundational models, and the IndiaAI Datasets Platform."}, {"id": 34, "section": "Current Affairs", "topic": "Economy & Welfare", "q": "Under the PM-KISAN (Pradhan Mantri Kisan Samman Nidhi) scheme, eligible landholding farmer families receive annual financial support of:", "options": ["₹4,000 in two installments", "₹6,000 in three equal installments", "₹8,000 in four installments", "₹10,000 annually"], "ans": 1, "exp": "PM-KISAN provides ₹6,000 per year in three equal four-monthly installments of ₹2,000 directly into beneficiaries' bank accounts."}, {"id": 35, "section": "Current Affairs", "topic": "Andhra Pradesh Affairs", "q": "Which coastal city in Andhra Pradesh hosts the headquarters of the Eastern Naval Command of the Indian Navy?", "options": ["Kakinada", "Machilipatnam", "Visakhapatnam", "Krishnapatnam"], "ans": 2, "exp": "Visakhapatnam is the headquarters of the Indian Navy's Eastern Naval Command."}, {"id": 36, "section": "Current Affairs", "topic": "Environment & Climate", "q": "The Kunming-Montreal Global Biodiversity Framework (GBF) sets the '30x30' target, which aims to:", "options": ["Cut global carbon emissions by 30% by 2030", "Conserve at least 30% of terrestrial and marine areas by 2030", "Generate 30% of global electricity from nuclear power by 2030", "Plant 30 billion trees across 30 countries"], "ans": 1, "exp": "Target 3 of the Kunming-Montreal GBF commits nations to effectively conserve and manage at least 30% of the world's lands, inland waters, coastal areas, and oceans by 2030."}, {"id": 37, "section": "Current Affairs", "topic": "Defense & Security", "q": "INS Vikrant (IAC-1), commissioned into the Indian Navy, holds the distinction of being:", "options": ["India's first nuclear-powered ballistic missile submarine", "India's first indigenously designed and built aircraft carrier", "India's first stealth destroyer built with Russia", "India's first unmanned underwater vessel"], "ans": 1, "exp": "INS Vikrant was built by Cochin Shipyard Limited and is the first aircraft carrier designed and constructed indigenously in India."}, {"id": 38, "section": "Current Affairs", "topic": "Polity & Judiciary", "q": "Which new criminal law replaced the Indian Penal Code (IPC), 1860 across India?", "options": ["Bharatiya Nagarik Suraksha Sanhita (BNSS)", "Bharatiya Nyaya Sanhita (BNS)", "Bharatiya Sakshya Adhiniyam (BSA)", "Bharatiya Nyaya Adhiniyam (BNA)"], "ans": 1, "exp": "The Bharatiya Nyaya Sanhita (BNS) replaced the IPC, BNSS replaced the CrPC, and BSA replaced the Indian Evidence Act."}, {"id": 39, "section": "Current Affairs", "topic": "Economy & Infrastructure", "q": "The 'PM Gati Shakti' National Master Plan is primarily focused on:", "options": ["Multi-modal connectivity and integrated infrastructure planning", "Rural micro-finance self-help groups", "Primary school digital literacy", "Organic fertilizer subsidies"], "ans": 0, "exp": "PM Gati Shakti is a GIS-based digital platform bringing together ministries (Railways, Roadways, Ports, Aviation, etc.) for integrated planning of multi-modal connectivity projects."}, {"id": 40, "section": "Current Affairs", "topic": "Science & Health", "q": "India's first indigenously developed quadrivalent Human Papillomavirus (qHPV) vaccine against cervical cancer is named:", "options": ["Cervavac", "Covovax", "ZyCoV-D", "Rotavac"], "ans": 0, "exp": "Cervavac, developed by the Serum Institute of India in collaboration with DBT, is India's first indigenous qHPV vaccine."}, {"id": 41, "section": "Current Affairs", "topic": "Andhra Pradesh Geography", "q": "Which industrial corridor passes through Andhra Pradesh connecting Visakhapatnam to Chennai along the east coast?", "options": ["DMIC", "VCIC (Visakhapatnam-Chennai Industrial Corridor)", "AKIC", "CBIC"], "ans": 1, "exp": "The Visakhapatnam-Chennai Industrial Corridor (VCIC) is a key part of the East Coast Economic Corridor supported by the Asian Development Bank."}, {"id": 42, "section": "Current Affairs", "topic": "Polity & Elections", "q": "Under the Chief Election Commissioner and Other Election Commissioners Act, 2023, who chairs the Selection Committee that recommends appointments to the Election Commission of India?", "options": ["The Chief Justice of India", "The President of India", "The Prime Minister of India", "The Speaker of Lok Sabha"], "ans": 2, "exp": "The Selection Committee consists of the Prime Minister (Chairperson), the Leader of Opposition in Lok Sabha, and a Union Cabinet Minister nominated by the PM."}, {"id": 43, "section": "Current Affairs", "topic": "Reports & Indices", "q": "The Global Gender Gap Report is published annually by which international organization?", "options": ["United Nations Development Programme (UNDP)", "World Economic Forum (WEF)", "World Bank", "International Labour Organization (ILO)"], "ans": 1, "exp": "The World Economic Forum (WEF) publishes the annual Global Gender Gap Report benchmarking gender parity across four dimensions."}, {"id": 44, "section": "Current Affairs", "topic": "Science & Space", "q": "What is the name of the humanoid robot developed by ISRO to fly on uncrewed Gaganyaan test missions prior to human spaceflight?", "options": ["Vyommitra", "Daksha", "Mitra-1", "Arya"], "ans": 0, "exp": "Vyommitra ('space friend') is a female-looking spacefaring humanoid robot built by ISRO to test life-support and capsule systems in uncrewed Gaganyaan flights."}, {"id": 45, "section": "Current Affairs", "topic": "Environment & Wildlife", "q": "Project Tiger and Project Elephant in India were merged under a unified division named:", "options": ["National Wildlife Mission", "Project Tiger & Elephant Division (PT&E)", "CAMPA Core Authority", "Green India Biosphere Mission"], "ans": 1, "exp": "The Ministry of Environment, Forest and Climate Change merged the budgetary and administrative divisions of Project Tiger and Project Elephant into the Project Tiger & Elephant Division."}, {"id": 46, "section": "Current Affairs", "topic": "Economy & Digital Public Infrastructure", "q": "Unified Payments Interface (UPI) is developed and operated by which entity?", "options": ["Reserve Bank Innovation Hub", "National Payments Corporation of India (NPCI)", "Securities and Exchange Board of India (SEBI)", "State Bank of India"], "ans": 1, "exp": "NPCI, an umbrella organization for operating retail payments and settlement systems in India, developed and operates UPI."}, {"id": 47, "section": "Current Affairs", "topic": "Andhra Pradesh Economy", "q": "Sri City, one of India's leading integrated business cities and Special Economic Zones, is located in which district of Andhra Pradesh?", "options": ["Tirupati", "Anantapur", "Guntur", "Vizianagaram"], "ans": 0, "exp": "Sri City is located in Tirupati district (formerly Chittoor district) along NH-16 near the Tamil Nadu border."}, {"id": 48, "section": "Current Affairs", "topic": "Art, Culture & Heritage", "q": "Which temple complex in Telangana/Deccan region, built during the Kakatiya dynasty, was inscribed as a UNESCO World Heritage Site?", "options": ["Lepakshi Veerabhadra Temple", "Ramappa (Rudreshwara) Temple", "Thousand Pillar Temple", "Yaganti Temple"], "ans": 1, "exp": "The Kakatiya Rudreshwara (Ramappa) Temple at Palampet was inscribed on the UNESCO World Heritage List."}, {"id": 49, "section": "Current Affairs", "topic": "Governance & Schemes", "q": "The 'PM Surya Ghar: Muft Bijli Yojana' aims to provide free electricity up to how many units per month to 1 crore households through rooftop solar installations?", "options": ["100 units", "200 units", "300 units", "500 units"], "ans": 2, "exp": "PM Surya Ghar: Muft Bijli Yojana subsidizes residential rooftop solar panels to provide up to 300 units of free electricity per month."}, {"id": 50, "section": "Current Affairs", "topic": "International Organizations", "q": "Which grouping recently expanded to include Egypt, Ethiopia, Iran, and the United Arab Emirates alongside Brazil, Russia, India, China, and South Africa?", "options": ["G20", "BRICS", "SCO", "ASEAN"], "ans": 1, "exp": "BRICS expanded its membership to incorporate Egypt, Ethiopia, Iran, and the UAE alongside the five original BRICS nations."}];
+let userAnswers = {};
+let submitted = false;
+let timeLeft = 50 * 60;
+let timerInterval;
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.dataset.section = item.section;
+    card.id = 'qcard-' + item.id;
+
+    const badgeClass = item.section === 'Aptitude' ? 'badge-apt' : 'badge-ca';
+    let optsHtml = '';
+    item.options.forEach((opt, oIdx) => {
+      const checked = userAnswers[item.id] === oIdx ? 'checked' : '';
+      optsHtml += `
+        <label class="opt-label" id="opt-${item.id}-${oIdx}">
+          <input type="radio" name="q_${item.id}" value="${oIdx}" ${checked} onchange="selectOption(${item.id}, ${oIdx})" ${submitted ? 'disabled' : ''}>
+          <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="badge ${badgeClass}">${item.section} • ${item.topic}</span>
+        <span>Question ${item.id} of 50</span>
+      </div>
+      <div class="q-text">${item.id}. ${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${item.id}">
+        <strong>Correct Answer: ${String.fromCharCode(65 + item.ans)}</strong><br>
+        ${item.exp}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qId, optIdx) {
+  if (submitted) return;
+  userAnswers[qId] = optIdx;
+  document.getElementById('attempted-count').textContent = Object.keys(userAnswers).length;
+}
+
+function filterQuestions(section, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.q-card').forEach(card => {
+    card.style.display = (section === 'ALL' || card.dataset.section === section) ? 'block' : 'none';
+  });
+}
+
+function switchTab(panelId, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+
+function submitQuiz() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let aptCorrect = 0, caCorrect = 0, wrong = 0, unattempted = 0;
+
+  QUESTIONS.forEach(item => {
+    const chosen = userAnswers[item.id];
+    const correctLabel = document.getElementById(`opt-${item.id}-${item.ans}`);
+    if (correctLabel) correctLabel.classList.add('correct-opt');
+
+    if (chosen === undefined) {
+      unattempted++;
+    } else if (chosen === item.ans) {
+      if (item.section === 'Aptitude') aptCorrect++;
+      else caCorrect++;
+    } else {
+      wrong++;
+      const wrongLabel = document.getElementById(`opt-${item.id}-${chosen}`);
+      if (wrongLabel) wrongLabel.classList.add('wrong-opt');
+    }
+
+    document.querySelectorAll(`input[name="q_${item.id}"]`).forEach(inp => inp.disabled = true);
+    document.getElementById(`exp-${item.id}`).style.display = 'block';
+  });
+
+  const rawScore = (aptCorrect + caCorrect) - (wrong * 0.33);
+  document.getElementById('total-score').textContent = rawScore.toFixed(2);
+  document.getElementById('apt-score').textContent = `${aptCorrect} / 25`;
+  document.getElementById('ca-score').textContent = `${caCorrect} / 25`;
+  document.getElementById('wrong-count').textContent = wrong;
+  document.getElementById('unattempted-count').textContent = unattempted;
+  document.getElementById('scorecard').style.display = 'block';
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('submit-btn').textContent = 'Test Submitted';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  submitted = false;
+  userAnswers = {};
+  timeLeft = 50 * 60;
+  document.getElementById('attempted-count').textContent = '0';
+  document.getElementById('scorecard').style.display = 'none';
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('submit-btn').textContent = 'Submit & View Solutions';
+  renderQuestions();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitQuiz();
+      return;
+    }
+    timeLeft--;
+    const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const secs = String(timeLeft % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `${mins}:${secs}`;
+  }, 1000);
+}
+
+renderQuestions();
+startTimer();
+</script>
+</body>
+</html>
