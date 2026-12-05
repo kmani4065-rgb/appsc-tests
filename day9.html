@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSC Group 1 & Group 2 — Day 9 Assessment</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { margin: 0; background: #f4f6f9; color: #1e293b; }
+  header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  header h1 { margin: 0; font-size: 1.1rem; }
+  header .sub { font-size: 0.8rem; color: #94a3b8; }
+  .timer { background: #dc2626; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+  .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .btn { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: #1d4ed8; }
+  .btn-secondary { background: #475569; }
+  .btn-secondary:hover { background: #334155; }
+  .btn-success { background: #16a34a; }
+  .btn-success:hover { background: #15803d; }
+  .btn-warning { background: #d97706; }
+  .btn-danger { background: #dc2626; }
+  input[type="text"] { width: 100%; max-width: 380px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; margin-top: 6px; }
+  .exam-layout { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .q-panel { flex: 1 1 640px; }
+  .nav-panel { flex: 0 0 280px; position: sticky; top: 76px; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: #64748b; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+  .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.5; margin-bottom: 16px; }
+  .option { display: block; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: 0.15s; }
+  .option:hover { background: #f8fafc; border-color: #94a3b8; }
+  .option.selected { background: #eff6ff; border-color: #2563eb; font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+  .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; max-height: 360px; overflow-y: auto; }
+  .p-btn { padding: 8px 0; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+  .p-btn.active { outline: 2px solid #0f172a; }
+  .p-btn.answered { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .p-btn.review { background: #d97706; color: #fff; border-color: #d97706; }
+  .legend { display: flex; gap: 12px; font-size: 0.78rem; margin-top: 10px; color: #475569; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; text-align: center; }
+  .stat-val { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+  .stat-lbl { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+  .review-item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .review-item.wrong { border-left: 5px solid #dc2626; background: #fef2f2; }
+  .review-item.unanswered { border-left: 5px solid #d97706; background: #fffbeb; }
+  .review-item.correct { border-left: 5px solid #16a34a; background: #f0fdf4; }
+  .hidden { display: none !important; }
+  @media print {
+    header, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>APPSC Group 1 & Group 2 — Day 9 Assessment</h1>
+    <div class="sub">General Science, Space/Defence Tech & Data Interpretation | 60 Questions | 60 Mins | +1 / -0.33</div>
+  </div>
+  <div id="timerBox" class="timer hidden">Time Left: <span id="timerText">60:00</span></div>
+</header>
+
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <h2>Exam Instructions</h2>
+    <ul>
+      <li><strong>Total Questions:</strong> 60 Multiple Choice Questions (MCQs)</li>
+      <li><strong>Duration:</strong> 60 Minutes</li>
+      <li><strong>Marking Scheme:</strong> +1 mark for each correct answer, -0.33 negative mark for each wrong answer, 0 for unattempted questions.</li>
+      <li><strong>Post-Exam Key Book:</strong> After submission, you can view wrong/unattempted questions with explanations and print/save the complete Answer Key PDF.</li>
+    </ul>
+    <div style="margin: 18px 0;">
+      <label for="studentName"><strong>Enter Student Full Name / Roll No:</strong></label><br>
+      <input type="text" id="studentName" placeholder="e.g., Manikanta P - Batch A" />
+    </div>
+    <button type="button" class="btn" onclick="startExam()">Start Exam Now</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="examScreen" class="exam-layout hidden">
+    <div class="card q-panel">
+      <div class="q-meta">
+        <span id="qNumber">Question 1 of 60</span>
+        <span id="qTopic">Section</span>
+      </div>
+      <div id="qText" class="q-text"></div>
+      <div id="optionsContainer"></div>
+      <div class="controls">
+        <button type="button" class="btn btn-secondary" onclick="prevQ()">Previous</button>
+        <button type="button" class="btn" onclick="nextQ()">Save &amp; Next</button>
+        <button type="button" class="btn btn-warning" onclick="toggleReview()">Mark for Review</button>
+        <button type="button" class="btn btn-secondary" onclick="clearResponse()">Clear</button>
+        <button type="button" class="btn btn-danger" style="margin-left:auto;" onclick="confirmSubmit()">Submit Exam</button>
+      </div>
+    </div>
+
+    <div class="card nav-panel">
+      <strong>Question Palette</strong>
+      <div class="legend">
+        <span><i class="dot" style="background:#16a34a;"></i>Answered</span>
+        <span><i class="dot" style="background:#d97706;"></i>Review</span>
+        <span><i class="dot" style="background:#cbd5e1;"></i>Not Visited</span>
+      </div>
+      <div id="palette" class="palette"></div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="margin:0;">Scorecard &amp; Detailed Key Book</h2>
+        <p id="candidateLabel" style="color:#475569; margin:4px 0 0 0;"></p>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" onclick="filterReview('all')">All (60)</button>
+        <button type="button" class="btn btn-danger" onclick="filterReview('wrong')">Wrong Only</button>
+        <button type="button" class="btn btn-warning" onclick="filterReview('unanswered')">Unattempted Only</button>
+        <button type="button" class="btn btn-success" onclick="window.print()">Download / Print PDF Key Book</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+    <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;">
+    <div id="reviewContainer"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"topic": "Space Technology", "q": "Which launch vehicle was used by ISRO to launch the Chandrayaan-3 mission?", "options": ["PSLV-C57", "LVM3-M4", "GSLV-F12", "SSLV-D2"], "ans": 1, "exp": "ISRO used the LVM3-M4 (Launch Vehicle Mark-3) to successfully launch Chandrayaan-3 on July 14, 2023."}, {"topic": "Physics", "q": "Optical fibres work on which fundamental principle of light?", "options": ["Diffraction", "Polarisation", "Total Internal Reflection", "Interference"], "ans": 2, "exp": "Optical fibres transmit light signals over long distances using Total Internal Reflection (TIR)."}, {"topic": "Space Technology", "q": "Aditya-L1 is positioned in a halo orbit around Lagrange Point 1 (L1) of the Sun-Earth system, located approximately how far from Earth?", "options": ["1.5 lakh km", "1.5 million km", "3.84 lakh km", "15 million km"], "ans": 1, "exp": "Lagrange Point 1 (L1) lies roughly 1.5 million km (15 lakh km) from Earth toward the Sun."}, {"topic": "Physics", "q": "Which semiconductor material is most widely used in commercial photovoltaic solar cells?", "options": ["Gallium Arsenide", "Silicon", "Germanium", "Cadmium Telluride"], "ans": 1, "exp": "Crystalline silicon accounts for the vast majority of commercial solar photovoltaic cells."}, {"topic": "Defence Technology", "q": "What is the operational range of the BrahMos supersonic cruise missile's extended-range version tested by India?", "options": ["150 km", "290 km", "450-500 km", "1,500 km"], "ans": 2, "exp": "After India joined the MTCR, BrahMos range was extended from 290 km to 450–500 km."}, {"topic": "Physics", "q": "Blue colour of the clear sky is primarily caused by:", "options": ["Refraction of sunlight", "Rayleigh scattering of shorter wavelengths", "Dispersion by water droplets", "Reflection from oceans"], "ans": 1, "exp": "Atmospheric gas molecules scatter shorter blue wavelengths much more strongly than red light (Rayleigh scattering)."}, {"topic": "Nuclear Science", "q": "Which isotope is commonly used as fuel in India's Pressurised Heavy Water Reactors (PHWRs)?", "options": ["Enriched Uranium-235", "Natural Uranium (U-238 with 0.7% U-235)", "Thorium-232", "Plutonium-241"], "ans": 1, "exp": "PHWRs use natural unenriched uranium as fuel and heavy water (D2O) as both moderator and coolant."}, {"topic": "Space Technology", "q": "ISRO's second spaceport for launching Small Satellite Launch Vehicles (SSLVs) is being developed at:", "options": ["Mahendragiri", "Kulasekarapattinam", "Chandipur", "Wheeler Island"], "ans": 1, "exp": "Kulasekarapattinam in Thoothukudi district, Tamil Nadu is being developed as ISRO's second launch port."}, {"topic": "Physics", "q": "Which wave type cannot travel through a vacuum?", "options": ["X-rays", "Radio waves", "Ultrasonic waves", "Gamma rays"], "ans": 2, "exp": "Ultrasonic waves are mechanical sound waves and require a material medium to propagate."}, {"topic": "IT & Emerging Tech", "q": "In quantum computing, the basic unit of quantum information is called a:", "options": ["Byte", "Qubit", "Quark", "Quantum Gate"], "ans": 1, "exp": "A qubit (quantum bit) can exist in a superposition of 0 and 1 states simultaneously."}, {"topic": "Physics", "q": "The SI unit of electrical conductance is:", "options": ["Ohm", "Siemens", "Henry", "Farad"], "ans": 1, "exp": "Electrical conductance is the reciprocal of resistance and is measured in Siemens (S) or mho."}, {"topic": "Space Technology", "q": "NISAR is a joint Earth-observation radar satellite mission between ISRO and:", "options": ["ESA", "JAXA", "NASA", "CNES"], "ans": 2, "exp": "NISAR stands for NASA-ISRO Synthetic Aperture Radar, equipped with dual-frequency L-band and S-band radars."}, {"topic": "Physics", "q": "Which instrument is used to measure the specific gravity (relative density) of liquids?", "options": ["Hygrometer", "Hydrometer", "Barometer", "Anemometer"], "ans": 1, "exp": "A hydrometer measures the relative density of liquids based on buoyancy."}, {"topic": "Defence Technology", "q": "Project 75 of the Indian Navy involves the construction of six Scorpene-class submarines of which class?", "options": ["Arihant-class", "Kalvari-class", "Shishumar-class", "Sindhughosh-class"], "ans": 1, "exp": "Project 75 comprises six Kalvari-class diesel-electric attack submarines built at Mazagon Dock Shipbuilders."}, {"topic": "IT & Emerging Tech", "q": "What does 'CRISPR' in CRISPR-Cas9 gene editing stand for?", "options": ["Clustered Regularly Interspaced Short Palindromic Repeats", "Cellular RNA Integrated Sequence Protein Repair", "Controlled Replication of Interspaced Short Protein Repeats", "Chromosome Regulated Internal Sequence Pairing"], "ans": 0, "exp": "CRISPR stands for Clustered Regularly Interspaced Short Palindromic Repeats."}, {"topic": "Chemistry", "q": "Which gas is primarily responsible for the Bhopal Gas Tragedy of 1984?", "options": ["Phosgene", "Methyl Isocyanate (MIC)", "Carbon Monoxide", "Chlorine"], "ans": 1, "exp": "Leakage of Methyl Isocyanate (CH3NCO) from the Union Carbide plant caused the 1984 tragedy."}, {"topic": "Chemistry", "q": "Green Hydrogen is produced by:", "options": ["Steam methane reforming with carbon capture", "Electrolysis of water using renewable electricity", "Coal gasification", "Biomass pyrolysis"], "ans": 1, "exp": "Green hydrogen is generated by splitting water into hydrogen and oxygen using renewable energy sources."}, {"topic": "Chemistry", "q": "Which acid is present in ant stings and nettle leaves?", "options": ["Acetic acid", "Methanoic (Formic) acid", "Tartaric acid", "Oxalic acid"], "ans": 1, "exp": "Methanoic acid (HCOOH), commonly called formic acid, causes the burning sensation in ant stings."}, {"topic": "Environment Science", "q": "The Montreal Protocol (1987) is an international treaty designed to protect the:", "options": ["Tropical rainforests", "Stratospheric ozone layer", "Wetlands of international importance", "Endangered migratory species"], "ans": 1, "exp": "The Montreal Protocol phases out ozone-depleting substances such as CFCs and halons."}, {"topic": "Chemistry", "q": "Baking soda is chemically known as:", "options": ["Sodium carbonate", "Sodium bicarbonate", "Calcium oxychloride", "Sodium hydroxide"], "ans": 1, "exp": "Baking soda is Sodium Bicarbonate (NaHCO3), whereas washing soda is Sodium Carbonate (Na2CO3)."}, {"topic": "Environment Science", "q": "Which pollutant is the primary cause of Minamata disease?", "options": ["Cadmium", "Lead", "Methylmercury", "Arsenic"], "ans": 2, "exp": "Methylmercury bioaccumulation in fish caused neurological Minamata disease in Japan."}, {"topic": "Chemistry", "q": "Galvanisation protects iron from rusting by coating it with a thin layer of:", "options": ["Tin", "Zinc", "Nickel", "Chromium"], "ans": 1, "exp": "Zinc acts as a sacrificial anode and prevents iron oxidation even if scratched."}, {"topic": "Chemistry", "q": "Which allotrope of carbon is a good conductor of electricity?", "options": ["Diamond", "Graphite", "Fullerene C60", "Charcoal"], "ans": 1, "exp": "Graphite has delocalised pi-electrons between hexagonal layers, allowing electrical conductivity."}, {"topic": "Environment Science", "q": "Eutrophication in lakes is primarily triggered by excessive enrichment of:", "options": ["Carbon and Sulphur", "Nitrates and Phosphates", "Iron and Manganese", "Calcium and Magnesium"], "ans": 1, "exp": "Agricultural runoff rich in nitrates and phosphates causes algal blooms and oxygen depletion."}, {"topic": "Chemistry", "q": "What is the chemical composition of Dry Ice?", "options": ["Solid Carbon Monoxide", "Solid Carbon Dioxide", "Solid Nitrogen", "Frozen Heavy Water"], "ans": 1, "exp": "Dry ice is solid carbon dioxide (CO2), which sublimates directly from solid to gas at -78.5°C."}, {"topic": "Chemistry", "q": "Which noble gas is used in radiotherapy for cancer treatment?", "options": ["Argon", "Radon", "Neon", "Krypton"], "ans": 1, "exp": "Radon-222 is a radioactive noble gas historically and selectively used in brachytherapy."}, {"topic": "Environment Science", "q": "Which of the following is a secondary air pollutant?", "options": ["Carbon monoxide", "Sulphur dioxide", "Ground-level Ozone (O3)", "Nitrogen oxide"], "ans": 2, "exp": "Tropospheric ozone forms via photochemical reactions between NOx and VOCs in sunlight."}, {"topic": "Chemistry", "q": "Brass is an alloy consisting mainly of:", "options": ["Copper and Tin", "Copper and Zinc", "Copper and Nickel", "Lead and Tin"], "ans": 1, "exp": "Brass is an alloy of Copper and Zinc; Bronze is an alloy of Copper and Tin."}, {"topic": "Environment Science", "q": "Bhopal-based National Institute for Research in Environmental Health works under which apex body?", "options": ["CSIR", "ICMR", "DRDO", "ICAR"], "ans": 1, "exp": "NIREH is a permanent research institute of the Indian Council of Medical Research (ICMR)."}, {"topic": "Chemistry", "q": "The pH of human blood is strictly maintained within which narrow range?", "options": ["6.2 - 6.4", "7.0 - 7.1", "7.35 - 7.45", "7.8 - 8.0"], "ans": 2, "exp": "Normal arterial blood pH is slightly alkaline at 7.35 to 7.45."}, {"topic": "Biology & Health", "q": "Which vector transmits Kala-azar (Visceral Leishmaniasis)?", "options": ["Female Anopheles mosquito", "Aedes aegypti mosquito", "Sandfly (Phlebotomus)", "Tsetse fly"], "ans": 2, "exp": "Kala-azar is caused by Leishmania parasites transmitted by the bite of infected female sandflies."}, {"topic": "Biology & Health", "q": "Which cell organelle is responsible for cellular respiration and ATP synthesis?", "options": ["Ribosome", "Golgi apparatus", "Mitochondria", "Lysosome"], "ans": 2, "exp": "Mitochondria generate ATP through oxidative phosphorylation and are termed the powerhouse of the cell."}, {"topic": "Biology & Health", "q": "Deficiency of Vitamin B12 (Cyanocobalamin) leads to:", "options": ["Scurvy", "Pernicious / Megaloblastic Anaemia", "Rickets", "Beriberi"], "ans": 1, "exp": "Vitamin B12 is essential for red blood cell maturation and myelin synthesis; deficiency causes megaloblastic/pernicious anaemia."}, {"topic": "Biology & Health", "q": "Which plant hormone promotes cell division and delays leaf senescence?", "options": ["Abscisic acid", "Ethylene", "Cytokinin", "Gibberellin"], "ans": 2, "exp": "Cytokinins stimulate cytokinesis (cell division) and delay aging in leaves."}, {"topic": "Biology & Health", "q": "India's indigenous quadrivalent Human Papillomavirus (qHPV) vaccine against cervical cancer is named:", "options": ["Covovax", "Cervavac", "ZyCoV-D", "Corbevax"], "ans": 1, "exp": "Cervavac, developed by Serum Institute of India and DBT, is India's first indigenous qHPV vaccine."}, {"topic": "Biology & Health", "q": "Which part of the human brain regulates body temperature, hunger, and thirst?", "options": ["Cerebellum", "Medulla oblongata", "Hypothalamus", "Corpus callosum"], "ans": 2, "exp": "The hypothalamus maintains homeostasis, controlling thermoregulation, hunger, thirst, and endocrine links."}, {"topic": "Biology & Health", "q": "mRNA vaccines work by instructing host cells to produce which viral component?", "options": ["Live attenuated virus", "Viral Spike (antigenic) protein", "Viral reverse transcriptase", "Bacterial toxoid"], "ans": 1, "exp": "mRNA vaccines deliver genetic instructions for cells to synthesize a harmless viral antigen protein, triggering immunity."}, {"topic": "Biology & Health", "q": "Which blood group is known as the 'Universal Donor' for red blood cells?", "options": ["AB+", "AB-", "O+", "O-"], "ans": 3, "exp": "O-negative red cells lack A, B, and Rh antigens, minimizing transfusion reactions."}, {"topic": "Biology & Health", "q": "Nitrogen fixation in root nodules of leguminous plants is carried out by:", "options": ["Azotobacter", "Rhizobium", "Nitrosomonas", "Clostridium"], "ans": 1, "exp": "Rhizobium forms symbiotic root nodules in legumes and fixes atmospheric N2 into ammonia."}, {"topic": "Biology & Health", "q": "Tuberculosis is caused by which type of pathogen?", "options": ["Virus", "Bacterium", "Protozoan", "Fungus"], "ans": 1, "exp": "Tuberculosis is caused by the bacterium Mycobacterium tuberculosis."}, {"topic": "Biology & Health", "q": "Which enzyme in human saliva initiates the digestion of starch?", "options": ["Pepsin", "Ptyalin (Salivary Amylase)", "Trypsin", "Lipase"], "ans": 1, "exp": "Salivary amylase (ptyalin) hydrolyses starch into maltose in the mouth."}, {"topic": "Biology & Health", "q": "Sickle Cell Anaemia is caused by a point mutation substituting which amino acid in the beta-globin chain?", "options": ["Glutamic acid by Valine", "Valine by Alanine", "Glycine by Serine", "Lysine by Arginine"], "ans": 0, "exp": "A single base change replaces hydrophilic glutamic acid with hydrophobic valine at position 6 of beta-globin."}, {"topic": "Biology & Health", "q": "Which tissue in vascular plants transports water and dissolved minerals upward from roots?", "options": ["Phloem", "Xylem", "Cambium", "Parenchyma"], "ans": 1, "exp": "Xylem vessels and tracheids conduct water and minerals unidirectionally from roots to shoots."}, {"topic": "Biology & Health", "q": "Dengue fever is transmitted by:", "options": ["Culex mosquito", "Aedes aegypti mosquito", "Anopheles mosquito", "Housefly"], "ans": 1, "exp": "Aedes aegypti is a daytime-biting mosquito that transmits Dengue, Chikungunya, and Zika viruses."}, {"topic": "Biology & Health", "q": "Which organ secretes bile to aid in the emulsification of fats?", "options": ["Pancreas", "Liver", "Gallbladder", "Stomach"], "ans": 1, "exp": "The liver synthesizes and secretes bile, which is stored and concentrated in the gallbladder."}, {"topic": "Data Interpretation", "q": "A state's solar capacity grew from 2,500 MW in 2022 to 3,250 MW in 2024. What is the percentage increase?", "options": ["25%", "30%", "35%", "20%"], "ans": 1, "exp": "Increase = 3250 - 2500 = 750 MW. Percentage increase = (750 / 2500) * 100 = 30%."}, {"topic": "Data Interpretation", "q": "In a pie chart of state expenditure, Health accounts for 54 degrees. What percentage of the total budget is allocated to Health?", "options": ["12%", "15%", "18%", "20%"], "ans": 1, "exp": "Percentage = (54 / 360) * 100 = 15%."}, {"topic": "Data Interpretation", "q": "If the ratio of male to female candidates in an exam is 7:5 and total candidates are 1,440, how many are female?", "options": ["540", "600", "720", "840"], "ans": 1, "exp": "Female candidates = (5 / 12) * 1440 = 600."}, {"topic": "Data Interpretation", "q": "Average rainfall across 5 districts is 840 mm. If four districts recorded 780, 820, 860, and 900 mm, find the 5th district's rainfall.", "options": ["800 mm", "840 mm", "880 mm", "920 mm"], "ans": 1, "exp": "Total = 840 * 5 = 4200. Sum of four = 3360. Fifth = 4200 - 3360 = 840 mm."}, {"topic": "Data Interpretation", "q": "Exports rose by 20% in Year 1 and fell by 10% in Year 2. What is the net percentage change over two years?", "options": ["+10%", "+8%", "+12%", "+6%"], "ans": 1, "exp": "Net change = 20 - 10 + (20 * -10)/100 = 10 - 2 = +8%."}, {"topic": "Data Interpretation", "q": "A train 240 m long crosses a pole in 12 seconds. What is its speed in km/h?", "options": ["60 km/h", "72 km/h", "80 km/h", "90 km/h"], "ans": 1, "exp": "Speed = 240 / 12 = 20 m/s = 20 * (18/5) = 72 km/h."}, {"topic": "Data Interpretation", "q": "If 35% of a district's population is urban and the rural population is 1,30,000, what is the total population?", "options": ["1,80,000", "2,00,000", "2,20,000", "2,50,000"], "ans": 1, "exp": "65% = 1,30,000 => 1% = 2,000 => 100% = 2,00,000."}, {"topic": "Data Interpretation", "q": "A sum of money doubles itself in 8 years at simple interest. What is the annual rate of interest?", "options": ["10%", "12.5%", "15%", "8%"], "ans": 1, "exp": "SI = P for 8 years => R = (100 * P) / (P * 8) = 12.5%."}, {"topic": "Data Interpretation", "q": "In a table of 4 quarters, revenue (in Cr) is Q1: 120, Q2: 150, Q3: 180, Q4: 150. What is the ratio of Q1+Q3 to Q2+Q4?", "options": ["1:1", "4:5", "5:4", "3:2"], "ans": 0, "exp": "Q1+Q3 = 120 + 180 = 300; Q2+Q4 = 150 + 150 = 300. Ratio = 1:1."}, {"topic": "Data Interpretation", "q": "If A can complete a data audit in 12 days and B in 18 days, in how many days can they complete it together?", "options": ["6.5 days", "7.2 days", "7.5 days", "8.0 days"], "ans": 1, "exp": "Combined rate = 1/12 + 1/18 = 5/36 => Time = 36/5 = 7.2 days."}, {"topic": "Data Interpretation", "q": "The median of the observations 14, 22, 9, 31, 18, 25, 11 is:", "options": ["14", "18", "22", "25"], "ans": 1, "exp": "Sorted order: 9, 11, 14, 18, 22, 25, 31. Middle (4th) value = 18."}, {"topic": "Data Interpretation", "q": "A shopkeeper marks goods 25% above cost price and allows a 10% discount. What is the profit percentage?", "options": ["15%", "12.5%", "10%", "17.5%"], "ans": 1, "exp": "SP = 1.25 * 0.90 = 1.125 CP => Profit = 12.5%."}, {"topic": "Data Interpretation", "q": "If the radius of a circular park is increased by 10%, its area increases by:", "options": ["10%", "20%", "21%", "25%"], "ans": 2, "exp": "Area scales as r^2: (1.1)^2 = 1.21 => 21% increase."}, {"topic": "Data Interpretation", "q": "In a class of 60 students, 40 passed in Aptitude and 35 passed in Current Affairs. If all passed at least one, how many passed both?", "options": ["10", "15", "20", "25"], "ans": 1, "exp": "Both = 40 + 35 - 60 = 15."}, {"topic": "Data Interpretation", "q": "Find the next number in the series: 3, 8, 18, 38, 78, ?", "options": ["118", "148", "158", "168"], "ans": 2, "exp": "Pattern: x2 + 2 => 78 * 2 + 2 = 158."}];
+const DURATION_SECONDS = 60 * 60;
+const POS_MARK = 1;
+const NEG_MARK = 0.33;
+
+let currentIdx = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let markedReview = new Array(QUESTIONS.length).fill(false);
+let remaining = DURATION_SECONDS;
+let timerInterval = null;
+let studentName = "Candidate";
+
+function startExam() {
+  const input = document.getElementById("studentName").value.trim();
+  if (!input) {
+    alert("Please enter your name or roll number before starting.");
+    return;
+  }
+  studentName = input;
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  document.getElementById("timerBox").classList.remove("hidden");
+  buildPalette();
+  renderQuestion();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function tick() {
+  remaining--;
+  if (remaining <= 0) {
+    clearInterval(timerInterval);
+    submitExam();
+    return;
+  }
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  document.getElementById("timerText").textContent =
+    String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function buildPalette() {
+  const pal = document.getElementById("palette");
+  pal.innerHTML = "";
+  QUESTIONS.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "p-btn";
+    btn.id = "pal_" + idx;
+    btn.textContent = idx + 1;
+    btn.onclick = () => { currentIdx = idx; renderQuestion(); };
+    pal.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  QUESTIONS.forEach((_, idx) => {
+    const btn = document.getElementById("pal_" + idx);
+    btn.className = "p-btn";
+    if (idx === currentIdx) btn.classList.add("active");
+    if (markedReview[idx]) btn.classList.add("review");
+    else if (answers[idx] !== null) btn.classList.add("answered");
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIdx];
+  document.getElementById("qNumber").textContent = "Question " + (currentIdx + 1) + " of " + QUESTIONS.length;
+  document.getElementById("qTopic").textContent = q.topic;
+  document.getElementById("qText").textContent = (currentIdx + 1) + ". " + q.q;
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option" + (answers[currentIdx] === i ? " selected" : "");
+    div.textContent = letters[i] + ". " + opt;
+    div.onclick = () => {
+      answers[currentIdx] = i;
+      renderQuestion();
+    };
+    container.appendChild(div);
+  });
+  updatePalette();
+}
+
+function prevQ() {
+  if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+}
+
+function nextQ() {
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; renderQuestion(); }
+}
+
+function toggleReview() {
+  markedReview[currentIdx] = !markedReview[currentIdx];
+  updatePalette();
+}
+
+function clearResponse() {
+  answers[currentIdx] = null;
+  markedReview[currentIdx] = false;
+  renderQuestion();
+}
+
+function confirmSubmit() {
+  const answeredCount = answers.filter(a => a !== null).length;
+  if (confirm("You have answered " + answeredCount + " out of " + QUESTIONS.length + " questions. Submit exam now?")) {
+    submitExam();
+  }
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("timerBox").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  QUESTIONS.forEach((q, idx) => {
+    if (answers[idx] === null) unattempted++;
+    else if (answers[idx] === q.ans) correct++;
+    else wrong++;
+  });
+
+  const score = (correct * POS_MARK - wrong * NEG_MARK).toFixed(2);
+  const maxScore = (QUESTIONS.length * POS_MARK).toFixed(2);
+  const accuracy = (correct + wrong) > 0 ? ((correct / (correct + wrong)) * 100).toFixed(1) + "%" : "0%";
+
+  document.getElementById("candidateLabel").textContent =
+    "Student: " + studentName + " | Submitted on: " + new Date().toLocaleString();
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-box"><div class="stat-val">${score} / ${maxScore}</div><div class="stat-lbl">Net Score</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:#16a34a;">${correct}</div><div class="stat-lbl">Correct (+${POS_MARK})</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:#dc2626;">${wrong}</div><div class="stat-lbl">Wrong (-${NEG_MARK})</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:#d97706;">${unattempted}</div><div class="stat-lbl">Unattempted (0)</div></div>
+    <div class="stat-box"><div class="stat-val">${accuracy}</div><div class="stat-lbl">Accuracy</div></div>
+  `;
+
+  renderReview("all");
+}
+
+function filterReview(mode) {
+  renderReview(mode);
+}
+
+function renderReview(mode) {
+  const container = document.getElementById("reviewContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  QUESTIONS.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const status = userAns === null ? "unanswered" : (userAns === q.ans ? "correct" : "wrong");
+    if (mode !== "all" && mode !== status) return;
+
+    const div = document.createElement("div");
+    div.className = "review-item " + status;
+    const yourText = userAns === null ? "Not Attempted" : letters[userAns] + ". " + q.options[userAns];
+    const corrText = letters[q.ans] + ". " + q.options[q.ans];
+
+    div.innerHTML = `
+      <div style="font-size:0.8rem; color:#475569; margin-bottom:4px;"><strong>Q${idx + 1}</strong> | ${q.topic} | Status: <strong>${status.toUpperCase()}</strong></div>
+      <div style="font-weight:600; margin-bottom:8px;">${q.q}</div>
+      <div style="font-size:0.92rem;"><strong>Your Answer:</strong> ${yourText}</div>
+      <div style="font-size:0.92rem; color:#15803d;"><strong>Correct Answer:</strong> ${corrText}</div>
+      <div style="font-size:0.88rem; color:#334155; margin-top:6px;"><strong>Explanation:</strong> ${q.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
