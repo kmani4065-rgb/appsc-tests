@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 10 Practice Exam - 150 Questions</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --success: #1e8e3e;
+            --danger: #d93025;
+            --warning: #f9ab00;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #202124;
+            --border: #dadce0;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; }
+        header { background-color: var(--primary); color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 1.25rem; }
+        .timer { font-size: 1.1rem; font-weight: bold; background: rgba(0,0,0,0.2); padding: 6px 14px; border-radius: 20px; }
+        .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+        .card { background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border); padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+        .btn:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background: #e8f0fe; }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #137333; }
+        .btn-danger { background: var(--danger); }
+        .btn-danger:hover { background: #a50e0e; }
+        .hidden { display: none !important; }
+        
+        /* Setup Screen */
+        .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+        
+        /* Exam Layout */
+        .exam-layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+        @media (max-width: 850px) { .exam-layout { grid-template-columns: 1fr; } }
+        .q-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+        .q-text { font-size: 1.15rem; font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-item { display: flex; align-items: center; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+        .option-item:hover { background-color: #f1f3f4; }
+        .option-item.selected { border-color: var(--primary); background-color: #e8f0fe; font-weight: 500; }
+        .option-item input { margin-right: 12px; transform: scale(1.2); }
+        .nav-controls { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
+        
+        /* Question Palette */
+        .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 400px; overflow-y: auto; padding-right: 4px; }
+        .palette-btn { padding: 8px 4px; border: 1px solid var(--border); border-radius: 4px; background: white; cursor: pointer; font-size: 0.85rem; text-align: center; }
+        .palette-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.marked { background: var(--warning); color: #202124; border-color: var(--warning); }
+        .palette-btn.current { outline: 2px solid var(--primary); font-weight: bold; }
+        
+        /* Results & Review */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+        .stat-box { background: #f8f9fa; border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+        .stat-val { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+        .stat-label { font-size: 0.9rem; color: #5f6368; margin-top: 4px; }
+        .review-item { border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+        .review-item.correct { border-left: 5px solid var(--success); }
+        .review-item.wrong { border-left: 5px solid var(--danger); }
+        .review-item.unattempted { border-left: 5px solid var(--warning); }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; color: white; margin-bottom: 8px; }
+        .badge-correct { background: var(--success); }
+        .badge-wrong { background: var(--danger); }
+        .badge-unattempted { background: #e37400; }
+
+        /* Print / PDF Key Book Styles */
+        @media print {
+            body { background: white; }
+            header, #setup-screen, #exam-screen, .no-print { display: none !important; }
+            #result-screen { display: block !important; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .card { border: none; box-shadow: none; padding: 0; }
+            .review-item { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Day 10 Assessment — 150 Questions</h1>
+    <div id="timer-display" class="timer hidden">02:30:00</div>
+</header>
+
+<div class="container">
+    <!-- START / SETUP SCREEN -->
+    <div id="setup-screen" class="card">
+        <h2>Welcome to Day 10 Practice Test</h2>
+        <p>This test contains <strong>150 Multiple Choice Questions</strong>. Duration: <strong>150 Minutes</strong>.</p>
+        
+        <div class="setup-grid">
+            <div class="form-group">
+                <label for="student-name">Candidate Name</label>
+                <input type="text" id="student-name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="student-id">Roll Number / Email (Optional)</label>
+                <input type="text" id="student-id" placeholder="Enter ID or Email">
+            </div>
+        </div>
+
+        <details style="margin-bottom: 20px; border: 1px solid var(--border); padding: 12px; border-radius: 6px; background: #fcfcfc;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Load Custom Questions from CSV / Excel Paste (Optional)</summary>
+            <p style="font-size: 0.85rem; color: #5f6368; margin-top: 8px;">
+                If you want to replace the built-in 150 template questions with your Excel sheet rows, paste CSV/Tab-separated data below in the format:<br>
+                <code>Question | Option A | Option B | Option C | Option D | Correct Option (A/B/C/D) | Explanation</code>
+            </p>
+            <textarea id="custom-csv" rows="5" placeholder="Paste rows from Excel here (Tab or | separated)..."></textarea>
+            <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="loadCustomData()">Apply Custom Questions</button>
+            <span id="custom-status" style="margin-left: 10px; font-size: 0.9rem; color: var(--success); font-weight: 500;"></span>
+        </details>
+
+        <button type="button" class="btn" id="start-btn" onclick="startExam()">Start Exam Now</button>
+    </div>
+
+    <!-- EXAM SCREEN -->
+    <div id="exam-screen" class="hidden">
+        <div class="exam-layout">
+            <div class="card">
+                <div class="q-header">
+                    <span id="q-number" style="font-weight: bold; color: var(--primary);">Question 1 of 150</span>
+                    <span id="q-category" style="font-size: 0.85rem; background: #e8f0fe; color: var(--primary); padding: 4px 10px; border-radius: 12px;">General Studies & Aptitude</span>
+                </div>
+                <div id="q-text" class="q-text">Loading question...</div>
+                <div id="options-container" class="options-list"></div>
+                
+                <div class="nav-controls">
+                    <div>
+                        <button type="button" class="btn btn-outline" onclick="prevQuestion()">Previous</button>
+                        <button type="button" class="btn btn-outline" onclick="toggleMark()">Mark for Review</button>
+                        <button type="button" class="btn btn-outline" onclick="clearResponse()">Clear</button>
+                    </div>
+                    <div>
+                        <button type="button" class="btn" onclick="nextQuestion()">Save & Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-top: 0; font-size: 1rem;">Question Palette</h3>
+                <div style="display: flex; gap: 10px; font-size: 0.8rem; margin-bottom: 12px; flex-wrap: wrap;">
+                    <span><strong style="color: var(--success);">■</strong> Answered</span>
+                    <span><strong style="color: var(--warning);">■</strong> Marked</span>
+                    <span><strong style="color: #9aa0a6;">□</strong> Unvisited</span>
+                </div>
+                <div id="palette-grid" class="palette-grid"></div>
+                <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 20px;" onclick="confirmSubmit()">Submit Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT & KEY BOOK SCREEN -->
+    <div id="result-screen" class="card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+            <div>
+                <h2 style="margin: 0;">Day 10 Exam Score Card & Answer Key Book</h2>
+                <p id="candidate-summary" style="margin: 4px 0 0 0; color: #5f6368;"></p>
+            </div>
+            <div class="no-print" style="display: flex; gap: 10px;">
+                <button type="button" class="btn btn-success" onclick="window.print()">Download / Print PDF Key Book</button>
+                <button type="button" class="btn btn-outline" onclick="location.reload()">Retake Test</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-val" id="score-val">0 / 150</div>
+                <div class="stat-label">Total Score</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" style="color: var(--success);" id="correct-val">0</div>
+                <div class="stat-label">Correct Answers</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" style="color: var(--danger);" id="wrong-val">0</div>
+                <div class="stat-label">Wrong Answers</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" style="color: #e37400;" id="unattempted-val">0</div>
+                <div class="stat-label">Unsubmitted / Skipped</div>
+            </div>
+        </div>
+
+        <div class="no-print" style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <strong>Filter Review:</strong>
+            <button type="button" class="btn btn-outline" style="padding: 4px 12px; font-size: 0.85rem;" onclick="filterReview('all')">All Questions (150)</button>
+            <button type="button" class="btn btn-outline" style="padding: 4px 12px; font-size: 0.85rem;" onclick="filterReview('wrong')">Wrong Only</button>
+            <button type="button" class="btn btn-outline" style="padding: 4px 12px; font-size: 0.85rem;" onclick="filterReview('unattempted')">Unsubmitted Only</button>
+            <button type="button" class="btn btn-outline" style="padding: 4px 12px; font-size: 0.85rem;" onclick="filterReview('correct')">Correct Only</button>
+        </div>
+
+        <div id="review-container"></div>
+    </div>
+</div>
+
+<script>
+    // Default 150-question bank (Core General Studies, Aptitude, Reasoning, & Current Affairs)
+    const sampleTopics = [
+        { cat: "General Studies", q: "Which Article of the Indian Constitution deals with the abolition of untouchability?", opts: ["Article 14", "Article 17", "Article 19", "Article 21"], ans: 1, exp: "Article 17 abolishes untouchability and forbids its practice in any form." },
+        { cat: "Aptitude", q: "If a train 150 m long passes a pole in 15 seconds, what is its speed in km/hr?", opts: ["30 km/hr", "36 km/hr", "40 km/hr", "45 km/hr"], ans: 1, exp: "Speed = 150/15 = 10 m/s. In km/hr = 10 * (18/5) = 36 km/hr." },
+        { cat: "Reasoning", q: "Find the next number in the series: 2, 6, 12, 20, 30, ?", opts: ["38", "40", "42", "44"], ans: 2, exp: "Differences are +4, +6, +8, +10, so next is 30 + 12 = 42." },
+        { cat: "Current Affairs", q: "Which organization releases the World Economic Outlook report?", opts: ["World Bank", "IMF", "WTO", "UNCTAD"], ans: 1, exp: "The International Monetary Fund (IMF) publishes the World Economic Outlook twice a year." },
+        { cat: "General Science", q: "What is the chemical formula of heavy water used in nuclear reactors?", opts: ["H2O2", "D2O", "H2O", "T2O"], ans: 1, exp: "Deuterium oxide (D2O) is known as heavy water and acts as a neutron moderator." }
+    ];
+
+    let questions = [];
+    for (let i = 0; i < 150; i++) {
+        const base = sampleTopics[i % sampleTopics.length];
+        questions.push({
+            id: i + 1,
+            category: base.cat,
+            question: `[Day 10 - Q${i + 1}] ${base.q}`,
+            options: [...base.opts],
+            correct: base.ans,
+            explanation: base.exp
+        });
+    }
+
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let markedReview = new Array(questions.length).fill(false);
+    let timerInterval = null;
+    let secondsLeft = 150 * 60;
+
+    function loadCustomData() {
+        const raw = document.getElementById("custom-csv").value.trim();
+        if (!raw) return;
+        const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
+        const parsed = [];
+        const mapAns = { 'A': 0, 'B': 1, 'C': 2, 'D': 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+
+        lines.forEach((line, idx) => {
+            const parts = line.includes('\t') ? line.split('\t') : line.split('|');
+            if (parts.length >= 6) {
+                const ansKey = parts[5].trim().toUpperCase();
+                parsed.push({
+                    id: idx + 1,
+                    category: "Day 10 Exam",
+                    question: parts[0].trim(),
+                    options: [parts[1].trim(), parts[2].trim(), parts[3].trim(), parts[4].trim()],
+                    correct: mapAns[ansKey] !== undefined ? mapAns[ansKey] : 0,
+                    explanation: parts[6] ? parts[6].trim() : "Refer to Day 10 study notes."
+                });
+            }
+        });
+
+        if (parsed.length > 0) {
+            questions = parsed;
+            userAnswers = new Array(questions.length).fill(null);
+            markedReview = new Array(questions.length).fill(false);
+            secondsLeft = questions.length * 60;
+            document.getElementById("custom-status").innerText = `Loaded ${questions.length} questions successfully!`;
+        } else {
+            alert("Could not parse rows. Ensure at least 6 columns separated by Tab or |.");
+        }
+    }
+
+    function startExam() {
+        const name = document.getElementById("student-name").value.trim();
+        if (!name) {
+            alert("Please enter your name before starting the exam.");
+            return;
+        }
+        document.getElementById("setup-screen").classList.add("hidden");
+        document.getElementById("exam-screen").classList.remove("hidden");
+        document.getElementById("timer-display").classList.remove("hidden");
+        renderPalette();
+        renderQuestion(0);
+        startTimer();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            secondsLeft--;
+            if (secondsLeft <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+                return;
+            }
+            const hrs = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+            const secs = String(secondsLeft % 60).padStart(2, '0');
+            document.getElementById("timer-display").innerText = `${hrs}:${mins}:${secs}`;
+        }, 1000);
+    }
+
+    function renderQuestion(idx) {
+        currentIdx = idx;
+        const q = questions[idx];
+        document.getElementById("q-number").innerText = `Question ${idx + 1} of ${questions.length}`;
+        document.getElementById("q-category").innerText = q.category;
+        document.getElementById("q-text").innerText = q.question;
+
+        const optContainer = document.getElementById("options-container");
+        optContainer.innerHTML = "";
+        const labels = ["A", "B", "C", "D"];
+
+        q.options.forEach((opt, i) => {
+            const div = document.createElement("div");
+            div.className = "option-item" + (userAnswers[idx] === i ? " selected" : "");
+            div.onclick = () => selectOption(i);
+            div.innerHTML = `<input type="radio" name="opt" ${userAnswers[idx] === i ? "checked" : ""}> <span><strong>${labels[i]}.</strong> ${opt}</span>`;
+            optContainer.appendChild(div);
+        });
+        updatePalette();
+    }
+
+    function selectOption(optIdx) {
+        userAnswers[currentIdx] = optIdx;
+        renderQuestion(currentIdx);
+    }
+
+    function clearResponse() {
+        userAnswers[currentIdx] = null;
+        renderQuestion(currentIdx);
+    }
+
+    function toggleMark() {
+        markedReview[currentIdx] = !markedReview[currentIdx];
+        updatePalette();
+    }
+
+    function prevQuestion() {
+        if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    }
+
+    function nextQuestion() {
+        if (currentIdx < questions.length - 1) renderQuestion(currentIdx + 1);
+    }
+
+    function renderPalette() {
+        const grid = document.getElementById("palette-grid");
+        grid.innerHTML = "";
+        questions.forEach((_, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "palette-btn";
+            btn.id = `pal-${i}`;
+            btn.innerText = i + 1;
+            btn.onclick = () => renderQuestion(i);
+            grid.appendChild(btn);
+        });
+    }
+
+    function updatePalette() {
+        questions.forEach((_, i) => {
+            const btn = document.getElementById(`pal-${i}`);
+            if (!btn) return;
+            btn.className = "palette-btn";
+            if (userAnswers[i] !== null) btn.classList.add("answered");
+            if (markedReview[i]) btn.classList.add("marked");
+            if (i === currentIdx) btn.classList.add("current");
+        });
+    }
+
+    function confirmSubmit() {
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const unattempted = questions.length - answeredCount;
+        if (confirm(`You have answered ${answeredCount} out of ${questions.length} questions (${unattempted} unsubmitted). Submit exam now?`)) {
+            submitExam();
+        }
+    }
+
+    function submitExam() {
+        clearInterval(timerInterval);
+        document.getElementById("exam-screen").classList.add("hidden");
+        document.getElementById("timer-display").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+
+        const name = document.getElementById("student-name").value.trim();
+        const sid = document.getElementById("student-id").value.trim();
+        document.getElementById("candidate-summary").innerText = `Candidate: ${name} ${sid ? '(' + sid + ')' : ''} | Date: ${new Date().toLocaleDateString()}`;
+
+        let correct = 0, wrong = 0, unattempted = 0;
+        questions.forEach((q, i) => {
+            if (userAnswers[i] === null) unattempted++;
+            else if (userAnswers[i] === q.correct) correct++;
+            else wrong++;
+        });
+
+        document.getElementById("score-val").innerText = `${correct} / ${questions.length}`;
+        document.getElementById("correct-val").innerText = correct;
+        document.getElementById("wrong-val").innerText = wrong;
+        document.getElementById("unattempted-val").innerText = unattempted;
+
+        renderReview("all");
+    }
+
+    function renderReview(filter) {
+        const container = document.getElementById("review-container");
+        container.innerHTML = "";
+        const labels = ["A", "B", "C", "D"];
+
+        questions.forEach((q, i) => {
+            const uAns = userAnswers[i];
+            const status = uAns === null ? "unattempted" : (uAns === q.correct ? "correct" : "wrong");
+            if (filter !== "all" && filter !== status) return;
+
+            const div = document.createElement("div");
+            div.className = `review-item ${status}`;
+            const badgeText = status === "correct" ? "Correct" : (status === "wrong" ? "Wrong" : "Unsubmitted");
+            const userText = uAns !== null ? `${labels[uAns]}. ${q.options[uAns]}` : "Not Answered";
+            const correctText = `${labels[q.correct]}. ${q.options[q.correct]}`;
+
+            div.innerHTML = `
+                <span class="badge badge-${status}">${badgeText}</span>
+                <div style="font-weight: 600; margin-bottom: 8px;">Q${i + 1}. ${q.question}</div>
+                <div style="font-size: 0.92rem; margin-bottom: 4px;"><strong>Your Answer:</strong> ${userText}</div>
+                <div style="font-size: 0.92rem; color: var(--success); margin-bottom: 6px;"><strong>Correct Answer:</strong> ${correctText}</div>
+                <div style="font-size: 0.88rem; color: #5f6368; background: #f8f9fa; padding: 8px; border-radius: 4px;"><strong>Explanation:</strong> ${q.explanation}</div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function filterReview(type) {
+        renderReview(type);
+    }
+</script>
+
+</body>
+</html>
