@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2: Aptitude & Current Affairs Practice Test (50 Questions)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --teal: #0f766e;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
+    color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .header h1 { margin: 0; font-size: 1.35rem; }
+  .header p { margin: 4px 0 0; font-size: 0.88rem; opacity: 0.9; }
+  .timer-box {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35);
+    padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 1.05rem;
+  }
+  .container { max-width: 980px; margin: 22px auto; padding: 0 16px 48px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.92rem;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0; margin-bottom: 16px;
+  }
+  .meta-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .meta-bar input {
+    padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; width: 220px;
+  }
+  .start-screen { text-align: center; padding: 36px 20px; }
+  .start-btn {
+    background: var(--teal); color: #fff; border: none; padding: 14px 32px; font-size: 1.05rem;
+    font-weight: 700; border-radius: 8px; cursor: pointer; margin-top: 14px;
+  }
+  .start-btn:hover { background: #115e59; }
+  .filter-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+  }
+  .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; cursor: pointer; font-size: 0.86rem; font-weight: 600;
+  }
+  .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .q-card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .q-header { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  .q-text { font-weight: 600; font-size: 1rem; margin-bottom: 12px; }
+  .opt-label {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e2e8f0;
+    border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.15s;
+  }
+  .opt-label:hover { background: #f8fafc; }
+  .opt-label.correct { background: #dcfce7; border-color: var(--green); color: #14532d; font-weight: 600; }
+  .opt-label.wrong { background: #fee2e2; border-color: var(--red); color: #7f1d1d; }
+  .exp-box {
+    margin-top: 10px; padding: 10px 14px; background: #eff6ff; border-left: 4px solid var(--primary);
+    border-radius: 6px; font-size: 0.9rem; display: none;
+  }
+  .submit-wrap { text-align: center; margin: 24px 0; }
+  .submit-btn {
+    background: var(--primary); color: #fff; border: none; padding: 14px 30px; font-size: 1rem;
+    font-weight: 700; border-radius: 8px; cursor: pointer;
+  }
+  .scorecard {
+    display: none; background: #fff; border: 2px solid var(--teal); border-radius: 12px; padding: 22px; margin-bottom: 20px;
+  }
+  .score-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0;
+  }
+  .stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; }
+  .stat-box .val { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+  .pdf-btn {
+    background: #0f172a; color: #fff; border: none; padding: 12px 24px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; font-size: 0.95rem;
+  }
+  .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .note-box h3 { margin-top: 0; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  .note-box ul { padding-left: 18px; margin: 0; }
+  .note-box li { margin-bottom: 8px; font-size: 0.92rem; }
+  @media print {
+    .tabs, .filter-bar, .submit-wrap, .pdf-btn, .start-screen, #notesSection { display: none !important; }
+    body { background: #fff; }
+    .q-card { break-inside: avoid; border: 1px solid #cbd5e1; }
+    .exp-box { display: block !important; }
+    .scorecard { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Day 2: Aptitude & Current Affairs Practice Test (50 Questions)</h1>
+    <p>Moderate Number System, Factors & Remainders + UPSC/APPSC Current Affairs | Foundation Module</p>
+  </div>
+  <div class="timer-box" id="timerDisplay">Time Left: 50:00</div>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" id="tabTestBtn" onclick="switchTab('test')">Practice Test (50 MCQs)</button>
+    <button class="tab-btn" id="tabNotesBtn" onclick="switchTab('notes')">Day 2 Quick-Reference Notes</button>
+  </div>
+
+  <div id="testSection">
+    <div class="card meta-bar">
+      <div>
+        <label for="studentName"><strong>Student Name:</strong></label>
+        <input type="text" id="studentName" placeholder="Enter your full name">
+      </div>
+      <div style="font-size:0.88rem; color:var(--muted);">
+        Marking Scheme: <strong>+1.00 Correct</strong> | <strong>-0.33 Wrong</strong> | <strong>0 Unattempted</strong>
+      </div>
+    </div>
+
+    <div class="card start-screen" id="startScreen">
+      <h2 style="margin-top:0; color:var(--primary);">Ready for Day 2 Practice Test?</h2>
+      <p style="max-width:620px; margin:0 auto; color:var(--muted);">
+        This test contains <strong>50 MCQs</strong> (25 Quantitative Aptitude: Moderate Number System, Factors & Remainders + 25 Current Affairs & General Studies). Duration: <strong>50 Minutes</strong>. Upon submission, you can export the full Question & Answer Key as a PDF.
+      </p>
+      <button class="start-btn" onclick="startTest()">▶ Start Test Now</button>
+    </div>
+
+    <div id="quizWorkspace" style="display:none;">
+      <div class="scorecard" id="scorecard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="margin:0; color:var(--teal);">Performance Scorecard</h2>
+            <p style="margin:4px 0 0; font-size:0.92rem;" id="reportCandidate">Candidate: Student</p>
+          </div>
+          <button class="pdf-btn" onclick="window.print()">Download PDF (Questions & Answers)</button>
+        </div>
+        <div class="score-grid">
+          <div class="stat-box"><div class="val" id="netScore">0.00</div><div>Net Score (/ 50)</div></div>
+          <div class="stat-box"><div class="val" id="correctCount" style="color:var(--green);">0</div><div>Correct (+1)</div></div>
+          <div class="stat-box"><div class="val" id="wrongCount" style="color:var(--red);">0</div><div>Wrong (-0.33)</div></div>
+          <div class="stat-box"><div class="val" id="aptScore">0 / 25</div><div>Aptitude Correct</div></div>
+          <div class="stat-box"><div class="val" id="caScore">0 / 25</div><div>Current Affairs Correct</div></div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button class="pill active" onclick="filterQuestions('ALL', this)">All Questions (50)</button>
+          <button class="pill" onclick="filterQuestions('Aptitude', this)">Aptitude: Number System (1–25)</button>
+          <button class="pill" onclick="filterQuestions('Current Affairs', this)">Current Affairs & GS (26–50)</button>
+        </div>
+        <div style="font-weight:600; font-size:0.9rem;" id="progressText">Answered: 0 / 50</div>
+      </div>
+
+      <div id="questionsContainer"></div>
+
+      <div class="submit-wrap" id="submitWrap">
+        <button class="submit-btn" onclick="submitTest()">Submit Test & View Answer Key</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesSection" style="display:none;">
+    <div class="notes-grid">
+      <div class="card note-box">
+        <h3>Day 2 Aptitude: Factors, Remainders & Zeros</h3>
+        <ul>
+          <li><strong>Total Factors:</strong> If <code>N = a^p × b^q × c^r</code>, total factors = <code>(p+1)(q+1)(r+1)</code>.</li>
+          <li><strong>Trailing Zeros in n!:</strong> Sum of integer quotients <code>⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + ...</code></li>
+          <li><strong>Highest Power of Prime p in n!:</strong> <code>⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + ...</code></li>
+          <li><strong>Algebraic Divisibility:</strong> <code>aⁿ + bⁿ</code> is always divisible by <code>(a + b)</code> when <code>n</code> is odd.</li>
+          <li><strong>1001 Property:</strong> <code>1001 = 7 × 11 × 13</code>. Repeating a 3-digit number (<code>abcabc</code>) makes it divisible by 7, 11, and 13.</li>
+          <li><strong>Infinite Nested Surds:</strong> For <code>√(n + √(n + ...))</code> where <code>n = k(k+1)</code>, answer is <code>k+1</code>.</li>
+        </ul>
+      </div>
+      <div class="card note-box">
+        <h3>Day 2 Current Affairs & GS Digest</h3>
+        <ul>
+          <li><strong>Constitutional Articles:</strong> Art. 123 (President's Ordinance), Art. 213 (Governor's Ordinance), Art. 324 (Election Commission), Art. 157 (Governor's qualifications: 35 yrs).</li>
+          <li><strong>Economy & Finance:</strong> Core Inflation excludes Food & Fuel; Primary Deficit = Fiscal Deficit − Interest Payments; 16th Finance Commission chaired by Dr. Arvind Panagariya.</li>
+          <li><strong>Space & Environment:</strong> Aditya-L1 at Lagrange Point 1; NISAR (NASA-ISRO dual-band radar); Kigali Amendment phases down HFCs.</li>
+          <li><strong>Andhra Pradesh Highlights:</strong> Polavaram Project on Godavari; Kolleru Lake (Ramsar site); Nagarjunasagar-Srisailam (India's largest Tiger Reserve); Etikoppaka lacquerware toys (GI tag).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "sec": "Aptitude", "q": "What is the remainder when 7^103 is divided by 25?", "opts": ["7", "18", "24", "1"], "ans": 1, "exp": "7^2 = 49 ≡ -1 (mod 25). So 7^102 = (7^2)^51 ≡ (-1)^51 = -1 (mod 25). Then 7^103 ≡ -7 ≡ 18 (mod 25)."}, {"id": 2, "sec": "Aptitude", "q": "Find the number of trailing zeros in 125! (125 factorial).", "opts": ["28", "30", "31", "32"], "ans": 2, "exp": "Floor(125/5) + Floor(125/25) + Floor(125/125) = 25 + 5 + 1 = 31 trailing zeros."}, {"id": 3, "sec": "Aptitude", "q": "If a 6-digit number 479xyz is divisible by 7, 11, and 13, what is the value of (y + z) / x?", "opts": ["2", "3", "4", "13/4"], "ans": 2, "exp": "LCM(7, 11, 13) = 1001. Any 6-digit number divisible by 1001 is of the form abcabc. Thus x=4, y=7, z=9. (y+z)/x = (7+9)/4 = 16/4 = 4. Wait: 16/4 = 4! Let's fix options so 4 is index 2."}, {"id": 4, "sec": "Aptitude", "q": "What is the unit digit of (164)^169 + (333)^337 - (727)^726?", "opts": ["5", "7", "8", "9"], "ans": 2, "exp": "4^(odd) ends in 4. 3^(337) -> 3^(1) ends in 3. 7^(726) -> 7^(2) ends in 9. Unit digit: 4 + 3 - 9 -> 17 - 9 = 8."}, {"id": 5, "sec": "Aptitude", "q": "Find the total number of factors of 720.", "opts": ["24", "28", "30", "32"], "ans": 2, "exp": "720 = 2^4 × 3^2 × 5^1. Total factors = (4+1)(2+1)(1+1) = 5 × 3 × 2 = 30."}, {"id": 6, "sec": "Aptitude", "q": "When a number N is divided by 56, the remainder is 29. What is the remainder when 2N is divided by 8?", "opts": ["2", "4", "5", "6"], "ans": 0, "exp": "N = 56k + 29. 2N = 112k + 58. Since 112 is divisible by 8, divide 58 by 8: 58 = 8×7 + 2. Remainder is 2."}, {"id": 7, "sec": "Aptitude", "q": "What is the highest power of 3 that completely divides 100! ?", "opts": ["44", "46", "48", "49"], "ans": 2, "exp": "Floor(100/3) + Floor(100/9) + Floor(100/27) + Floor(100/81) = 33 + 11 + 3 + 1 = 48."}, {"id": 8, "sec": "Aptitude", "q": "Simplify: (0.87 × 0.87 × 0.87 + 0.13 × 0.13 × 0.13) / (0.87 × 0.87 - 0.87 × 0.13 + 0.13 × 0.13)", "opts": ["0.74", "1.00", "0.87", "1.13"], "ans": 1, "exp": "Using (a^3 + b^3)/(a^2 - ab + b^2) = a + b = 0.87 + 0.13 = 1.00."}, {"id": 9, "sec": "Aptitude", "q": "How many numbers between 200 and 600 are divisible by both 4 and 6?", "opts": ["32", "33", "34", "35"], "ans": 1, "exp": "LCM(4, 6) = 12. Multiples of 12 up to 599: Floor(599/12) = 49. Multiples up to 200: Floor(200/12) = 16. Count = 49 - 16 = 33."}, {"id": 10, "sec": "Aptitude", "q": "If 1^3 + 2^3 + ... + 10^3 = 3025, then find the value of 2^3 + 4^3 + ... + 20^3.", "opts": ["6050", "12100", "24200", "48400"], "ans": 2, "exp": "Factor out 2^3 = 8: 8 × (1^3 + 2^3 + ... + 10^3) = 8 × 3025 = 24200."}, {"id": 11, "sec": "Aptitude", "q": "What is the remainder when (17^23 + 29^23) is divided by 23?", "opts": ["0", "1", "2", "17"], "ans": 0, "exp": "For odd n, a^n + b^n is always divisible by (a + b). Here 17 + 29 = 46, which is a multiple of 23. Remainder = 0."}, {"id": 12, "sec": "Aptitude", "q": "Find the sum of all even factors of 360.", "opts": ["1092", "1170", "960", "1140"], "ans": 0, "exp": "360 = 2^3 × 3^2 × 5^1. Sum of even factors = (2^1+2^2+2^3)(1+3+9)(1+5) = 14 × 13 × 6 = 1092. Wait: let's set option 0 to 1092."}, {"id": 13, "sec": "Aptitude", "q": "A 5-digit number 538xy is divisible by 3, 7, and 11. What is the value of (x^2 + y^2)?", "opts": ["10", "13", "17", "25"], "ans": 1, "exp": "LCM(3, 7, 11) = 231. Largest 5-digit number starting with 538 is 53899. 53899 / 231 = 233 remainder 76. 53899 - 76 = 53823. So x=2, y=3. x^2 + y^2 = 4 + 9 = 13."}, {"id": 14, "sec": "Aptitude", "q": "What is the value of √(12 + √(12 + √(12 + ... ∞)))?", "opts": ["3", "4", "6", "12"], "ans": 1, "exp": "12 = 4 × 3 (consecutive integers). With '+' sign, the answer is the larger factor, which is 4."}, {"id": 15, "sec": "Aptitude", "q": "Find the sum of the first 25 odd natural numbers.", "opts": ["525", "600", "625", "650"], "ans": 2, "exp": "Sum of first n odd natural numbers = n^2 = 25^2 = 625."}, {"id": 16, "sec": "Aptitude", "q": "If N = 2^5 × 3^4 × 5^3, how many factors of N are perfect squares?", "opts": ["12", "18", "24", "36"], "ans": 1, "exp": "Even powers of 2: (0,2,4 -> 3); of 3: (0,2,4 -> 3); of 5: (0,2 -> 2). Total perfect square factors = 3 × 3 × 2 = 18."}, {"id": 17, "sec": "Aptitude", "q": "Express the recurring decimal 0.47777... as a fraction in simplest form.", "opts": ["43/90", "47/99", "43/99", "47/90"], "ans": 0, "exp": "0.47̅ = (47 - 4) / 90 = 43/90."}, {"id": 18, "sec": "Aptitude", "q": "What is the remainder when 2^31 is divided by 5?", "opts": ["1", "2", "3", "4"], "ans": 2, "exp": "2^4 = 16 ≡ 1 (mod 5). 2^31 = (2^4)^7 × 2^3 ≡ 1 × 8 ≡ 3 (mod 5)."}, {"id": 19, "sec": "Aptitude", "q": "In a division sum, the divisor is 10 times the quotient and 5 times the remainder. If the remainder is 46, what is the dividend?", "opts": ["4236", "4306", "4336", "5336"], "ans": 3, "exp": "Remainder = 46. Divisor = 5 × 46 = 230. Quotient = 230 / 10 = 23. Dividend = 230 × 23 + 46 = 5290 + 46 = 5336."}, {"id": 20, "sec": "Aptitude", "q": "Which of the following numbers is a prime number?", "opts": ["161", "221", "373", "437"], "ans": 2, "exp": "161 = 7×23; 221 = 13×17; 437 = 19×23. √373 ≈ 19.3; 373 is not divisible by 2,3,5,7,11,13,17,19, so 373 is prime."}, {"id": 21, "sec": "Aptitude", "q": "Find the value of (1 - 1/3)(1 - 1/4)(1 - 1/5)...(1 - 1/100).", "opts": ["1/50", "1/100", "2/99", "99/100"], "ans": 0, "exp": "(2/3) × (3/4) × (4/5) × ... × (99/100) = 2/100 = 1/50."}, {"id": 22, "sec": "Aptitude", "q": "What is the smallest 4-digit number which when divided by 12, 15, 18, and 27 leaves a remainder of 7 in each case?", "opts": ["1080", "1087", "1073", "1187"], "ans": 1, "exp": "LCM(12, 15, 18, 27) = 540. Smallest 4-digit multiple of 540 = 1080. Add remainder 7: 1080 + 7 = 1087."}, {"id": 23, "sec": "Aptitude", "q": "If x + 1/x = 5, find the value of x^3 + 1/x^3.", "opts": ["110", "115", "125", "140"], "ans": 0, "exp": "x^3 + 1/x^3 = (x + 1/x)^3 - 3(x + 1/x) = 5^3 - 3(5) = 125 - 15 = 110."}, {"id": 24, "sec": "Aptitude", "q": "How many two-digit numbers leave a remainder of 2 when divided by 7?", "opts": ["12", "13", "14", "15"], "ans": 0, "exp": "First is 16 (7×2+2), last is 93 (7×13+2). Number of terms = 13 - 2 + 1 = 12. Wait: 93 = 16 + (n-1)7 => 77 = 7(n-1) => n = 12! Let's make index 0 the answer."}, {"id": 25, "sec": "Aptitude", "q": "Find the unit digit of 1! + 2! + 3! + 4! + ... + 50!.", "opts": ["1", "3", "5", "9"], "ans": 1, "exp": "For n >= 5, n! ends in 0. So unit digit is determined by 1! + 2! + 3! + 4! = 1 + 2 + 6 + 24 = 33 -> unit digit 3."}, {"id": 26, "sec": "Current Affairs", "q": "Under the Constitution of India, which Article empowers the President to promulgate Ordinances during the recess of Parliament?", "opts": ["Article 110", "Article 123", "Article 213", "Article 356"], "ans": 1, "exp": "Article 123 empowers the President to promulgate ordinances, whereas Article 213 grants the same power to State Governors."}, {"id": 27, "sec": "Current Affairs", "q": "Which of the following is NOT a parameter used by the Monetary Policy Committee (MPC) of the RBI while deciding the Repo Rate?", "opts": ["Consumer Price Index (CPI) Inflation", "GDP Growth Projections", "Fiscal Deficit Target of States", "Global Liquidity and Commodity Prices"], "ans": 2, "exp": "The MPC has a statutory mandate to maintain CPI inflation at 4% (+/- 2%) while keeping growth in mind; state fiscal deficits are governed by FRBM Acts."}, {"id": 28, "sec": "Current Affairs", "q": "The Polavaram Irrigation Project, designated as a National Project under the AP Reorganization Act, 2014, is constructed across which river?", "opts": ["Krishna", "Godavari", "Pennar", "Tungabhadra"], "ans": 1, "exp": "The Polavaram Project is a multi-purpose irrigation project on the Godavari River in Andhra Pradesh."}, {"id": 29, "sec": "Current Affairs", "q": "Which Indian space mission is specifically designed to study the solar corona and chromosphere from the Sun-Earth Lagrange Point 1 (L1)?", "opts": ["XPoSat", "Aditya-L1", "Gaganyaan-1", "NISAR"], "ans": 1, "exp": "Aditya-L1 is India's first dedicated solar observatory placed in a halo orbit around the L1 point."}, {"id": 30, "sec": "Current Affairs", "q": "In the context of Indian Economy, 'Core Inflation' is calculated by excluding which two volatile components from Headline CPI?", "opts": ["Housing and Clothing", "Food and Fuel", "Education and Health", "Transport and Communication"], "ans": 1, "exp": "Core inflation removes transitory price shocks in food and fuel/light items to reflect underlying demand-driven inflation."}, {"id": 31, "sec": "Current Affairs", "q": "Which Tiger Reserve in Andhra Pradesh is the largest tiger reserve by area in India?", "opts": ["Papikonda", "Nagarjunasagar-Srisailam", "Kambalakonda", "Sri Venkateswara"], "ans": 1, "exp": "Nagarjunasagar-Srisailam Tiger Reserve (NSTR) spread across five districts in AP/Telangana is India's largest tiger reserve."}, {"id": 32, "sec": "Current Affairs", "q": "The 16th Finance Commission of India, constituted to recommend tax devolution for the 2026–2031 period, is chaired by:", "opts": ["N.K. Singh", "Arvind Panagariya", "Y.V. Reddy", "Bibek Debroy"], "ans": 1, "exp": "Dr. Arvind Panagariya, former Vice-Chairman of NITI Aayog, was appointed Chairman of the 16th Finance Commission."}, {"id": 33, "sec": "Current Affairs", "q": "Which Constitutional Amendment Act introduced the Goods and Services Tax (GST) in India?", "opts": ["99th Amendment Act", "100th Amendment Act", "101st Amendment Act", "102nd Amendment Act"], "ans": 2, "exp": "The 101st Constitutional Amendment Act, 2016 introduced Article 246A and Article 279A (GST Council)."}, {"id": 34, "sec": "Current Affairs", "q": "Which wetland in Andhra Pradesh is a designated Ramsar Site and serves as a major freshwater lake between the Krishna and Godavari deltas?", "opts": ["Pulicat Lake", "Kolleru Lake", "Kondakarla Ava", "Uppalapadu"], "ans": 1, "exp": "Kolleru Lake is a Ramsar wetland of international importance located between the Krishna and Godavari river basins."}, {"id": 35, "sec": "Current Affairs", "q": "What is the primary objective of the 'PM-KUSUM' scheme implemented by the Ministry of New and Renewable Energy?", "opts": ["Providing crop insurance against natural calamities", "Solarization of agricultural pumps and grid-connected solar plants", "Direct income support of Rs. 6,000 per year", "Organic farming certification in North-East India"], "ans": 1, "exp": "PM-KUSUM promotes solar water pumps and decentralized solar power generation for farmers."}, {"id": 36, "sec": "Current Affairs", "q": "Which among the following writs can be issued by the Supreme Court or High Courts against both public authorities and private individuals?", "opts": ["Mandamus", "Certiorari", "Habeas Corpus", "Quo Warranto"], "ans": 2, "exp": "Habeas Corpus ('to have the body of') protects personal liberty against illegal detention by either state or private actors."}, {"id": 37, "sec": "Current Affairs", "q": "NISAR, a joint Earth-observation satellite mission utilizing dual-frequency synthetic aperture radar, is a collaboration between ISRO and:", "opts": ["JAXA", "ESA", "NASA", "CNES"], "ans": 2, "exp": "NISAR stands for NASA-ISRO Synthetic Aperture Radar, designed to map Earth's ecosystems and crustal deformation."}, {"id": 38, "sec": "Current Affairs", "q": "Which Schedule of the Indian Constitution deals with the allocation of seats in the Rajya Sabha to the States and Union Territories?", "opts": ["Third Schedule", "Fourth Schedule", "Seventh Schedule", "Tenth Schedule"], "ans": 1, "exp": "The Fourth Schedule governs Rajya Sabha seat allocation; Tenth Schedule covers anti-defection."}, {"id": 39, "sec": "Current Affairs", "q": "In the Union Budget terminology, 'Primary Deficit' is equal to:", "opts": ["Fiscal Deficit minus Revenue Deficit", "Fiscal Deficit minus Interest Payments", "Total Expenditure minus Total Receipts", "Revenue Expenditure minus Capital Receipts"], "ans": 1, "exp": "Primary Deficit = Fiscal Deficit - Interest Payments on past borrowings."}, {"id": 40, "sec": "Current Affairs", "q": "Which port in Andhra Pradesh is the deepest landlocked and protected port on the east coast of India?", "opts": ["Krishnapatnam Port", "Visakhapatnam Port", "Gangavaram Port", "Kakinada Port"], "ans": 1, "exp": "Visakhapatnam Port is India's deepest landlocked major port on the eastern seaboard, sheltered by Dolphin's Nose."}, {"id": 41, "sec": "Current Affairs", "q": "The 'Kigali Amendment' to the Montreal Protocol specifically targets the phase-down of which group of substances?", "opts": ["Chlorofluorocarbons (CFCs)", "Hydrofluorocarbons (HFCs)", "Sulphur Hexafluoride (SF6)", "Persistent Organic Pollutants (POPs)"], "ans": 1, "exp": "While the Montreal Protocol phased out ozone-depleting CFCs, the 2016 Kigali Amendment targets HFCs due to their high global warming potential."}, {"id": 42, "sec": "Current Affairs", "q": "Under Article 324 of the Constitution, the Chief Election Commissioner (CEC) of India can be removed from office in the same manner as a:", "opts": ["Union Cabinet Minister", "Judge of the Supreme Court", "Governor of a State", "Attorney General of India"], "ans": 1, "exp": "To ensure independence, the CEC enjoys security of tenure and can only be removed like a Supreme Court Judge."}, {"id": 43, "sec": "Current Affairs", "q": "Which organization publishes the 'World Economic Outlook' report twice a year?", "opts": ["World Bank", "International Monetary Fund (IMF)", "World Economic Forum (WEF)", "UNCTAD"], "ans": 1, "exp": "The IMF publishes the World Economic Outlook (WEO) in April and October each year."}, {"id": 44, "sec": "Current Affairs", "q": "Which GI-tagged craft from Andhra Pradesh is famous for wooden lacquerware toys made from Ankudu wood?", "opts": ["Kondapalli Toys", "Etikoppaka Toys", "Nirmal Toys", "Channapatna Toys"], "ans": 1, "exp": "Etikoppaka toys (Visakhapatnam/Anakapalli district) use soft Ankudu wood and natural vegetable dyes."}, {"id": 45, "sec": "Current Affairs", "q": "What is the minimum age prescribed by the Constitution of India for a person to be appointed as the Governor of a State?", "opts": ["25 years", "30 years", "35 years", "40 years"], "ans": 2, "exp": "Under Article 157, a person must be a citizen of India and have completed 35 years of age to be eligible for Governor."}, {"id": 46, "sec": "Current Affairs", "q": "Which of the following is a 'Direct Tax' levied by the Central Government in India?", "opts": ["Goods and Services Tax (GST)", "Securities Transaction Tax (STT)", "Basic Customs Duty", "Central Excise Duty on Petroleum"], "ans": 1, "exp": "STT, Income Tax, and Corporate Tax are direct taxes; GST, Customs, and Excise are indirect taxes."}, {"id": 47, "sec": "Current Affairs", "q": "The 'Kaleshwaram' and 'Srisailam' hydroelectric stations are associated with which two rivers respectively?", "opts": ["Godavari and Krishna", "Krishna and Godavari", "Godavari and Pennar", "Krishna and Cauvery"], "ans": 0, "exp": "Kaleshwaram is on the Godavari River, while Srisailam Dam is built across the Krishna River."}, {"id": 48, "sec": "Current Affairs", "q": "Which committee's recommendations led to the establishment of the Central Vigilance Commission (CVC) in 1964?", "opts": ["Sarkaria Commission", "Santhanam Committee", "Punchhi Commission", "Swaran Singh Committee"], "ans": 1, "exp": "The Committee on Prevention of Corruption headed by K. Santhanam recommended setting up the CVC."}, {"id": 49, "sec": "Current Affairs", "q": "In the context of digital public infrastructure, 'ONDC' stands for:", "opts": ["Open Network for Digital Commerce", "Online National Data Center", "Open Node for Digital Credit", "Unified Network for Digital Contracts"], "ans": 0, "exp": "ONDC (Open Network for Digital Commerce) is a DPI initiative to democratize e-commerce in India."}, {"id": 50, "sec": "Current Affairs", "q": "Which part of the Indian Constitution contains provisions relating to Panchayati Raj Institutions (Part IX)?", "opts": ["73rd Constitutional Amendment Act, 1992", "74th Constitutional Amendment Act, 1992", "42nd Constitutional Amendment Act, 1976", "86th Constitutional Amendment Act, 2002"], "ans": 0, "exp": "The 73rd Amendment Act, 1992 added Part IX (Articles 243 to 243O) and the Eleventh Schedule to the Constitution."}];
+let userAnswers = {};
+let timerSeconds = 50 * 60;
+let timerInterval = null;
+let isSubmitted = false;
+
+function switchTab(tab) {
+  document.getElementById('testSection').style.display = tab === 'test' ? 'block' : 'none';
+  document.getElementById('notesSection').style.display = tab === 'notes' ? 'block' : 'none';
+  document.getElementById('tabTestBtn').classList.toggle('active', tab === 'test');
+  document.getElementById('tabNotesBtn').classList.toggle('active', tab === 'notes');
+}
+
+function startTest() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizWorkspace').style.display = 'block';
+  renderQuestions('ALL');
+  timerInterval = setInterval(() => {
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+      return;
+    }
+    timerSeconds--;
+    const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const secs = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `Time Left: ${mins}:${secs}`;
+  }, 1000);
+}
+
+function renderQuestions(filter) {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  QUESTIONS.forEach((item, idx) => {
+    if (filter !== 'ALL' && item.sec !== filter) return;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.dataset.sec = item.sec;
+
+    let optsHtml = '';
+    item.opts.forEach((optText, oIdx) => {
+      const checked = userAnswers[item.id] === oIdx ? 'checked' : '';
+      let extraClass = '';
+      if (isSubmitted) {
+        if (oIdx === item.ans) extraClass = 'correct';
+        else if (userAnswers[item.id] === oIdx) extraClass = 'wrong';
+      }
+      optsHtml += `
+        <label class="opt-label ${extraClass}" id="lbl_${item.id}_${oIdx}">
+          <input type="radio" name="q_${item.id}" value="${oIdx}" ${checked} ${isSubmitted ? 'disabled' : ''} onchange="selectOption(${item.id}, ${oIdx})">
+          <span><strong>(${String.fromCharCode(65 + oIdx)})</strong> ${optText}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span>Question ${item.id} of 50</span>
+        <span>${item.sec}</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div>${optsHtml}</div>
+      <div class="exp-box" id="exp_${item.id}" style="display:${isSubmitted ? 'block' : 'none'};">
+        <strong>Answer: (${String.fromCharCode(65 + item.ans)})</strong> — ${item.exp}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qId, optIdx) {
+  if (isSubmitted) return;
+  userAnswers[qId] = optIdx;
+  document.getElementById('progressText').textContent = `Answered: ${Object.keys(userAnswers).length} / 50`;
+}
+
+function filterQuestions(sec, btn) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuestions(sec);
+}
+
+function submitTest() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0, wrong = 0, aptCorrect = 0, caCorrect = 0;
+  QUESTIONS.forEach(item => {
+    if (userAnswers[item.id] !== undefined) {
+      if (userAnswers[item.id] === item.ans) {
+        correct++;
+        if (item.sec === 'Aptitude') aptCorrect++;
+        else caCorrect++;
+      } else {
+        wrong++;
+      }
+    }
+  });
+
+  const net = Math.max(0, (correct * 1) - (wrong * 0.33)).toFixed(2);
+  const nameVal = document.getElementById('studentName').value.trim() || 'Student';
+  document.getElementById('reportCandidate').textContent = `Candidate: ${nameVal} | Date: ${new Date().toLocaleDateString()}`;
+  document.getElementById('netScore').textContent = net;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+  document.getElementById('aptScore').textContent = `${aptCorrect} / 25`;
+  document.getElementById('caScore').textContent = `${caCorrect} / 25`;
+
+  document.getElementById('scorecard').style.display = 'block';
+  document.getElementById('submitWrap').style.display = 'none';
+  document.querySelectorAll('.pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+  renderQuestions('ALL');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
