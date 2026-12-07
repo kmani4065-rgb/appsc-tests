@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 10 Full Mock Test (150 Qs) | UPSC & Group 1/2 Prelims</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    header p { margin: 2px 0 0; font-size: 0.8rem; opacity: 0.9; }
+    .timer-box {
+      background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 8px;
+      font-weight: 700; font-size: 1rem; letter-spacing: 0.5px;
+    }
+    .container { max-width: 980px; margin: 20px auto; padding: 0 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .btn {
+      border: none; border-radius: 8px; padding: 11px 18px; font-size: 0.92rem;
+      font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+    .input-group input {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem;
+    }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem;
+      font-weight: 700; background: var(--primary-light); color: var(--primary); margin-bottom: 10px;
+    }
+    .q-text { font-size: 1rem; font-weight: 600; white-space: pre-line; margin-bottom: 16px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px;
+      border: 1px solid var(--border); border-radius: 8px; margin-bottom: 9px; cursor: pointer;
+    }
+    .option:hover { background: #f8fafc; border-color: #94a3b8; }
+    .option.selected { background: var(--primary-light); border-color: var(--primary); font-weight: 600; }
+    .option input { margin-top: 4px; accent-color: var(--primary); }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .palette { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; max-height: 220px; overflow-y: auto; }
+    .p-btn {
+      width: 34px; height: 32px; border-radius: 6px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .p-btn.answered { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .p-btn.active { outline: 2px solid var(--primary); }
+    .hidden { display: none !important; }
+    .score-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;
+    }
+    .stat-box {
+      padding: 12px; border-radius: 10px; border: 1px solid var(--border); text-align: center; background: #f8fafc;
+    }
+    .stat-box h3 { margin: 0; font-size: 1.35rem; color: var(--primary); }
+    .stat-box span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .review-item { border-bottom: 1px solid var(--border); padding: 14px 0; page-break-inside: avoid; }
+    .exp-box {
+      background: #f0fdf4; border-left: 4px solid var(--success); padding: 9px 13px;
+      margin-top: 8px; border-radius: 4px; font-size: 0.88rem;
+    }
+    .wrong-tag { color: var(--danger); font-weight: 700; }
+    .right-tag { color: var(--success); font-weight: 700; }
+    .skip-tag { color: var(--muted); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Day 10 Full Mock: Soils, Natural Vegetation, Minerals & Averages</h1>
+    <p>UPSC Prelims & Group 1 / Group 2 Standard (150 Questions)</p>
+  </div>
+  <div class="timer-box hidden" id="timerBox">Time Left: <span id="timer">150:00</span></div>
+</header>
+
+<div class="container">
+  <div class="card" id="startScreen">
+    <h2>Candidate Registration</h2>
+    <p style="color:var(--muted); margin-top:-6px;">
+      Syllabus: Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India & Aptitude (Averages).
+    </p>
+    <div class="input-group">
+      <label for="studentName">Student Full Name *</label>
+      <input type="text" id="studentName" placeholder="Enter your full name" required />
+    </div>
+    <div class="input-group">
+      <label for="studentId">Roll Number / Batch ID (Optional)</label>
+      <input type="text" id="studentId" placeholder="e.g., UPSC-B1-042" />
+    </div>
+    <div style="background:#fffbeb; border:1px solid #fde68a; padding:12px 16px; border-radius:8px; font-size:0.88rem; margin-bottom:16px;">
+      <strong>Exam Pattern Instructions:</strong><br>
+      • Total Questions Loaded: <strong id="totalQCount">0</strong><br>
+      • Marking Scheme: <strong>+1.00</strong> for Correct | <strong>-0.33</strong> for Incorrect | <strong>0</strong> for Unattempted<br>
+      • Download your <strong>Answer Key + Explanations PDF</strong> and share your score via <strong>WhatsApp</strong> upon submission.
+    </div>
+    <button class="btn btn-primary" onclick="startExam()">Start Mock Test</button>
+  </div>
+
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge" id="qTopic">Topic</span>
+        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;" id="qCounter">Question 1</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div id="optionsContainer"></div>
+
+      <div class="nav-bar">
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" onclick="prevQ()">← Previous</button>
+          <button class="btn btn-outline" onclick="clearResponse()">Clear</button>
+          <button class="btn btn-primary" onclick="nextQ()">Save & Next →</button>
+        </div>
+        <button class="btn btn-success" onclick="confirmSubmit()">Submit Exam</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:0.9rem;">Question Palette (Green = Answered)</strong>
+      <div class="palette" id="palette"></div>
+    </div>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <div class="card" id="pdfContent">
+      <div style="border-bottom:2px solid var(--primary); padding-bottom:12px; margin-bottom:16px;">
+        <h2 style="margin:0; color:var(--primary);">UPSC / Group 1 & 2 Performance Report</h2>
+        <p style="margin:4px 0 0; font-size:0.9rem;" id="candidateMeta"></p>
+      </div>
+
+      <div class="score-grid">
+        <div class="stat-box"><h3 id="netScore">0</h3><span>Net Score</span></div>
+        <div class="stat-box"><h3 id="correctCount" style="color:var(--success)">0</h3><span>Correct (+1)</span></div>
+        <div class="stat-box"><h3 id="wrongCount" style="color:var(--danger)">0</h3><span>Incorrect (-0.33)</span></div>
+        <div class="stat-box"><h3 id="skipCount" style="color:var(--muted)">0</h3><span>Unattempted</span></div>
+        <div class="stat-box"><h3 id="accuracyPct">0%</h3><span>Accuracy</span></div>
+      </div>
+
+      <div class="nav-bar" data-html2canvas-ignore="true" style="margin-bottom:20px; padding:14px; background:#f1f5f9; border-radius:10px;">
+        <button class="btn btn-primary" onclick="downloadPDF()">📄 Download Answer Key & Explanations (PDF)</button>
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 Share Score on WhatsApp</button>
+      </div>
+
+      <h3 style="margin-top:24px;">Detailed Key Sheet & Explanations</h3>
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // ======================== SECTION 1: INDIAN SOILS (Q1 - Q35) ========================
+    {
+      topic: "Indian Soils",
+      q: "Consider the following statements regarding Alluvial Soils in India:\n1. Khadar represents older alluvium deposited away from floodplains and contains calcareous concretions known as Kankar.\n2. Bhangar is newer alluvium enriched annually by floods and is more fertile than Khadar.\n3. Alluvial soils are generally rich in potash but deficient in phosphorus and nitrogen.\n\nWhich of the statements given above is/are correct?",
+      options: ["1 and 2 only", "3 only", "2 and 3 only", "1, 2 and 3"],
+      ans: 1,
+      exp: "Statements 1 and 2 are interchanged: Bhangar is older alluvium containing Kankar nodules, while Khadar is newer, finer floodplain alluvium. Statement 3 is correct."
+    },
+    {
+      topic: "Indian Soils",
+    // ======================== SECTION 3: MAJOR MINERAL BELTS (Q51 - Q80) ========================
+    {
+      topic: "Mineral Belts",
+      q: "Match List-I (Mineral Belt in India) with List-II (Major Minerals Found):\n\nList-I\nA. North-Eastern Peninsular Belt\nB. Central Belt (Chhattisgarh-MP-Maharashtra)\nC. Southern Belt (Karnataka-Tamil Nadu)\nD. North-Western Belt (Aravalli region)\n\nList-II\n1. Manganese, Bauxite, Limestone, Marble\n2. Copper, Lead, Zinc, Sandstone, Gypsum\n3. Coal, Iron Ore, Mica, Kyanite\n4. Ferrous minerals, Bauxite, Lignite (Neyveli)\n\nCode:",
+      options: ["A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2", "A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4"],
+      ans: 0,
+      exp: "Chhotanagpur/NE Peninsular belt is India's mineral heartland (Coal, Iron, Mica, Kyanite). Central belt has Manganese, Bauxite, Limestone. Southern belt has Iron, Bauxite, and Neyveli Lignite. NW Aravalli belt is rich in non-ferrous metals (Copper, Lead, Zinc)."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Consider the following pairs of Iron Ore mines and their respective states:\n1. Bailadila : Chhattisgarh\n2. Kudremukh : Karnataka\n3. Noamundi : Odisha\n4. Dalli-Rajhara : Jharkhand\n\nHow many of the above pairs are correctly matched?",
+      options: ["Only one", "Only two", "Only three", "All four"],
+      ans: 1,
+      exp: "Only pairs 1 and 2 are correctly matched. Noamundi is in West Singhbhum, Jharkhand (not Odisha), and Dalli-Rajhara is in Chhattisgarh (supplying Bhilai Steel Plant, not Jharkhand)."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Consider the following statements regarding Copper and Bauxite in India:\n1. Malanjkhand in Madhya Pradesh is India's largest open-pit copper mine.\n2. Khetri belt in Rajasthan has been famous for copper mining since the Harappan civilization.\n3. Odisha is the largest producer of Bauxite in India, with major deposits in Kalahandi and Koraput districts.\n\nWhich of the statements given above are correct?",
+      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+      ans: 3,
+      exp: "All three statements are correct. Malanjkhand (Balaghat, MP), Khetri (Jhunjhunu, Rajasthan), and Singhbhum (Jharkhand) are India's primary copper hubs, while Odisha leads in bauxite."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "With reference to Mica and Manganese in India, consider the following statements:\n1. India is a leading producer of sheet mica, with the Koderma-Gaya-Hazaribagh belt being a major producing region.\n2. Nellore belt in Andhra Pradesh produces high-quality ruby/green mica.\n3. Madhya Pradesh and Maharashtra together account for the bulk of India's manganese ore production.\n\nWhich of the statements given above are correct?",
+      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+      ans: 3,
+      exp: "All three statements are correct. Koderma (Jharkhand) is known as the Mica Capital of India, Nellore (AP) is renowned for mica mining, and the Balaghat-Chhindwara-Nagpur-Bhandara belt leads in manganese."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Which of the following geological rock systems in India is the richest storehouse of metallic minerals such as iron ore, manganese, gold, and copper?",
+      options: ["Gondwana Rock System", "Dharwar Rock System", "Vindhyan Rock System", "Deccan Trap"],
+      ans: 1,
+      exp: "The Dharwar System (Archaean metamorphosed sedimentary rocks) is economically the most important rock system in India for metallic minerals."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Consider the following iron ore varieties:\n1. Magnetite : Finest quality iron ore with up to 70% iron content and strong magnetic properties\n2. Haematite : Most important industrial iron ore in terms of quantity used in India (50-60% iron)\n3. Limonite : Brown ore with 40-60% iron content, often hydrated\n4. Siderite : Iron carbonate ore with less than 40% iron content\n\nHow many of the above pairs are correctly matched?",
+      options: ["Only two", "Only three", "All four", "None"],
+      ans: 2,
+      exp: "All four iron ore grades and their characteristics are accurately matched."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "The 'Gurumahisani', 'Sulaipat', and 'Badampahar' mines, famous for high-grade haematite iron ore, are located in which district of Odisha?",
+      options: ["Sundargarh", "Mayurbhanj", "Keonjhar", "Koraput"],
+      ans: 1,
+      exp: "Gurumahisani, Sulaipat, and Badampahar are located in the Mayurbhanj district of Odisha, forming part of the Odisha-Jharkhand iron ore belt."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Consider the following statements regarding Chromite in India:\n1. Over 95% of India's chromite resources are concentrated in Odisha, particularly in the Sukinda Valley of Jajpur district.\n2. Chromite is an essential alloying mineral used in manufacturing stainless steel and ferro-chrome.\n\nWhich of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      ans: 2,
+      exp: "Both statements are correct. Sukinda Valley (Odisha) holds the vast majority of India's chromite reserves."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Match List-I (Mineral) with List-II (Famous Mining Centre):\n\nList-I\nA. Lead and Zinc\nB. Diamond\nC. Gold\nD. Uranium\n\nList-II\n1. Zawar Mines (Udaipur)\n2. Majhgawan / Panna\n3. Hutti Mines (Raichur)\n4. Tummalapalle (Kadapa)\n\nCode:",
+      options: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-2, C-3, D-1"],
+      ans: 0,
+      exp: "Zawar (Rajasthan) is India's premier lead-zinc-silver mine; Panna (MP) is famous for diamonds; Hutti (Karnataka) is India's primary active gold mine; Tummalapalle (AP) holds massive uranium reserves."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Which of the following minerals is classified as a 'Minor Mineral' under the Mines and Minerals (Development and Regulation) Act, 1957 (MMDR Act)?",
+      options: ["Coal and Lignite", "Iron Ore and Bauxite", "Building stones, gravel, ordinary clay, and ordinary sand", "Manganese and Chromite"],
+      ans: 2,
+      exp: "Under Section 3(e) of the MMDR Act, building stones, gravel, ordinary clay, and ordinary sand are notified as minor minerals regulated primarily by State Governments."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Consider the following statements regarding Limestone in India:\n1. Limestone is composed of calcium carbonate or double carbonates of calcium and magnesium and is found in sedimentary rocks of most geological formations except Gondwana.\n2. It is the basic raw material for the cement industry and essential for smelting iron ore in blast furnaces.\n\nWhich of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      ans: 2,
+      exp: "Both statements are directly from NCERT Geography (Minerals and Energy Resources)."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "In the context of Critical Minerals identified by the Government of India, Lithium reserves were recently discovered in significant inferred quantities in:",
+      options: ["Salal-Haimana area of Reasi district, Jammu & Kashmir", "Singhbhum shear zone, Jharkhand", "Bailadila range, Chhattisgarh", "Kolar belt, Karnataka"],
+      ans: 0,
+      exp: "The Geological Survey of India (GSI) established inferred lithium resources of 5.9 million tonnes in the Salal-Haimana area of Reasi district, J&K."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Consider the following pairs of Bauxite deposits and their locations:\n1. Panchpatmali : Odisha\n2. Amarkantak Plateau : Madhya Pradesh / Chhattisgarh\n3. Lohardaga : Jharkhand\n4. Ratnagiri : Maharashtra\n\nHow many of the above pairs are correctly matched?",
+      options: ["Only two", "Only three", "All four", "None"],
+      ans: 2,
+      exp: "All four are major bauxite mining hubs in India (Panchpatmali in Koraput, Amarkantak, Lohardaga, and Ratnagiri/Kolhapur)."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Which of the following is the largest producer of Silver in India (mostly recovered as a by-product during lead and zinc smelting)?",
+      options: ["Karnataka", "Rajasthan", "Jharkhand", "Andhra Pradesh"],
+      ans: 1,
+      exp: "Rajasthan (Hindustan Zinc's Rampura Agucha and Zawar mines) produces over 90% of India's silver."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Consider the following statements regarding Gypsum in India:\n1. Rajasthan accounts for over 80% of India's total gypsum production, with major deposits in Bikaner, Nagaur, and Jaisalmer.\n2. Gypsum is primarily used in cement manufacturing, plaster of Paris, and soil reclamation.\n\nWhich of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      ans: 2,
+      exp: "Both statements are correct. Rajasthan dominates India's gypsum output."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "The 'South-Western Mineral Belt' of India spans across which of the following regions?",
+      options: ["Karnataka, Goa, and contiguous Tamil Nadu uplands and Kerala", "Gujarat and western Rajasthan", "Assam and Meghalaya plateau", "Bundelkhand and Vindhyan ranges"],
+      ans: 0,
+      exp: "The South-Western belt covers Karnataka, Goa, and contiguous Tamil Nadu uplands and Kerala, rich in ferrous metals, bauxite, and beach placer minerals."
+    },
+    {
+      topic: "Mineral Belts",
+      q: "Which of the following heavy minerals are extracted from the coastal beach placer sands of Kerala, Tamil Nadu, and Odisha?\n1. Ilmenite\n2. Rutile\n3. Zircon\n4. Monazite\n\nSelect the correct answer:",
+    // ======================== ENERGY RESOURCES (Q101 - Q115) ========================
+    {
+      topic: "Energy Resources",
+      q: "Consider the following statements regarding Mumbai High offshore oilfield:\n1. It is located in the Arabian Sea about 160 km off the coast of Mumbai on the continental shelf.\n2. Commercial production at Mumbai High began in the 1970s using the drilling platform Sagar Samrat.\n3. It produces light, low-sulphur crude oil compared to heavy onshore crudes.\n\nWhich of the statements given above are correct?",
+      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+      ans: 3,
+      exp: "All three statements are correct. Discovered in 1974 and brought into production in 1976 via Sagar Samrat, Mumbai High yields high-grade light crude."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Which of the following is the largest single-location Hydroelectric Power Plant in India by installed capacity?",
+      options: ["Tehri Hydro Power Complex (Uttarakhand)", "Koyna Hydroelectric Project (Maharashtra)", "Srisailam Dam (Andhra Pradesh)", "Nathpa Jhakri (Himachal Pradesh)"],
+      ans: 1,
+      exp: "Koyna Hydroelectric Project in Maharashtra has a total installed capacity of 1,960 MW, making it India's largest completed hydroelectric power plant."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Consider the following pairs of Thermal Power Plants and their States:\n1. Vindhyachal : Madhya Pradesh\n2. Mundra : Gujarat\n3. Talcher : Odisha\n4. Ramagundam : Telangana\n\nHow many of the above pairs are correctly matched?",
+      options: ["Only two", "Only three", "All four", "None"],
+      ans: 2,
+      exp: "All four major thermal power stations are accurately matched with their respective states (Vindhyachal in MP is India's largest thermal power station)."
+    },
+    {
+      topic: "Energy Resources",
+      q: "With reference to Shale Gas potential in India, which of the following sedimentary basins have been identified as prospective zones?\n1. Cambay Basin\n2. Krishna-Godavari (KG) Basin\n3. Cauvery Basin\n4. Damodar Valley (Gondwana) Basin\n\nSelect the correct answer:",
+      options: ["1 and 2 only", "2 and 3 only", "1, 3 and 4 only", "1, 2, 3 and 4"],
+      ans: 3,
+      exp: "All four basins—Cambay, KG, Cauvery, and Damodar Valley—are identified by the Directorate General of Hydrocarbons (DGH) for shale gas/oil prospects."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Assertion (A): Most of India's major iron and steel plants are located near coal and iron ore belts rather than coastal ports.\nReason (R): Both coal and iron ore are weight-losing raw materials, making transport over long distances expensive.\n\nSelect the correct answer:",
+      options: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
+      ans: 0,
+      exp: "According to Alfred Weber's industrial location theory, weight-losing raw materials pull heavy industries like iron and steel close to coalfields and iron ore mines."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Which of the following organizations is responsible for the exploration, production, and management of atomic minerals such as Uranium and Thorium in India?",
+      options: ["Geological Survey of India (GSI)", "Atomic Minerals Directorate for Exploration and Research (AMD)", "Mineral Exploration and Consultancy Limited (MECL)", "Indian Bureau of Mines (IBM)"],
+      ans: 1,
+      exp: "AMD (headquartered in Hyderabad) under the Department of Atomic Energy surveys and evaluates atomic mineral resources in India."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Consider the following statements regarding the PM-KUSUM scheme:\n1. It aims to add solar capacity by installing standalone solar agricultural pumps and solarizing existing grid-connected pumps.\n2. Farmers can sell surplus solar power generated on barren/fallow land back to the distribution companies (DISCOMs).\n\nWhich of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      ans: 2,
+      exp: "Both statements accurately describe Components A, B, and C of the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)."
+    },
+    {
+      topic: "Energy Resources",
+      q: "In which of the following regions of India is 'Rat-hole mining' of coal practiced, which was banned by the National Green Tribunal (NGT) due to environmental and safety hazards?",
+      options: ["Jaintia Hills, Meghalaya", "Jharia, Jharkhand", "Korba, Chhattisgarh", "Singareni, Telangana"],
+      ans: 0,
+      exp: "Rat-hole mining (digging narrow horizontal tunnels into hill slopes to extract thin Tertiary coal seams) was practiced widely in Meghalaya's Jaintia Hills."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Match List-I (Oil Refinery) with List-II (State):\n\nList-I\nA. Jamnagar\nB. Paradip\nC. Numaligarh\nD. Bina\n\nList-II\n1. Madhya Pradesh\n2. Assam\n3. Odisha\n4. Gujarat\n\nCode:",
+      options: ["A-4, B-3, C-2, D-1", "A-4, B-2, C-3, D-1", "A-3, B-4, C-2, D-1", "A-1, B-3, C-2, D-4"],
+      ans: 0,
+      exp: "Jamnagar (Gujarat - world's largest refining complex), Paradip (Odisha), Numaligarh (Assam), and Bina (Madhya Pradesh)."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Which of the following is the correct sequence of India's electricity generation capacity by source from highest to lowest share?",
+      options: [
+        "Thermal (Coal/Gas) > Renewable Energy (Solar/Wind) > Large Hydro > Nuclear",
+        "Renewable Energy > Thermal > Large Hydro > Nuclear",
+        "Thermal > Large Hydro > Renewable Energy > Nuclear",
+        "Thermal > Nuclear > Renewable Energy > Large Hydro"
+      ],
+      ans: 0,
+      exp: "According to the Central Electricity Authority (CEA), Thermal (mostly coal) holds the largest share (~50%+), followed by Renewable Energy (~32%+), Large Hydro (~10%), and Nuclear (~1.8%)."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Consider the following statements regarding the International Solar Alliance (ISA):\n1. It was jointly launched by India and France at COP21 in Paris in 2015.\n2. Its headquarters is located in Gurugram, Haryana.\n3. Membership is now open to all member states of the United Nations.\n\nWhich of the statements given above are correct?",
+      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+      ans: 3,
+      exp: "All three statements are correct. Following the 2020 framework amendment, all UN member states are eligible to join ISA."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Which of the following coalfields is located in the state of Telangana?",
+      options: ["Singrauli", "Singareni", "Raniganj", "Bokaro"],
+      ans: 1,
+      exp: "Singareni Collieries (Godavari valley) is in Telangana, whereas Singrauli is on the Madhya Pradesh-Uttar Pradesh border."
+    },
+    {
+      topic: "Energy Resources",
+      q: "What is 'Ultra Mega Power Project (UMPP)' in India?",
+      options: [
+        "A nuclear power plant with capacity above 5,000 MW",
+        "A coal-based thermal power project with a capacity of 4,000 MW or above",
+        "A floating solar project built on coastal lagoons",
+        "A pumped-storage hydro project in the Western Ghats"
+      ],
+      ans: 1,
+      exp: "UMPPs (such as Sasan in MP and Mundra in Gujarat) are coal-fired thermal projects of 4,000 MW or higher capacity using supercritical technology."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Consider the following pairs of Wind Energy sites and their States:\n1. Muppandal : Tamil Nadu\n2. Jaisalmer : Rajasthan\n3. Brahmanvel : Maharashtra\n4. Lamba : Gujarat\n\nHow many of the above pairs are correctly matched?",
+      options: ["Only two", "Only three", "All four", "None"],
+      ans: 2,
+      exp: "All four are major wind power farms in India."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Which of the following bio-fuels is produced by the transesterification of vegetable oils or animal fats (such as Jatropha or used cooking oil) and blended with diesel?",
+      options: ["Bio-ethanol", "Biodiesel", "Compressed Biogas (CBG)", "Syngas"],
+      ans: 1,
+      exp: "Biodiesel (Fatty Acid Methyl Esters - FAME) is produced via transesterification of lipids/oils, whereas bio-ethanol is produced by fermenting sugars/starch."
+    },
+
+    // ======================== SECTION 5: APTITUDE - AVERAGES (Q116 - Q150) ========================
+    {
+      topic: "Aptitude: Averages",
+      q: "The average weight of 24 students in a UPSC coaching batch is 58 kg. When the weight of the mentor is included, the average weight increases by 0.5 kg. What is the weight of the mentor?",
+      options: ["70 kg", "70.5 kg", "72 kg", "68.5 kg"],
+      ans: 1,
+      exp: "New weight = Old average + (New total persons × increase) = 58 + (25 × 0.5) = 58 + 12.5 = 70.5 kg."
+    },
+    {
+      topic: "Aptitude: Averages",
+      q: "The average of 11 consecutive odd integers is 39. What is the product of the smallest and the largest integers in this sequence?",
+      options: ["1421", "1440", "1517", "1365"],
+      ans: 0,
+      exp: "Middle (6th) odd integer = 39. Smallest = 39 - 10 = 29; Largest = 39 + 10 = 49. Product = 29 × 49 = 1421."
+    },
+    {
+      topic: "Aptitude: Averages",
+      q: "In an exam, the average marks of 40 students were calculated as 64. Later, it was found that the marks of two students were wrongly entered as 42 and 56 instead of 62 and 76 respectively. What is the correct average?",
+      options: ["64.5", "65.0", "65.5", "66.0"],
+      ans: 1,
