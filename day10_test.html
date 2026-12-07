@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 10 Study Guide - APPSC Group 1 & 2 (07-12-2026)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0f766e;
+            --accent: #d97706;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        header h1 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+        }
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.9rem;
+            opacity: 0.95;
+            margin-top: 12px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+        h3 {
+            color: var(--secondary);
+            font-size: 1.05rem;
+            margin: 14px 0 6px;
+        }
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .link-btn {
+            display: block;
+            text-decoration: none;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .link-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .link-btn span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: normal;
+            margin-top: 4px;
+            opacity: 0.85;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        .checklist-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary);
+        }
+        .completed {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+        .formula-box {
+            background: #fffbeb;
+            border-left: 4px solid var(--accent);
+            padding: 14px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .progress-bar-wrap {
+            background: #e2e8f0;
+            border-radius: 999px;
+            height: 10px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: var(--secondary);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="badge">Phase 1: Geography • Day 10 of 57</div>
+        <h1>Soils, Natural Vegetation &amp; Minerals</h1>
+        <p>APPSC Group 1 &amp; Group 2 Daily Study Module</p>
+        <div class="meta-bar">
+            <span><strong>Date:</strong> 07-12-2026</span>
+            <span><strong>Target Time:</strong> 10.5 Hours (6h Static + 2h Aptitude + 2.5h CA/MCQs)</span>
+        </div>
+    </header>
+
+    <div class="card">
+        <h2>Daily Study Schedule &amp; Task Tracker</h2>
+        <div id="checklist">
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span><strong>Static Session 1 (2h):</strong> Major Soil Types of India (ICAR Classification, crops &amp; distribution)</span>
+            </label>
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span><strong>Static Session 2 (2h):</strong> Natural Vegetation &amp; Forest Classification (Champion &amp; Seth, ISFR highlights)</span>
+            </label>
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span><strong>Static Session 3 (2h):</strong> Major Mineral Belts &amp; Conventional/Non-Conventional Energy Resources</span>
+            </label>
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span><strong>Aptitude Drill (2h):</strong> Averages (Weighted average, age/cricket problems, number replacement)</span>
+            </label>
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span><strong>Current Affairs &amp; MCQs (2.5h):</strong> Daily CA notes + 50 Geography &amp; Aptitude practice MCQs</span>
+            </label>
+        </div>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>1. Soil Types of India (High-Yield Notes)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Soil Type</th>
+                    <th>Key Regions</th>
+                    <th>Characteristics &amp; Nutrients</th>
+                    <th>Major Crops</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Alluvial Soil (~43%)</strong></td>
+                    <td>Indo-Gangetic Plains, Mahanadi, Godavari, Krishna deltas</td>
+                    <td>Rich in potash; poor in nitrogen &amp; phosphorus. Khadar (new) &amp; Bhangar (old).</td>
+                    <td>Rice, Wheat, Sugarcane, Cotton, Jute</td>
+                </tr>
+                <tr>
+                    <td><strong>Black / Regur Soil (~15%)</strong></td>
+                    <td>Deccan Trap (Maharashtra, MP, Gujarat, parts of AP &amp; Telangana)</td>
+                    <td>High clay content, self-ploughing, moisture-retentive; rich in iron, lime, magnesium.</td>
+                    <td>Cotton, Soybean, Millets, Tobacco, Citrus</td>
+                </tr>
+                <tr>
+                    <td><strong>Red &amp; Yellow Soil (~18.5%)</strong></td>
+                    <td>Eastern &amp; Southern Deccan Plateau, Odisha, Chhattisgarh</td>
+                    <td>Red due to iron diffusion; yellow when hydrated. Deficient in nitrogen &amp; humus.</td>
+                    <td>Groundnut, Millets, Pulses, Potato</td>
+                </tr>
+                <tr>
+                    <td><strong>Laterite Soil</strong></td>
+                    <td>Western Ghats, Eastern Ghats, Rajmahal Hills, Meghalaya</td>
+                    <td>Formed by intense leaching under high temperature &amp; heavy rainfall; acidic.</td>
+                    <td>Tea, Coffee, Cashew, Rubber</td>
+                </tr>
+                <tr>
+                    <td><strong>Arid / Desert Soil</strong></td>
+                    <td>Western Rajasthan, Rann of Kutch</td>
+                    <td>Sandy, saline, high phosphate, lacks moisture &amp; humus (Kankar layer below).</td>
+                    <td>Bajra, Guar, Barley (with irrigation)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>2. Natural Vegetation &amp; Forest Classification</h2>
+        <ul>
+            <li><strong>Tropical Evergreen Forests:</strong> Rainfall &gt; 200 cm (Western Ghats, Andaman &amp; Nicobar, NE India). Trees: Rosewood, Mahogany, Ebony.</li>
+            <li><strong>Tropical Deciduous (Monsoon) Forests:</strong> Most widespread in India (70–200 cm rainfall). Divided into Moist (Teak, Sal, Sandalwood) and Dry (Tendu, Palas, Khair).</li>
+            <li><strong>Tropical Thorn Forests:</strong> Rainfall &lt; 50 cm (NW India, semi-arid Deccan). Trees: Babool, Ber, Wild Date Palm.</li>
+            <li><strong>Montane Forests:</strong> Altitude-based zonation in Himalayas (Oak/Chestnut &rarr; Pine/Deodar &rarr; Silver Fir/Junipers &rarr; Alpine Tundra).</li>
+            <li><strong>Littoral &amp; Swamp (Mangrove) Forests:</strong> Sundarbans, Godavari-Krishna delta (Coringa), Mahanadi delta.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>3. Major Mineral Belts &amp; Energy Resources</h2>
+        <h3>Key Mineral Belts of India</h3>
+        <ul>
+            <li><strong>North-Eastern Peninsular Belt:</strong> Chotanagpur Plateau &amp; Odisha (Heartland of India's minerals: Coal, Iron ore, Manganese, Mica, Bauxite).</li>
+            <li><strong>Central Belt:</strong> Chhattisgarh, MP, Andhra Pradesh, Maharashtra (Manganese, Bauxite, Limestone, Marble, Coal).</li>
+            <li><strong>Southern Belt:</strong> Karnataka Plateau &amp; Tamil Nadu (Ferrous minerals, Bauxite, Lignite at Neyveli).</li>
+            <li><strong>South-Western &amp; North-Western Belts:</strong> Goa/Kerala (Monazite, Ilmenite, Clay) and Rajasthan/Gujarat (Copper, Zinc, Lead, Gypsum, Petroleum).</li>
+        </ul>
+        <h3>Energy Resources</h3>
+        <ul>
+            <li><strong>Coal:</strong> Gondwana fields (~98% reserves: Jharia, Raniganj, Bokaro, Singareni) vs Tertiary fields (Assam, Meghalaya).</li>
+            <li><strong>Petroleum &amp; Natural Gas:</strong> Mumbai High, Krishna-Godavari (KG) Basin, Cambay Basin, Digboi.</li>
+            <li><strong>Nuclear &amp; Renewables:</strong> Uranium (Jaduguda, Tummalapalle in AP), Thorium (Kerala Monazite sands), Solar &amp; Wind corridors.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>4. Aptitude Focus: Averages</h2>
+        <div class="formula-box">
+            <p><strong>Core Formula:</strong> Average = (Sum of Observations) / (Total Number of Observations)</p>
+            <p><strong>Weighted Average:</strong> (n<sub>1</sub>A<sub>1</sub> + n<sub>2</sub>A<sub>2</sub>) / (n<sub>1</sub> + n<sub>2</sub>)</p>
+            <p><strong>Average Speed (Equal Distances):</strong> 2xy / (x + y)</p>
+            <p><strong>New Member / Replacement:</strong> New Value = Old Average &plusmn; (Total Count &times; Change in Average)</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>5. Study &amp; Practice Links (From Study Plan)</h2>
+        <div class="links-grid">
+            <a class="link-btn" href="https://www.pmfias.com/indian-geography/" target="_blank" rel="noopener">
+                Primary Study Link: PMF IAS Indian Geography
+                <span>Soils, Natural Vegetation, Minerals &amp; Energy Notes</span>
+            </a>
+            <a class="link-btn" href="https://www.indiabix.com/aptitude/average/" target="_blank" rel="noopener">
+                Practice Link: IndiaBIX Aptitude (Averages)
+                <span>Solved examples &amp; practice questions on Averages</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateProgress() {
+        const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+        let checked = 0;
+        checkboxes.forEach(cb => {
+            const label = cb.parentElement;
+            if (cb.checked) {
+                checked++;
+                label.classList.add('completed');
+            } else {
+                label.classList.remove('completed');
+            }
+        });
+        const percentage = (checked / checkboxes.length) * 100;
+        document.getElementById('progressBar').style.width = percentage + '%';
+    }
+</script>
+</body>
+</html>
