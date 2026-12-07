@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 10 Mock Exam | Soils, Vegetation, Minerals, Energy & Averages</title>
+  <style>
+    :root { --primary:#1a365d; --secondary:#2b6cb0; --accent:#38a169; --danger:#e53e3e; --bg:#f7fafc; --card:#fff; --text:#2d3748; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:var(--primary); color:#fff; padding:14px 20px; position:sticky; top:0; z-index:1000; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+    header h1 { font-size:1.05rem; font-weight:700; }
+    .timer-box { background:#fff; color:var(--primary); padding:6px 14px; border-radius:6px; font-weight:700; font-size:0.95rem; }
+    .container { max-width:960px; margin:20px auto; padding:0 15px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+    .info-box { background:#fefcbf; border:1px solid #f6e05e; border-radius:8px; padding:14px 18px; margin:14px 0 18px; font-size:0.92rem; }
+    .info-box ul { margin-left:18px; margin-top:6px; }
+    .btn { display:inline-block; padding:12px 22px; border:none; border-radius:6px; font-size:1rem; font-weight:600; cursor:pointer; text-align:center; text-decoration:none; }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-success { background:var(--accent); color:#fff; }
+    .btn-whatsapp { background:#25D366; color:#fff; }
+    .btn-outline { background:#edf2f7; color:var(--text); border:1px solid #cbd5e0; }
+    input[type="text"] { width:100%; padding:12px; margin:8px 0 16px; border:1px solid #cbd5e0; border-radius:6px; font-size:1rem; }
+    .q-header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+    .q-badge { background:#ebf8ff; color:var(--secondary); padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:600; }
+    .q-text { font-size:1.05rem; font-weight:600; margin-bottom:16px; white-space:pre-line; }
+    .option-label { display:block; padding:12px 15px; margin-bottom:10px; border:1px solid var(--border); border-radius:8px; cursor:pointer; background:#fff; }
+    .option-label:hover { background:#edf2f7; }
+    .option-label input { margin-right:10px; transform:scale(1.15); }
+    .option-label.selected { border-color:var(--secondary); background:#ebf8ff; font-weight:600; }
+    .nav-controls { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .palette-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:6px; max-height:260px; overflow-y:auto; margin-top:12px; }
+    .p-btn { padding:6px 0; border:1px solid #cbd5e0; border-radius:4px; background:#fff; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .p-btn.answered { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .p-btn.current { outline:2px solid var(--primary); }
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:18px 0; }
+    .stat-box { padding:15px; border-radius:8px; text-align:center; border:1px solid var(--border); }
+    .stat-num { font-size:1.6rem; font-weight:700; }
+    .hidden { display:none !important; }
+    .review-item { border-bottom:1px solid var(--border); padding:14px 0; }
+    .ans-correct { color:var(--accent); font-weight:700; }
+    .ans-wrong { color:var(--danger); font-weight:700; }
+    @media print {
+      header, .no-print { display:none !important; }
+      body { background:#fff; }
+      .card { border:none; box-shadow:none; padding:0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Day 10 Mock Exam | Group 1 & Group 2 Standard</h1>
+  <div class="timer-box" id="timerDisplay">Time Left: 150:00</div>
+</header>
+
+<div class="container">
+  <div id="startScreen" class="card">
+    <h2 style="color:var(--primary); margin-bottom:8px;">Day 10: Soils, Natural Vegetation, Minerals, Energy & Averages</h2>
+    <p style="color:#4a5568;">Syllabus: Indian Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India (Q1-Q125) & Aptitude: Averages (Q126-Q150).</p>
+    <div class="info-box">
+      <strong>Exam Instructions:</strong>
+      <ul>
+        <li><strong>Questions Ready: <span id="loadedCount">0</span> / 150</strong></li>
+        <li><strong>Marking Scheme:</strong> +1.00 Correct | -0.33 Wrong | 0 Unattempted | Duration: 150 Mins</li>
+        <li>Save/Print your <strong>PDF Key Sheet</strong> and share your <strong>WhatsApp Score Report</strong> on submission.</li>
+      </ul>
+    </div>
+    <label for="studentName"><strong>Enter Student Full Name *</strong></label>
+    <input type="text" id="studentName" placeholder="Enter your full name" required />
+    <label for="studentPhone"><strong>Enter Roll No / Mobile (Optional)</strong></label>
+    <input type="text" id="studentPhone" placeholder="e.g., Batch-A / 9876543210" />
+    <button type="button" class="btn btn-primary" onclick="startExam()">Start Exam Now</button>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="card">
+      <div class="q-header">
+        <span class="q-badge" id="qSectionBadge">Section A: Geography</span>
+        <span style="font-weight:700;" id="qCounter">Question 1 of 150</span>
+      </div>
+      <div class="q-text" id="questionText"></div>
+      <div id="optionsContainer"></div>
+      <div class="nav-controls">
+        <div>
+          <button type="button" class="btn btn-outline" onclick="prevQuestion()">&larr; Previous</button>
+          <button type="button" class="btn btn-outline" onclick="clearResponse()">Clear</button>
+          <button type="button" class="btn btn-primary" onclick="nextQuestion()">Save & Next &rarr;</button>
+        </div>
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <strong>Question Palette (Tap number to jump)</strong>
+        <span style="font-size:0.85rem; color:#4a5568;">Green = Answered | White = Unanswered</span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <div class="card">
+      <h2 style="color:var(--primary);">Exam Submitted Successfully!</h2>
+      <p id="resultStudentInfo" style="margin-top:6px; font-weight:600;"></p>
+      <div class="stats-grid">
+        <div class="stat-box" style="background:#f0fff4;"><div class="stat-num" style="color:var(--accent);" id="resCorrect">0</div><div>Correct</div></div>
+        <div class="stat-box" style="background:#fff5f5;"><div class="stat-num" style="color:var(--danger);" id="resWrong">0</div><div>Wrong</div></div>
+        <div class="stat-box" style="background:#edf2f7;"><div class="stat-num" style="color:#4a5568;" id="resUnattempted">0</div><div>Unattempted</div></div>
+        <div class="stat-box" style="background:#ebf8ff;"><div class="stat-num" style="color:var(--secondary);" id="resScore">0.00</div><div>Net Score (/150)</div></div>
+      </div>
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+        <a id="whatsappShareBtn" href="#" target="_blank" class="btn btn-whatsapp">Send Score on WhatsApp</a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Save / Download PDF Key Sheet</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px; color:var(--primary);">Detailed Answer Key & Response Sheet</h3>
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MENTOR_WHATSAPP = "917993550450";
+
+const rawQuestions = [
+  { q: "Consider the following statements regarding Alluvial Soils in India:\n1. Khadar represents older alluvium found away from floodplains and contains calcareous kankar nodules.\n2. Bhangar represents new alluvium deposited annually by floods and is more fertile.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 3 },
+  { q: "Which of the following statements about Black Cotton Soil (Regur) is NOT correct?", o: ["It is derived from the weathering of Deccan Trap basaltic lava.", "It is rich in lime, iron, magnesia, and alumina.", "It is rich in phosphorus, nitrogen, and organic matter.", "It develops deep cracks during dry seasons, aiding self-aeration."], a: 2 },
+  { q: "Match List-I (Soil Type) with List-II (Characteristic/Crop):\n1. Laterite Soil — A. Cashew nuts and tapioca\n2. Red Soil — B. Develops due to crystalline igneous rocks\n3. Peaty Soil — C. Heavy rainfall and high humidity areas like Kuttanad\n4. Arid Soil — D. High phosphate and calcium carbonate (kankar) layer\nSelect the correct code:", o: ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-A, 2-C, 3-B, 4-D", "1-D, 2-B, 3-C, 4-A"], a: 0 },
+  { q: "The red colour of Red and Yellow soils in Peninsular India is primarily due to:", o: ["High concentration of titanium oxide", "Wide diffusion of iron in crystalline and metamorphic rocks", "Accumulation of humus in semi-arid climates", "Leaching of silica under tropical monsoon rains"], a: 1 },
+  { q: "Consider the following statements about Laterite Soils:\n1. They are formed under conditions of high temperature and heavy rainfall with alternate wet and dry periods.\n2. Intense leaching washes away lime and silica, leaving behind iron oxide and aluminium compounds.\nWhich of the above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
+  { q: "In which of the following regions of India are Peaty and Marshy soils predominantly found?", o: ["Malwa Plateau and Bundelkhand", "Northern Bihar, coastal Odisha, and Sundarbans of West Bengal", "Western Rajasthan and Kachchh", "Ladakh and Spiti Valley"], a: 1 },
+  { q: "Saline soils, locally known as 'Usara', are increasingly spreading in the Green Revolution areas of Punjab and Haryana mainly because of:", o: ["Excessive use of organic manure", "Over-irrigation causing capillary action that brings salts to the surface", "Wind erosion from the Thar Desert", "Deforestation in the Shiwalik foothills"], a: 1 },
+  { q: "Which chemical amendment is most commonly recommended to reclaim sodic/alkali (Usar) soils in India?", o: ["Calcium Carbonate (Chalk)", "Gypsum (Calcium Sulphate)", "Urea", "Superphosphate"], a: 1 },
+  { q: "Assertion (A): Black soils retain moisture for a very long time.\nReason (R): Black soils are clayey, deep, and impermeable, swelling when wet and shrinking when dry.", o: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is not the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], a: 0 },
+  { q: "According to the ICAR classification based on USDA Soil Taxonomy, which soil order covers the largest geographical area in India?", o: ["Vertisols", "Inceptisols", "Alfisols", "Aridisols"], a: 1 },
+  { q: "Which of the following soil types is most widely used for making bricks in Peninsular India?", o: ["Alluvial soil", "Laterite soil", "Arid soil", "Peaty soil"], a: 1 },
+  { q: "Consider the following pairs:\n1. Karewas — Lacustrine deposits in Kashmir Valley suitable for saffron\n2. Duars — Alluvial floodplains in the foothills of Eastern Himalayas suitable for tea\n3. Bhabar — Fine marshy belt south of Terai where rivers re-emerge\nWhich of the pairs given above are correctly matched?", o: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], a: 0 },
+  { q: "Which one of the following soil erosion types leads to the formation of 'badland topography' as seen in the Chambal basin?", o: ["Sheet erosion", "Rill erosion", "Gully erosion", "Splash erosion"], a: 2 },
+  { q: "Podzol soils in India are typically associated with:", o: ["Tropical thorn forests of Rajasthan", "Coniferous forests of the Himalayan region", "Mangrove swamps of the Godavari delta", "Black cotton tracts of Vidarbha"], a: 1 },
+  { q: "In Arid soils of Western Rajasthan, the lower horizons are occupied by 'Kankar' layers because of:", o: ["High organic matter decomposition", "Increasing calcium content downwards restricting water infiltration", "Volcanic ash deposition", "Glacial till accumulation"], a: 1 },
+  { q: "Alluvial soils in India are generally rich in which of the following nutrients?", o: ["Nitrogen and Humus", "Potash and Lime", "Phosphorus and Nitrogen", "Humus and Magnesium"], a: 1 },
+  { q: "When Red soil occurs in a hydrated form, what colour does it exhibit?", o: ["Black", "Yellow", "Grey", "White"], a: 1 },
+  { q: "Which soil conservation method involves planting rows of trees perpendicular to wind direction to check wind erosion in arid regions?", o: ["Contour bunding", "Shelter belts", "Terrace farming", "Mulching"], a: 1 },
+  { q: "Consider the following statements regarding Forest/Mountain soils:\n1. They are loamy and silty on valley sides and coarse-grained on upper slopes.\n2. In the snow-bound areas of the Himalayas, they experience denudation and are acidic with low humus content.\nWhich is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
+  { q: "Which of the following is NOT a characteristic of Alluvial soils of the Peninsular deltas (Mahanadi, Godavari, Krishna, Kaveri)?", o: ["They are darker in colour than northern plains alluvium", "They are more clayey in texture", "They are coarse and sandy throughout", "They are highly fertile and ideal for paddy cultivation"], a: 2 },
+  { q: "The 'Chos' are seasonal torrents responsible for severe soil erosion in which Indian state?", o: ["Tamil Nadu", "Punjab (Hoshiarpur belt)", "Assam", "Kerala"], a: 1 },
+  { q: "Which soil type in India is known as 'Omnibus Group'?", o: ["Alluvial Soil", "Black Soil", "Red Soil", "Laterite Soil"], a: 2 },
+  { q: "Under the Soil Health Card Scheme of the Government of India, how many soil parameters are tested?", o: ["6 parameters", "10 parameters", "12 parameters", "15 parameters"], a: 2 },
+  { q: "Which among the following soils has the highest Cation Exchange Capacity (CEC)?", o: ["Sandy desert soil", "Red loamy soil", "Black clayey soil (Montmorillonite rich)", "Laterite soil"], a: 2 },
+  { q: "Saline and alkaline soils in Gujarat are locally known as:", o: ["Kari", "Khar", "Rakar", "Bhur"], a: 1 },
+  { q: "Acidic peaty soils in Kerala are locally called:", o: ["Kari", "Reh", "Kallar", "Thur"], a: 0 },
+  { q: "Consider the following statements about Soil Horizon 'O':\n1. It is the topmost mineral horizon lacking organic matter.\n2. It consists largely of fresh and partially decomposed organic matter.\nWhich is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 1 },
+  { q: "Which crop is best suited to grow on well-drained Red and Laterite soils of Karnataka, Kerala, and Tamil Nadu hills?", o: ["Jute", "Coffee and Tea", "Sugarcane", "Mustard"], a: 1 },
+  { q: "Wind erosion is most dominant in which physiographic division of India?", o: ["The Indian Desert (Marusthali)", "The Meghalaya Plateau", "The Konkan Coast", "The Kashmir Valley"], a: 0 },
+  { q: "Strip cropping helps in soil conservation primarily by:", o: ["Increasing soil alkalinity", "Breaking the force of wind and water runoff using alternating strips of crops", "Flooding fields permanently", "Removing all topsoil microbes"], a: 1 },
+  { q: "Consider the following conditions for a forest type in India:\n1. Annual rainfall exceeds 200 cm with a short dry season.\n2. Mean annual temperature is above 22°C.\n3. Trees reach heights up to 60 metres with no definite time to shed leaves.\nIdentify the forest type:", o: ["Tropical Moist Deciduous Forest", "Tropical Evergreen Forest", "Tropical Thorn Forest", "Montane Wet Temperate Forest"], a: 1 },
+  { q: "Which of the following tree species belong to Tropical Evergreen Forests in India?", o: ["Teak, Sal, Shisham", "Rosewood, Mahogany, Ebony", "Babool, Ber, Khair", "Oak, Chestnut, Chir Pine"], a: 1 },
+  { q: "Which forest type covers the largest geographical area in India?", o: ["Tropical Evergreen Forests", "Tropical Deciduous Forests (Monsoon Forests)", "Tropical Thorn Forests", "Littoral and Swamp Forests"], a: 1 },
+  { q: "Tropical Moist Deciduous forests thrive in regions receiving annual rainfall between:", o: ["Above 250 cm", "100 cm and 200 cm", "70 cm and 100 cm", "Less than 50 cm"], a: 1 },
+  { q: "Match List-I (Forest Type) with List-II (Dominant Tree Species):\n1. Tropical Moist Deciduous — A. Teak, Sal, Sandalwood\n2. Tropical Dry Deciduous — B. Tendu, Palas, Amaltas, Bel\n3. Tropical Thorn — C. Acacia, Euphorbias, Wild Date Palm\n4. Alpine Vegetation — D. Silver Fir, Junipers, Birches\nSelect the correct code:", o: ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-A, 2-C, 3-B, 4-D", "1-D, 2-B, 3-C, 4-A"], a: 0 },
+  { q: "Consider the following statements regarding Shola forests:\n1. They are temperate montane forests found in the higher reaches of the Nilgiris, Anaimalai, and Palani hills.\n2. They occur in sheltered valleys amidst rolling grasslands.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
+  { q: "In the Himalayan ranges, as one moves from lower to higher altitudes, what is the correct sequence of vegetation belts?", o: ["Alpine -> Coniferous -> Deciduous -> Lichens", "Deciduous -> Wet Temperate -> Coniferous -> Alpine", "Coniferous -> Deciduous -> Alpine -> Tropical Evergreen", "Wet Temperate -> Deciduous -> Alpine -> Coniferous"], a: 1 },
+  { q: "Which of the following is a characteristic adaptation of Mangrove vegetation?", o: ["Broad deciduous leaves shed in winter", "Pneumatophores (breathing roots) and viviparous germination", "Thick waxy stems without roots", "Taproots extending 50 meters into dry sand"], a: 1 },
+  { q: "Arrange the following Indian states/UTs in descending order of Mangrove forest cover (as per India State of Forest Report):", o: ["West Bengal > Gujarat > Andaman & Nicobar Islands > Andhra Pradesh", "Gujarat > West Bengal > Andhra Pradesh > Odisha", "West Bengal > Andhra Pradesh > Gujarat > Tamil Nadu", "Andaman & Nicobar Islands > West Bengal > Gujarat > Odisha"], a: 0 },
+  { q: "Under the Indian Forest Act, 1927, which category of forest enjoys the highest degree of legal protection where all activities are prohibited unless specifically permitted?", o: ["Protected Forests", "Reserved Forests", "Unclassed Forests", "Village Forests"], a: 1 },
+  { q: "According to the National Forest Policy of 1988, what percentage of total geographical area of India is targeted to be under forest or tree cover?", o: ["25%", "33%", "40%", "50%"], a: 1 },
+  { q: "Which Indian state has the largest area under forest cover in absolute terms?", o: ["Arunachal Pradesh", "Madhya Pradesh", "Chhattisgarh", "Odisha"], a: 1 },
+  { q: "Which Indian state/UT has the highest percentage of geographical area under forest cover?", o: ["Mizoram", "Lakshadweep", "Arunachal Pradesh", "Meghalaya"], a: 0 },
+  { q: "Red Sanders (Pterocarpus santalinus), an endemic and highly valued tree species, is naturally found primarily in which region?", o: ["Seshachalam hills of Andhra Pradesh", "Khasi hills of Meghalaya", "Kumaon Himalayas of Uttarakhand", "Gir forests of Gujarat"], a: 0 },
+  { q: "Champion and Seth (1968) classified Indian forests into how many major groups and type groups?", o: ["4 Major Groups and 10 Type Groups", "5 Major Groups and 16 Type Groups", "6 Major Groups and 20 Type Groups", "3 Major Groups and 12 Type Groups"], a: 1 },
+  { q: "Semi-evergreen forests in India are typically found in:", o: ["Western slope of Western Ghats, Odisha, and Andaman Islands", "Thar Desert and Rann of Kachchh", "Ladakh plateau", "Central Deccan rain-shadow zone"], a: 0 },
+  { q: "Which tree is popularly known as the 'Flame of the Forest' and is characteristic of Tropical Dry Deciduous forests?", o: ["Palas (Butea monosperma)", "Deodar (Cedrus deodara)", "Sundari (Heritiera fomes)", "Chir Pine (Pinus roxburghii)"], a: 0 },
+  { q: "Consider the following pairs of Biosphere Reserves and States:\n1. Nokrek — Meghalaya\n2. Similipal — Odisha\n3. Agasthyamalai — Kerala & Tamil Nadu\n4. Dihang-Dibang — Sikkim\nHow many pairs above are correctly matched?", o: ["Only one", "Only two", "Only three", "All four"], a: 2 },
+  { q: "Banni Grasslands, famous for Maldhari pastoralists and drought-hardy grass species, are located in:", o: ["Kachchh district of Gujarat", "Barmer district of Rajasthan", "Anantapur district of Andhra Pradesh", "Kurnool district of Andhra Pradesh"], a: 0 },
+  { q: "Bugyals are high-altitude alpine summer grasslands found in:", o: ["Himachal Pradesh and Uttarakhand", "Tamil Nadu and Kerala", "Assam and Nagaland", "Jharkhand and Chhattisgarh"], a: 0 },
+  { q: "Which mangrove species gives the Sundarbans delta its name?", o: ["Rhizophora", "Avicennia", "Heritiera fomes (Sundari)", "Sonneratia"], a: 2 },
+  { q: "Deodar (Cedrus deodara), a highly valued timber tree for construction and railway sleepers, is endemic to:", o: ["Western Himalayas", "Eastern Ghats", "Sundarbans", "Satpura Range"], a: 0 },
+  { q: "In Tropical Thorn forests, plants remain leafless for most part of the year and are called:", o: ["Hydrophytes", "Xerophytes", "Halophytes", "Epiphytes"], a: 1 },
+  { q: "Forest Survey of India (FSI), which publishes the biennial India State of Forest Report (ISFR), is headquartered at:", o: ["New Delhi", "Dehradun", "Bhopal", "Coimbatore"], a: 1 },
+  { q: "Which of the following constitutes 'Very Dense Forest' as per FSI classification?", o: ["Canopy density of 70% and above", "Canopy density between 40% and 70%", "Canopy density between 10% and 40%", "Canopy density below 10%"], a: 0 },
+  { q: "Tussocky grass growing up to a height of 2 metres as undergrowth is a typical feature of:", o: ["Tropical Thorn Forests", "Tropical Moist Deciduous Forests", "Alpine Tundra", "Mangrove Forests"], a: 1 },
+  { q: "Which national park in India is famous as the sole natural habitat of the endangered Sangai (brow-antlered deer) living on floating biomass called 'Phumdis'?", o: ["Kaziranga National Park", "Keibul Lamjao National Park", "Namdapha National Park", "Manas National Park"], a: 1 },
+  { q: "Social Forestry, recommended by the National Commission on Agriculture (1976), includes which of the following components?", o: ["Urban forestry, Rural forestry, and Farm forestry", "Only commercial teak plantations", "Strict core-zone wildlife sanctuaries", "Deep-sea kelp farming"], a: 0 },
+  { q: "Which forest type in India is most vulnerable to forest fires during the summer season due to dry leaf litter?", o: ["Tropical Evergreen Forests", "Tropical Dry Deciduous and Chir Pine Forests", "Mangrove Forests", "Alpine Meadows"], a: 1 },
+  { q: "Coringa Wildlife Sanctuary, home to the second-largest stretch of mangrove forests in India, is situated in the estuary of:", o: ["Krishna River", "Godavari River", "Penna River", "Vamsadhara River"], a: 1 },
+  { q: "Which mineral belt of India is known as the 'Mineral Heartland of India' and accounts for the bulk of coal, iron ore, manganese, and mica production?", o: ["North-Western Belt (Aravalli)", "North-Eastern Peninsular Belt (Chotanagpur & Odisha Plateau)", "South-Western Belt (Karnataka-Goa)", "Himalayan Belt"], a: 1 },
+  { q: "Match List-I (Iron Ore Mine) with List-II (State):\n1. Bailadila — A. Chhattisgarh\n2. Kudremukh — B. Karnataka\n3. Noamundi — C. Jharkhand\n4. Mayurbhanj (Gorumahisani) — D. Odisha\nSelect the correct code:", o: ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-C, 2-D, 3-A, 4-B", "1-A, 2-C, 3-B, 4-D"], a: 0 },
+  { q: "Consider the following statements about Iron Ore varieties in India:\n1. Magnetite is the finest iron ore with up to 70% iron content and excellent magnetic qualities.\n2. Hematite is the most important industrial iron ore in terms of quantity used in India.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
+  { q: "Which state is the leading producer of Manganese ore in India, and also hosts the famous Balaghat mines?", o: ["Odisha", "Madhya Pradesh", "Karnataka", "Maharashtra"], a: 1 },
+  { q: "Bauxite is the primary ore of aluminium. Which state holds over 50% of India's total Bauxite resources (including Panchpatmali deposits)?", o: ["Jharkhand", "Odisha", "Gujarat", "Chhattisgarh"], a: 1 },
+  { q: "Khetri mines in Jhunjhunu district of Rajasthan are historically and industrially famous for:", o: ["Lead and Zinc", "Copper", "Gold", "Gypsum"], a: 1 },
+  { q: "Malanjkhand in Madhya Pradesh and Singhbhum in Jharkhand are major mining centres for:", o: ["Bauxite", "Copper", "Uranium", "Diamond"], a: 1 },
+  { q: "Zawar mines near Udaipur (Rajasthan) are India's largest producers of:", o: ["Silver, Lead, and Zinc", "Tungsten and Tin", "Chromite and Nickel", "Barytes and Mica"], a: 0 },
+  { q: "Which Indian state accounts for more than 90% of India's Chromite reserves, particularly in the Sukinda Valley?", o: ["Odisha", "Karnataka", "Jharkhand", "Andhra Pradesh"], a: 0 },
+  { q: "Consider the following statements regarding Mica in India:\n1. Mica is indispensable in electrical and electronic industries due to its insulating properties and resistance to high voltage.\n2. Koderma-Gaya-Hazaribagh belt of Jharkhand and Nellore belt of Andhra Pradesh are major mica-producing zones.\nWhich is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
+  { q: "Mangampeta in Annamayya (erstwhile Kadapa) district of Andhra Pradesh holds the world's largest single deposit of:", o: ["Uranium", "Barytes", "Asbestos", "Monazite"], a: 1 },
+  { q: "Panna in Madhya Pradesh is famous for the mining of:", o: ["Emerald", "Diamond", "Gold", "Graphite"], a: 1 },
+  { q: "Hutti Gold Mines, currently the only active major primary gold-producing mine in India, is located in:", o: ["Raichur district, Karnataka", "Kolar district, Karnataka", "Anantapur district, Andhra Pradesh", "Singhbhum district, Jharkhand"], a: 0 },
+  { q: "Which mineral is known as 'White Coal' or 'Liquid Gold' respectively in energy terminology?", o: ["Hydroelectricity and Petroleum", "Natural Gas and Thorium", "Lignite and Solar Energy", "Uranium and Coal"], a: 0 },
+  { q: "Consider the following pairs of Minerals and Leading States:\n1. Tin — Chhattisgarh (Bastar/Dantewada)\n2. Limestone — Rajasthan & Andhra Pradesh\n3. Gypsum — Rajasthan\n4. Monazite — Kerala coastal sands\nHow many pairs above are correctly matched?", o: ["Only two", "Only three", "All four", "Only one"], a: 2 },
+  { q: "The South-Western Mineral Belt of India covers which regions?", o: ["Karnataka, Goa, and contiguous Tamil Nadu uplands", "Rajasthan and Gujarat", "Assam and Meghalaya", "Uttar Pradesh and Bihar"], a: 0 },
+  { q: "Gondwana rocks in India are renowned for holding nearly 98% of India's reserves of:", o: ["Iron ore", "Coal", "Bauxite", "Manganese"], a: 1 },
+  { q: "Which of the following is an example of a Ferrous metallic mineral?", o: ["Copper", "Bauxite", "Chromite", "Lead"], a: 2 },
+  { q: "Lithium reserves were recently discovered by the Geological Survey of India (GSI) in inferred category in Salal-Haimana area of:", o: ["Reasi district, Jammu & Kashmir", "Mandya district, Karnataka", "Bhilwara district, Rajasthan", "Korba district, Chhattisgarh"], a: 0 },
+  { q: "Tummalapalle in Kadapa district of Andhra Pradesh is globally significant for vast reserves of:", o: ["Uranium", "Coal", "Bauxite", "Gold"], a: 0 },
+  { q: "Jaduguda, Narwapahar, and Turamdih in Jharkhand are famous mines for:", o: ["Uranium", "Iron ore", "Copper", "Manganese"], a: 0 },
+  { q: "Which of the following sedimentary minerals is formed as a result of evaporation, especially in arid regions?", o: ["Gypsum and Potash salt", "Iron and Manganese", "Gold and Platinum", "Bauxite and Tin"], a: 0 },
+  { q: "Degana in Nagaur district of Rajasthan is historically known for deposits of:", o: ["Tungsten", "Diamond", "Lignite", "Barytes"], a: 0 },
+  { q: "Which geological rock system in India is the richest storehouse of metallic minerals like iron, manganese, copper, and gold?", o: ["Dharwar System", "Vindhyan System", "Gondwana System", "Deccan Trap"], a: 0 },
+  { q: "Vindhyan rock system is predominantly famous for providing:", o: ["Building stones, limestone, and sandstone", "Bituminous coal", "Crude petroleum", "Nickel and cobalt"], a: 0 },
+  { q: "Arrange the four types of coal in decreasing order of carbon content and calorific value:", o: ["Anthracite > Bituminous > Lignite > Peat", "Bituminous > Anthracite > Lignite > Peat", "Anthracite > Lignite > Bituminous > Peat", "Peat > Lignite > Bituminous > Anthracite"], a: 0 },
+  { q: "Consider the following statements about Coal in India:\n1. Over 95% of India's coal production comes from Gondwana coalfields.\n2. Tertiary coal in India is found mainly in Assam, Meghalaya, Arunachal Pradesh, and Nagaland.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
+  { q: "Neyveli in Tamil Nadu is the largest producer of which variety of coal in India?", o: ["Anthracite", "Bituminous", "Lignite (Brown Coal)", "Peat"], a: 2 },
+  { q: "Match List-I (Coalfield) with List-II (River Valley/State):\n1. Jharia — A. Damodar Valley (Jharkhand)\n2. Talcher — B. Brahmani Valley (Odisha)\n3. Singareni — C. Godavari Valley (Telangana)\n4. Korba — D. Hasdeo Valley (Chhattisgarh)\nSelect the correct code:", o: ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-A, 2-C, 3-B, 4-D", "1-D, 2-B, 3-C, 4-A"], a: 0 },
+  { q: "Which is the oldest oil-producing field in India where oil was first discovered in 1889?", o: ["Ankleshwar (Gujarat)", "Digboi (Assam)", "Mumbai High (Offshore)", "Naharkatiya (Assam)"], a: 1 },
+  { q: "Mumbai High, India's largest offshore oil and natural gas field, is located in the Arabian Sea approximately:", o: ["160 km off the coast of Mumbai", "50 km off the coast of Kochi", "200 km off the coast of Visakhapatnam", "100 km off the coast of Kandla"], a: 0 },
+  { q: "Which of the following sedimentary basins in India is a major onshore producer of crude oil and natural gas in Rajasthan?", o: ["Barmer-Sanchor Basin (Mangala, Bhagyam, Aishwariya fields)", "Cuddapah Basin", "Vindhyan Basin", "Bhima Basin"], a: 0 },
+  { q: "Ravva oil and gas field is located in which offshore basin of India?", o: ["Krishna-Godavari (KG) Basin", "Cauvery Basin", "Cambay Basin", "Mahanadi Basin"], a: 0 },
+  { q: "Match List-I (Nuclear Power Plant) with List-II (State):\n1. Kudankulam — A. Tamil Nadu\n2. Kaiga — B. Karnataka\n3. Kakrapar — C. Gujarat\n4. Rawatbhata — D. Rajasthan\nSelect the correct code:", o: ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-A, 2-C, 3-B, 4-D", "1-D, 2-B, 3-C, 4-A"], a: 0 },
+  { q: "India's three-stage nuclear power programme, formulated by Dr. Homi J. Bhabha, aims to ultimately utilize India's vast reserves of:", o: ["Uranium-235", "Thorium-232", "Plutonium-239", "Deuterium"], a: 1 },
+  { q: "Kamini (Kalpakkam Mini Reactor) is unique in the world because it is the only operating nuclear reactor specifically designed to use:", o: ["Uranium-233 fuel", "Natural Uranium fuel", "Thorium-232 directly without breeding", "Heavy water as fuel"], a: 0 },
+  { q: "Which of the following states has the largest installed Wind Power generation capacity in India?", o: ["Gujarat and Tamil Nadu", "Punjab and Haryana", "Bihar and Jharkhand", "Assam and West Bengal"], a: 0 },
+  { q: "Bhadla Solar Park, one of the world's largest solar power parks, is located in:", o: ["Jodhpur district, Rajasthan", "Kachchh district, Gujarat", "Kurnool district, Andhra Pradesh", "Pavagada, Karnataka"], a: 0 },
+  { q: "Puga Valley and Chumathang in Ladakh, and Manikaran in Himachal Pradesh are well-known potential sites in India for:", o: ["Tidal Energy", "Geothermal Energy", "Offshore Wind Energy", "Coal Bed Methane"], a: 1 },
+  { q: "Which coastal regions of India offer the highest potential for Tidal Energy generation?", o: ["Gulf of Khambhat, Gulf of Kachchh, and Sundarbans", "Konkan Coast and Malabar Coast", "Coromandel Coast", "Northern Circars"], a: 0 },
+  { q: "Coal Bed Methane (CBM) is an unconventional form of natural gas found in coal seams. Which Indian state has major CBM blocks in Raniganj and Sohagpur?", o: ["West Bengal and Madhya Pradesh", "Kerala and Tamil Nadu", "Goa and Maharashtra", "Punjab and Himachal Pradesh"], a: 0 },
+  { q: "Consider the following statements about India's Panchamrit climate targets (COP26):\n1. India aims to reach 500 GW of non-fossil fuel energy capacity by 2030.\n2. India aims to meet 50% of its energy requirements from renewable energy by 2030.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
+  { q: "The National Green Hydrogen Mission aims to make India a global hub for production and export of Green Hydrogen, targeting an annual production capacity of at least:", o: ["1 Million Metric Tonnes (MMT) by 2030", "5 Million Metric Tonnes (MMT) by 2030", "15 Million Metric Tonnes (MMT) by 2030", "25 Million Metric Tonnes (MMT) by 2030"], a: 1 },
+  { q: "Which public sector enterprise is the largest coal-producing company in India and the world?", o: ["NTPC Limited", "Coal India Limited (CIL)", "NLC India Limited", "Singareni Collieries Company Limited (SCCL)"], a: 1 },
+  { q: "What is 'Gas Hydrate', considered a major future energy resource along India's continental margins (like KG Basin and Andaman offshore)?", o: ["Liquid petroleum mixed with coal dust", "Crystalline ice-like cages of water trapping methane gas under high pressure and low temperature", "Compressed biogas from sugarcane bagasse", "Radioactive isotopes in monazite sands"], a: 1 },
+  { q: "Which of the following is the largest single source of electricity generation in India?", o: ["Hydroelectric Power", "Thermal Power (Coal & Lignite)", "Nuclear Power", "Solar Power"], a: 1 },
+  { q: "Tarapur Atomic Power Station, India's first commercial nuclear power station (commissioned in 1969), is located in:", o: ["Maharashtra", "Gujarat", "Tamil Nadu", "Uttar Pradesh"], a: 0 },
+  { q: "Narora Atomic Power Station is situated on the banks of the Ganga River in:", o: ["Bulandshahr district, Uttar Pradesh", "Kota district, Rajasthan", "Surat district, Gujarat", "Kalpakkam, Tamil Nadu"], a: 0 },
+  { q: "Which of the following pipelines was India's first cross-country crude oil pipeline connecting Naharkatiya oilfield to Barauni refinery?", o: ["HBJ Pipeline", "Naharkatiya-Nunmati-Barauni Pipeline", "Salaya-Mathura Pipeline", "Paradip-Haldia-Barauni Pipeline"], a: 1 },
+  { q: "Muppandal Wind Farm, one of India's largest operational onshore wind farms, is located in:", o: ["Kanyakumari district, Tamil Nadu", "Jaisalmer district, Rajasthan", "Satara district, Maharashtra", "Anantapur district, Andhra Pradesh"], a: 0 },
+  { q: "Kurnool Ultra Mega Solar Park (1000 MW) is located in which state?", o: ["Telangana", "Andhra Pradesh", "Karnataka", "Tamil Nadu"], a: 1 },
+  { q: "Under the PM-KUSUM scheme, the Government of India promotes:", o: ["Offshore oil drilling", "Solarization of agricultural pumps and decentralized solar power plants for farmers", "Nuclear fusion research", "Coal gasification in steel plants"], a: 1 },
+  { q: "Tatapani in Balrampur district of Chhattisgarh is noted for:", o: ["Geothermal hot springs potential", "Largest diamond mine", "Offshore wind turbines", "Uranium enrichment"], a: 0 },
+  { q: "Which variety of coal is most widely available in India and is extensively used in thermal power plants and iron-steel smelting?", o: ["Anthracite", "Bituminous", "Peat", "Graphite"], a: 1 },
+  { q: "Sagar Samrat, a famous mobile offshore drilling platform in India, is associated with:", o: ["Mumbai High oilfield", "Digboi oilfield", "Neyveli lignite mine", "Jharia coalfield"], a: 0 },
+  { q: "Which Indian refinery is the largest single-location oil refining complex in the world?", o: ["Panipat Refinery (IOCL)", "Jamnagar Refinery (Reliance)", "Paradip Refinery (IOCL)", "Koyali Refinery (IOCL)"], a: 1 },
+  { q: "Biogas produced from cattle dung and agricultural waste mainly consists of:", o: ["Methane (55-70%) and Carbon Dioxide", "Butane and Propane", "Carbon Monoxide and Hydrogen", "Ethane and Nitrogen"], a: 0 },
+  { q: "Heavy Water (D2O), used as a moderator and coolant in Pressurized Heavy Water Reactors (PHWRs) in India, is produced by the Heavy Water Board at which of the following places?", o: ["Manuguru, Kota, Thal, Hazira", "Jharia, Raniganj, Bokaro", "Digboi, Noonmati, Bongaigaon", "Khetri, Zawar, Malanjkhand"], a: 0 },
+  { q: "Which organization is responsible for grid management and power system operation across India?", o: ["Grid Controller of India Limited (GRID-INDIA / POSOCO)", "Bureau of Energy Efficiency (BEE)", "Central Electricity Authority (CEA)", "Solar Energy Corporation of India (SECI)"], a: 0 },
+  { q: "The International Solar Alliance (ISA), co-founded by India and France, has its permanent secretariat at:", o: ["New Delhi", "Gurugram (Haryana)", "Bengaluru", "Gandhinagar"], a: 1 },
+  { q: "Obra, Singrauli, Rihand, and Vindhyachal super thermal power stations are clustered around the coal belt of:", o: ["Sonbhadra (UP) and Singrauli (MP)", "Korba (Chhattisgarh)", "Talcher (Odisha)", "Neyveli (Tamil Nadu)"], a: 0 },
+  { q: "Which of the following is a non-renewable energy source?", o: ["Biomass", "Geothermal", "Natural Gas", "Tidal"], a: 2 },
+  { q: "Kalol, Mehsana, Navagam, and Kosamba are important oil and gas fields in:", o: ["Gujarat", "Assam", "Andhra Pradesh", "Tamil Nadu"], a: 0 },
+  { q: "PM Surya Ghar: Muft Bijli Yojana aims to install rooftop solar plants in how many households across India?", o: ["50 Lakh households", "1 Crore households", "2 Crore households", "5 Crore households"], a: 1 },
+  { q: "Gorakhpur Haryana Anu Vidyut Pariyojana (GHAVP) is an upcoming nuclear power plant located in:", o: ["Fatehabad district, Haryana", "Gorakhpur district, Uttar Pradesh", "Karnal district, Haryana", "Hisar district, Haryana"], a: 0 },
+  { q: "The average of 7 consecutive odd numbers is 27. What is the product of the smallest and the largest of these numbers?", o: ["693", "713", "725", "675"], a: 0 },
+  { q: "The average weight of 24 students in a class is 35 kg. If the weight of the teacher is included, the average rises by 400 grams. What is the weight of the teacher?", o: ["45 kg", "44.6 kg", "45.4 kg", "46 kg"], a: 0 },
+  { q: "A batsman makes a score of 87 runs in his 17th innings and thus increases his average by 3 runs. Find his average after the 17th innings.", o: ["36", "39", "42", "35"], a: 1 },
+  { q: "The average age of a husband, wife, and their child 3 years ago was 27 years, and that of the wife and the child 5 years ago was 20 years. What is the present age of the husband?", o: ["35 years", "40 years", "42 years", "38 years"], a: 1 },
+  { q: "The average of 11 results is 50. If the average of the first 6 results is 49 and that of the last 6 results is 52, find the 6th result.", o: ["48", "50", "56", "58"], a: 2 },
+  { q: "The average of marks obtained by 120 candidates in a certain examination is 35. If the average marks of passed candidates is 39 and that of failed candidates is 15, what is the number of candidates who passed the examination?", o: ["90", "100", "105", "85"], a: 1 },
+  { q: "A motorist travels from city A to city B at a speed of 40 km/hr and returns from city B to city A at a speed of 60 km/hr. What is his average speed for the entire journey?", o: ["50 km/hr", "48 km/hr", "52 km/hr", "45 km/hr"], a: 1 },
+  { q: "The average of 50 numbers is 38. If two numbers, namely 45 and 55, are discarded, the average of the remaining numbers is:", o: ["36.5", "37.0", "37.5", "38.5"], a: 2 },
+  { q: "While calculating the average of 20 observations, one observation was wrongly read as 68 instead of 86. If the incorrect average was 52, what is the correct average?", o: ["51.1", "52.9", "53.8", "52.5"], a: 1 },
+  { q: "The average monthly expenditure of a family was Rs. 18,600 during the first 3 months, Rs. 21,750 during the next 4 months, and Rs. 22,840 during the last 5 months of a year. If the total savings during the year was Rs. 1,43,020, what is the average monthly income of the family?", o: ["Rs. 33,335", "Rs. 32,500", "Rs. 34,120", "Rs. 31,850"], a: 0 },
+  { q: "In a cricket team of 11 players, the captain is 26 years old and the wicket-keeper is 3 years older than the captain. If the ages of these two are excluded, the average age of the remaining players is one year less than the average age of the whole team. What is the average age of the team?", o: ["21 years", "22 years", "23 years", "24 years"], a: 2 },
+  { q: "Find the average of the first 40 natural numbers.", o: ["20", "20.5", "21", "19.5"], a: 1 },
+  { q: "Find the average of the squares of the first 10 natural numbers.", o: ["38.5", "55", "35.5", "40.5"], a: 0 },
+  { q: "The average of 8 numbers is 20. The average of the first two numbers is 15.5 and that of the next three numbers is 21 1/3 (64/3). If the 6th number is less than the 7th and 8th numbers by 4 and 7 respectively, find the 8th number.", o: ["18", "22", "25", "27"], a: 2 },
+  { q: "A library has an average of 510 visitors on Sundays and 240 on other days. The average number of visitors per day in a month of 30 days beginning with a Sunday is:", o: ["276", "280", "285", "250"], a: 2 },
+  { q: "The average weight of A, B, and C is 45 kg. If the average weight of A and B is 40 kg and that of B and C is 43 kg, then the weight of B is:", o: ["17 kg", "20 kg", "26 kg", "31 kg"], a: 3 },
+  { q: "A pupil's marks were wrongly entered as 83 instead of 63. Due to that, the average marks for the class got increased by half (0.5). The number of pupils in the class is:", o: ["10", "20", "40", "73"], a: 2 },
+  { q: "The average temperature of Monday, Tuesday, Wednesday, and Thursday was 38°C, and that of Tuesday, Wednesday, Thursday, and Friday was 40°C. If the temperature on Monday was 30°C, what was the temperature on Friday?", o: ["36°C", "38°C", "40°C", "32°C"], a: 1 },
+  { q: "The average of four consecutive even numbers is 27. Find the largest of these numbers.", o: ["28", "30", "32", "26"], a: 1 },
+  { q: "A grocer has a sale of Rs. 6,435, Rs. 6,927, Rs. 6,855, Rs. 7,230, and Rs. 6,562 for 5 consecutive months. How much sale must he have in the sixth month so that he gets an average sale of Rs. 6,500?", o: ["Rs. 4,991", "Rs. 5,991", "Rs. 6,001", "Rs. 6,991"], a: 0 },
+  { q: "The average age of 36 students in a group is 14 years. When teacher's age is included to it, the average increases by 1. What is the teacher's age in years?", o: ["31", "36", "51", "50"], a: 2 },
+  { q: "Of the four numbers, whose average is 60, the first is one-fourth of the sum of the last three. The first number is:", o: ["15", "42", "48", "60"], a: 2 },
+  { q: "In an examination, a pupil's average marks were 63 per paper. If he had obtained 20 more marks for his Geography paper and 2 more marks for his History paper, his average per paper would have been 65. How many papers were there in the examination?", o: ["8", "9", "10", "11"], a: 3 },
+  { q: "The average of 9 observations was found to be 35. Later on, it was detected that an observation 81 was misread as 18. The correct average of the observations is:", o: ["28", "42", "32", "45"], a: 1 },
+  { q: "A family consists of two grandparents, two parents, and three grandchildren. The average age of the grandparents is 67 years, that of the parents is 35 years, and that of the grandchildren is 6 years. What is the average age of the family?", o: ["28 4/7 years", "31 5/7 years", "32 1/7 years", "30 years"], a: 1 }
+];
+
+document.getElementById("loadedCount").innerText = rawQuestions.length;
+
+let currentIdx = 0;
+let userAnswers = new Array(rawQuestions.length).fill(null);
+let timerSeconds = 150 * 60;
+let timerInterval = null;
+let studentName = "";
+let studentRoll = "";
+
+function startExam() {
+  const nameInput = document.getElementById("studentName").value.trim();
+  if (!nameInput) { alert("Please enter your full name before starting the exam."); return; }
+  studentName = nameInput;
+  studentRoll = document.getElementById("studentPhone").value.trim() || "N/A";
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  buildPalette();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    if (timerSeconds <= 0) { clearInterval(timerInterval); alert("Time is up! Submitting automatically."); submitExam(); return; }
+    const mins = Math.floor(timerSeconds / 60);
+    const secs = timerSeconds % 60;
+    document.getElementById("timerDisplay").innerText = `Time Left: ${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  }, 1000);
+}
+
+function buildPalette() {
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = "";
+  rawQuestions.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "p-btn"; btn.id = `pbtn-${idx}`; btn.innerText = idx + 1;
+    btn.onclick = () => renderQuestion(idx);
+    grid.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  rawQuestions.forEach((_, idx) => {
+    const btn = document.getElementById(`pbtn-${idx}`);
+    btn.classList.remove("answered", "current");
+    if (userAnswers[idx] !== null) btn.classList.add("answered");
+    if (idx === currentIdx) btn.classList.add("current");
+  });
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  const item = rawQuestions[idx];
+  document.getElementById("qCounter").innerText = `Question ${idx + 1} of ${rawQuestions.length}`;
+  document.getElementById("qSectionBadge").innerText = idx < 125 ? "Section A: Indian Geography (Soils, Forests, Minerals & Energy)" : "Section B: Aptitude (Averages)";
+  document.getElementById("questionText").innerText = `Q${idx + 1}. ${item.q}`;
+  const optContainer = document.getElementById("optionsContainer");
+  optContainer.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  item.o.forEach((optText, optIdx) => {
+    const label = document.createElement("label");
+    label.className = "option-label" + (userAnswers[idx] === optIdx ? " selected" : "");
+    const radio = document.createElement("input");
+    radio.type = "radio"; radio.name = "qopt"; radio.value = optIdx; radio.checked = userAnswers[idx] === optIdx;
+    radio.onchange = () => { userAnswers[idx] = optIdx; renderQuestion(idx); };
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(`(${letters[optIdx]}) ${optText}`));
+    optContainer.appendChild(label);
+  });
+  updatePalette();
+}
+
+function nextQuestion() { if (currentIdx < rawQuestions.length - 1) renderQuestion(currentIdx + 1); }
+function prevQuestion() { if (currentIdx > 0) renderQuestion(currentIdx - 1); }
+function clearResponse() { userAnswers[currentIdx] = null; renderQuestion(currentIdx); }
+
+function confirmSubmit() {
+  const answeredCount = userAnswers.filter(x => x !== null).length;
+  const unattemptedCount = rawQuestions.length - answeredCount;
+  if (confirm(`Submit Exam?\n\nAnswered: ${answeredCount}\nUnattempted: ${unattemptedCount}`)) submitExam();
+}
+
+function calculateResults() {
+  let correct = 0, wrong = 0, unattempted = 0;
+  rawQuestions.forEach((q, idx) => {
+    if (userAnswers[idx] === null) unattempted++;
+    else if (userAnswers[idx] === q.a) correct++;
+    else wrong++;
+  });
+  return { correct, wrong, unattempted, netScore: (correct - wrong / 3).toFixed(2) };
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const res = calculateResults();
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("resultStudentInfo").innerText = `Candidate: ${studentName} | ID/Mobile: ${studentRoll} | Day 10 Exam`;
+  document.getElementById("resCorrect").innerText = res.correct;
+  document.getElementById("resWrong").innerText = res.wrong;
+  document.getElementById("resUnattempted").innerText = res.unattempted;
+  document.getElementById("resScore").innerText = res.netScore;
+
+  const waMessage = `*DAY 10 MOCK EXAM SCORE REPORT*\n----------------------------------\n*Student Name:* ${studentName}\n*Roll/Mobile:* ${studentRoll}\n*Topic:* Soils, Vegetation, Minerals, Energy & Averages\n*Total Questions:* 150\n*Correct Answers:* ${res.correct}\n*Wrong Answers:* ${res.wrong}\n*Unattempted Answers:* ${res.unattempted}\n*Net Score:* ${res.netScore} / 150\n----------------------------------`;
+  document.getElementById("whatsappShareBtn").href = `https://wa.me/${MENTOR_WHATSAPP}?text=${encodeURIComponent(waMessage)}`;
+  renderReview();
+  setTimeout(() => { window.print(); }, 600);
+}
+
+function renderReview() {
+  const container = document.getElementById("reviewContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  rawQuestions.forEach((item, idx) => {
+    const uAns = userAnswers[idx];
+    const div = document.createElement("div");
+    div.className = "review-item";
+    const statusHtml = uAns === null ? `<span style="color:#718096;font-weight:600;">Unattempted</span>` :
+      (uAns === item.a ? `<span class="ans-correct">Correct (${letters[uAns]})</span>` : `<span class="ans-wrong">Wrong (Your Ans: ${letters[uAns]})</span>`);
+    div.innerHTML = `<div style="font-weight:600;margin-bottom:4px;">Q${idx + 1}. ${item.q.replace(/\n/g,"<br>")}</div><div style="font-size:0.92rem;">Status: ${statusHtml} | <span class="ans-correct">Correct Key: (${letters[item.a]}) ${item.o[item.a]}</span></div>`;
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
