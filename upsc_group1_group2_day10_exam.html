@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 10 Daily Mock Exam - UPSC / Group 1 &amp; Group 2</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-title h1 { font-size: 1.2rem; font-weight: 700; }
+    .header-title p { font-size: 0.85rem; opacity: 0.9; }
+    .timer-box {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .student-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: #25D366; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .notice {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .topic-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .option-item:hover { background: #f1f5f9; }
+    .option-item input { margin-top: 4px; }
+    .option-item.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-item.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+    .explanation {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      font-size: 0.9rem;
+      color: #334155;
+      display: none;
+    }
+    .clear-choice {
+      margin-top: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat-box {
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-val { font-size: 1.5rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .no-print, .clear-choice { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      .explanation { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>UPSC / Group 1 &amp; Group 2 — Day 10 Daily Test</h1>
+      <p>Daily Practice Assessment • Non-Repeating Question Engine</p>
+    </div>
+    <div class="timer-box" id="timerDisplay">Time: 150:00</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Teacher / Setup Info -->
+  <div class="notice no-print">
+    <strong>Instructions:</strong> Enter your Name and Roll Number below and click <strong>Start Exam</strong>. Questions are randomized without repetition. After submission, download the <strong>Answer Key PDF</strong> and click <strong>Send Score on WhatsApp</strong> to report your result.
+  </div>
+
+  <!-- Student Details Card -->
+  <div class="card no-print" id="startCard">
+    <div class="student-bar">
+      <div>
+        <label for="studentName">Student Full Name *</label>
+        <input type="text" id="studentName" placeholder="e.g., Karthik S" required />
+      </div>
+      <div>
+        <label for="studentId">Roll Number / Batch ID *</label>
+        <input type="text" id="studentId" placeholder="e.g., G1-104" required />
+      </div>
+      <div>
+        <button class="btn btn-primary" style="width:100%;" onclick="startExam()">Start Day 10 Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result & Action Summary (Hidden until submitted) -->
+  <div class="card hidden" id="resultCard">
+    <h2 style="color:var(--primary); margin-bottom:4px;">Exam Result &amp; Answer Key — Day 10</h2>
+    <p id="studentMeta" style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;"></p>
+
+    <div class="score-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="resTotal">0</div>
+        <div class="stat-lbl">Total Questions</div>
+      </div>
+      <div class="stat-box" style="background:#f0fdf4; border-color:#86efac;">
+        <div class="stat-val" style="color:var(--success);" id="resCorrect">0</div>
+        <div class="stat-lbl">Correct (+1)</div>
+      </div>
+      <div class="stat-box" style="background:#fef2f2; border-color:#fca5a5;">
+        <div class="stat-val" style="color:var(--danger);" id="resWrong">0</div>
+        <div class="stat-lbl">Wrong (-0.33)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#475569;" id="resUnanswered">0</div>
+        <div class="stat-lbl">Unanswered (0)</div>
+      </div>
+      <div class="stat-box" style="background:var(--primary-light); border-color:#93c5fd;">
+        <div class="stat-val" style="color:var(--primary);" id="resNet">0.00</div>
+        <div class="stat-lbl">Net Score</div>
+      </div>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn btn-success" onclick="sendWhatsApp()">📲 Send Score to Teacher's WhatsApp</button>
+      <button class="btn btn-primary" onclick="downloadKeyPDF()">📄 Download Answer Key PDF</button>
+      <button class="btn btn-outline" onclick="resetAttempt()">🔄 Reset Local History</button>
+    </div>
+  </div>
+
+  <!-- Questions Container -->
+  <div id="examContainer" class="hidden"></div>
+
+  <!-- Bottom Submit Bar -->
+  <div class="card hidden no-print" id="submitBar" style="text-align:right;">
+    <span id="answeredCounter" style="float:left; font-weight:600; padding-top:8px; color:var(--muted);">Answered: 0 / 0</span>
+    <button class="btn btn-primary" onclick="submitExam()">Submit Exam &amp; View Key</button>
+  </div>
+
+</div>
+
+<script>
+  // =========================================================================
+  // TEACHER CONFIGURATION:
+  // 1. Replace TEACHER_WHATSAPP_NUMBER with your WhatsApp number (with country code, no + or spaces).
+  //    Example for India: "919876543210"
+  // 2. Paste up to 150 questions inside QUESTION_BANK below for Day 10.
+  // =========================================================================
+  const TEACHER_WHATSAPP_NUMBER = "919876543210";
+  const EXAM_DAY_TITLE = "Day 10 - UPSC / Group 1 & Group 2";
+  const NEGATIVE_MARK = 0.33;
+  const EXAM_DURATION_MINUTES = 150;
+
+  // Sample 10 questions included (add more objects up to 150 questions in the same format)
+  const QUESTION_BANK = [
+  {
+    "id": 1,
+    "topic": "Indian Polity",
+    "q": "Which Article of the Indian Constitution deals with the composition and powers of the Election Commission of India?",
+    "options": [
+      "Article 320",
+      "Article 324",
+      "Article 326",
+      "Article 330"
+    ],
+    "ans": 1,
+    "exp": "Article 324 vests the superintendence, direction, and control of elections in the Election Commission of India."
+  },
+  {
+    "id": 2,
+    "topic": "Modern History",
+    "q": "Who among the following founded the 'Servants of India Society' in 1905?",
+    "options": [
+      "Bal Gangadhar Tilak",
+      "Gopal Krishna Gokhale",
+      "Lala Lajpat Rai",
+      "M.G. Ranade"
+    ],
+    "ans": 1,
+    "exp": "Gopal Krishna Gokhale founded the Servants of India Society in Pune in 1905 to unite and train Indians in welfare work."
+  },
+  {
+    "id": 3,
+    "topic": "Indian Economy",
+    "q": "Which of the following is NOT included in the calculation of Gross Domestic Product (GDP)?",
+    "options": [
+      "Final consumer goods",
+      "Government expenditure",
+      "Sale of second-hand goods",
+      "Net exports"
+    ],
+    "ans": 2,
+    "exp": "Second-hand goods were already counted in the year they were originally produced, so reselling them is excluded to avoid double counting."
+  },
+  {
+    "id": 4,
+    "topic": "Geography",
+    "q": "Which river forms the famous Dhuandhar Falls near Jabalpur?",
+    "options": [
+      "Tapi",
+      "Narmada",
+      "Godavari",
+      "Mahanadi"
+    ],
+    "ans": 1,
+    "exp": "The Narmada River plunges through the Marble Rocks at Bhedaghat near Jabalpur to form Dhuandhar Falls."
+  },
+  {
+    "id": 5,
+    "topic": "General Science",
+    "q": "Which vitamin is essential for blood clotting in the human body?",
+    "options": [
+      "Vitamin A",
+      "Vitamin C",
+      "Vitamin D",
+      "Vitamin K"
+    ],
+    "ans": 3,
+    "exp": "Vitamin K is required for the synthesis of prothrombin and other clotting factors in the liver."
+  },
+  {
+    "id": 6,
+    "topic": "Environment & Ecology",
+    "q": "The Montreal Protocol is primarily associated with the protection of which of the following?",
+    "options": [
+      "Wetlands",
+      "Ozone Layer",
+      "Endangered Migratory Species",
+      "Coral Reefs"
+    ],
+    "ans": 1,
+    "exp": "Signed in 1987, the Montreal Protocol phases out substances responsible for ozone depletion."
+  },
+  {
+    "id": 7,
+    "topic": "Indian Polity",
+    "q": "Under which Schedule of the Constitution of India are the provisions relating to disqualification on the ground of defection listed?",
+    "options": [
+      "Eighth Schedule",
+      "Ninth Schedule",
+      "Tenth Schedule",
+      "Eleventh Schedule"
+    ],
+    "ans": 2,
+    "exp": "The Tenth Schedule (Anti-Defection Law) was added by the 52nd Constitutional Amendment Act, 1985."
+  },
+  {
+    "id": 8,
+    "topic": "Modern History",
+    "q": "The Dandi March undertaken by Mahatma Gandhi in 1930 started from which place?",
+    "options": [
+      "Sevagram Ashram",
+      "Sabarmati Ashram",
+      "Porbandar",
+      "Bardoli"
+    ],
+    "ans": 1,
+    "exp": "Gandhi started the Salt Satyagraha on 12 March 1930 from Sabarmati Ashram in Ahmedabad to Dandi."
+  },
+  {
+    "id": 9,
+    "topic": "Geography",
+    "q": "Which of the following passes connects Leh with Srinagar?",
+    "options": [
+      "Nathu La",
+      "Zoji La",
+      "Rohtang Pass",
+      "Shipki La"
+    ],
+    "ans": 1,
+    "exp": "Zoji La is a high mountain pass in the Himalayas on National Highway 1 connecting Srinagar and Leh."
+  },
+  {
+    "id": 10,
+    "topic": "Indian Economy",
+    "q": "Which institution regulates the money supply and conducts monetary policy in India?",
+    "options": [
+      "SEBI",
+      "NABARD",
+      "Reserve Bank of India",
+      "NITI Aayog"
+    ],
+    "ans": 2,
+    "exp": "The Reserve Bank of India (RBI), through its Monetary Policy Committee (MPC), manages inflation and money supply."
+  }
+];
+
+  let activeQuestions = [];
+  let userAnswers = {};
+  let timerInterval = null;
+  let secondsLeft = EXAM_DURATION_MINUTES * 60;
+  let isSubmitted = false;
+
+  // Fisher-Yates Shuffle to ensure non-repeating random order
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startExam() {
+    const name = document.getElementById("studentName").value.trim();
+    const sid = document.getElementById("studentId").value.trim();
+    if (!name || !sid) {
+      alert("Please enter both your Full Name and Roll Number / Batch ID.");
+      return;
+    }
+
+    // Filter out previously seen question IDs stored in browser localStorage
+    const seenKey = "upsc_seen_ids_" + EXAM_DAY_TITLE;
+    let seenIds = JSON.parse(localStorage.getItem(seenKey) || "[]");
+    let unseen = QUESTION_BANK.filter(q => !seenIds.includes(q.id));
+
+    // If all questions in bank have been attempted, reset seen pool automatically
+    if (unseen.length === 0) {
+      seenIds = [];
+      unseen = [...QUESTION_BANK];
+    }
+
+    activeQuestions = shuffleArray(unseen).slice(0, 150);
+
+    // Mark selected questions as seen so they do not repeat
+    const updatedSeen = Array.from(new Set([...seenIds, ...activeQuestions.map(q => q.id)]));
+    localStorage.setItem(seenKey, JSON.stringify(updatedSeen));
+
+    document.getElementById("startCard").classList.add("hidden");
+    document.getElementById("examContainer").classList.remove("hidden");
+    document.getElementById("submitBar").classList.remove("hidden");
+
+    renderQuestions();
+    updateAnsweredCounter();
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("examContainer");
+    container.innerHTML = "";
+
+    activeQuestions.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.id = "qcard-" + idx;
+
+      let optionsHtml = "";
+      item.options.forEach((optText, optIdx) => {
+        const optLabel = String.fromCharCode(65 + optIdx);
+        optionsHtml += `
+          <label class="option-item" id="opt-${idx}-${optIdx}">
+            <input type="radio" name="q_${idx}" value="${optIdx}" onchange="selectOption(${idx}, ${optIdx})" />
+            <span><strong>(${optLabel})</strong> ${optText}</span>
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="q-header">
+          <span><strong>Question ${idx + 1}</strong> of ${activeQuestions.length}</span>
+          <span class="topic-badge">${item.topic}</span>
+        </div>
+        <div class="q-text">${item.q}</div>
+        <div class="options-list">${optionsHtml}</div>
+        <button type="button" class="clear-choice" onclick="clearOption(${idx})">Clear Selection</button>
+        <div class="explanation" id="exp-${idx}">
+          <strong>Answer Key: (${String.fromCharCode(65 + item.ans)})</strong> — ${item.exp}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function selectOption(qIdx, optIdx) {
+    if (isSubmitted) return;
+    userAnswers[qIdx] = optIdx;
+    updateAnsweredCounter();
+  }
+
+  function clearOption(qIdx) {
+    if (isSubmitted) return;
+    delete userAnswers[qIdx];
+    const radios = document.getElementsByName("q_" + qIdx);
+    radios.forEach(r => r.checked = false);
+    updateAnsweredCounter();
+  }
+
+  function updateAnsweredCounter() {
+    const count = Object.keys(userAnswers).length;
+    document.getElementById("answeredCounter").textContent =
+      `Answered: ${count} / ${activeQuestions.length}`;
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        alert("Time is up! Submitting your exam automatically.");
+        submitExam(true);
+        return;
+      }
+      const mins = Math.floor(secondsLeft / 60);
+      const secs = secondsLeft % 60;
+      document.getElementById("timerDisplay").textContent =
+        `Time: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }, 1000);
+  }
+
+  function submitExam(auto = false) {
+    if (!auto && !confirm("Are you sure you want to submit your exam?")) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+
+    activeQuestions.forEach((item, idx) => {
+      const chosen = userAnswers[idx];
+      const radios = document.getElementsByName("q_" + idx);
+      radios.forEach(r => r.disabled = true);
+
+      // Highlight right/wrong answers
+      document.getElementById(`opt-${idx}-${item.ans}`).classList.add("correct");
+      document.getElementById(`exp-${idx}`).style.display = "block";
+
+      if (chosen === undefined) {
+        unanswered++;
+      } else if (chosen === item.ans) {
+        correct++;
+      } else {
+        wrong++;
+        document.getElementById(`opt-${idx}-${chosen}`).classList.add("wrong");
+      }
+    });
+
+    const netScore = Math.max(0, (correct * 1) - (wrong * NEGATIVE_MARK)).toFixed(2);
+    const name = document.getElementById("studentName").value.trim();
+    const sid = document.getElementById("studentId").value.trim();
+
+    document.getElementById("studentMeta").textContent =
+      `Student: ${name} | ID: ${sid} | Date: ${new Date().toLocaleDateString()}`;
+    document.getElementById("resTotal").textContent = activeQuestions.length;
+    document.getElementById("resCorrect").textContent = correct;
+    document.getElementById("resWrong").textContent = wrong;
+    document.getElementById("resUnanswered").textContent = unanswered;
+    document.getElementById("resNet").textContent = netScore;
+
+    document.getElementById("submitBar").classList.add("hidden");
+    document.getElementById("resultCard").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function sendWhatsApp() {
+    const name = document.getElementById("studentName").value.trim();
+    const sid = document.getElementById("studentId").value.trim();
+    const total = document.getElementById("resTotal").textContent;
+    const correct = document.getElementById("resCorrect").textContent;
+    const wrong = document.getElementById("resWrong").textContent;
+    const unanswered = document.getElementById("resUnanswered").textContent;
+    const net = document.getElementById("resNet").textContent;
+
+    const msg =
+      `*${EXAM_DAY_TITLE} - Score Report*%0A` +
+      `Name: ${encodeURIComponent(name)}%0A` +
+      `Roll/Batch ID: ${encodeURIComponent(sid)}%0A` +
+      `Total Questions: ${total}%0A` +
+      `Correct: ${correct}%0A` +
+      `Wrong: ${wrong}%0A` +
+      `Unanswered: ${unanswered}%0A` +
+      `Net Score: ${net}`;
+
+    const waUrl = `https://wa.me/${TEACHER_WHATSAPP_NUMBER}?text=${msg}`;
+    window.open(waUrl, "_blank");
+  }
+
+  function downloadKeyPDF() {
+    window.print();
+  }
+
+  function resetAttempt() {
+    localStorage.removeItem("upsc_seen_ids_" + EXAM_DAY_TITLE);
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
