@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 Online Mock Exam - 150 Questions</title>
+<style>
+  * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+  body { margin: 0; background: #f4f6f9; color: #222; }
+  header { background: #1e3a8a; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+  header h1 { margin: 0; font-size: 20px; }
+  .timer { background: #dc2626; padding: 8px 14px; border-radius: 6px; font-weight: bold; font-size: 16px; }
+  .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-weight: bold; margin-bottom: 6px; }
+  input[type="text"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
+  .btn { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 15px; cursor: pointer; font-weight: bold; }
+  .btn:hover { background: #1d4ed8; }
+  .btn-success { background: #16a34a; }
+  .btn-success:hover { background: #15803d; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn-secondary { background: #475569; }
+  .q-header { display: flex; justify-content: space-between; color: #475569; font-weight: bold; margin-bottom: 12px; }
+  .q-text { font-size: 18px; font-weight: bold; margin-bottom: 16px; line-height: 1.4; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-label { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+  .option-label:hover { background: #eff6ff; border-color: #2563eb; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 16px; max-height: 220px; overflow-y: auto; padding: 8px; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .p-btn { padding: 6px 0; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; cursor: pointer; font-size: 12px; }
+  .p-btn.answered { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .p-btn.current { outline: 2px solid #2563eb; font-weight: bold; }
+  .hidden { display: none; }
+  .score-box { text-align: center; padding: 20px; background: #eff6ff; border-radius: 10px; margin-bottom: 20px; }
+  .score-box h2 { margin: 0 0 8px; color: #1e3a8a; font-size: 28px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  th { background: #1e3a8a; color: #fff; }
+  .correct { color: #16a34a; font-weight: bold; }
+  .wrong { color: #dc2626; font-weight: bold; }
+  @media print {
+    header, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="examTitle">Day 10 - Online Practice Test (150 Questions)</h1>
+  <div class="timer" id="timerDisplay">02:30:00</div>
+</header>
+
+<div class="container">
+  <!-- Start Screen -->
+  <div class="card" id="startScreen">
+    <h2>Candidate Details</h2>
+    <p>Total Questions: <strong>150</strong> | Duration: <strong>150 Minutes</strong> | No Negative Marking</p>
+    <div class="form-group">
+      <label for="studentName">Full Name</label>
+      <input type="text" id="studentName" placeholder="Enter your full name">
+    </div>
+    <div class="form-group">
+      <label for="rollNo">Roll Number / ID</label>
+      <input type="text" id="rollNo" placeholder="Enter roll number or batch ID">
+    </div>
+    <button class="btn" onclick="startExam()">Start Day 10 Exam</button>
+  </div>
+
+  <!-- Exam Screen -->
+  <div class="card hidden" id="examScreen">
+    <div class="q-header">
+      <span id="qCounter">Question 1 of 150</span>
+      <span id="answeredCount">Answered: 0 / 150</span>
+    </div>
+    <div class="q-text" id="questionText"></div>
+    <div class="options" id="optionsContainer"></div>
+
+    <div class="nav-buttons">
+      <div>
+        <button class="btn btn-secondary" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-secondary" onclick="clearResponse()">Clear</button>
+        <button class="btn" onclick="nextQuestion()">Save & Next</button>
+      </div>
+      <button class="btn btn-success" onclick="submitExam()">Submit Test</button>
+    </div>
+
+    <h4 style="margin-top:20px;margin-bottom:6px;">Question Palette</h4>
+    <div class="palette" id="questionPalette"></div>
+  </div>
+
+  <!-- Result Screen -->
+  <div class="card hidden" id="resultScreen">
+    <div class="score-box">
+      <h2 id="finalScore">Score: 0 / 150</h2>
+      <p id="candidateSummary"></p>
+      <div class="no-print" style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-whatsapp" onclick="sendWhatsApp()">Send Score on WhatsApp</button>
+        <button class="btn" onclick="window.print()">Download PDF / Print Key Sheet</button>
+      </div>
+    </div>
+
+    <h3>Answer Key & Response Sheet</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Q.No</th>
+          <th>Question</th>
+          <th>Your Answer</th>
+          <th>Correct Answer</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="reviewBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// REPLACE THE QUESTIONS ARRAY BELOW WITH YOUR 150 DAY-10 QUESTIONS
+// Format: { q: "Question text?", options: ["Opt A", "Opt B", "Opt C", "Opt D"], ans: 0 }
+// (ans: 0 = Option A, 1 = Option B, 2 = Option C, 3 = Option D)
+// =========================================================================
+const WHATSAPP_NUMBER = "919999999999"; // Replace with your target WhatsApp number (with country code, no +)
+
+const rawQuestions = [
+  { q: "Sample Day 10 Question 1: Replace this text with your actual Day 10 question from your Excel sheet.", options: ["Option A", "Option B", "Option C", "Option D"], ans: 0 }
+];
+
+// Automatically pads up to 150 placeholder items so the template runs out-of-the-box until you paste your 150 questions
+const questions = [];
+for (let i = 0; i < 150; i++) {
+  if (rawQuestions[i]) {
+    questions.push(rawQuestions[i]);
+  } else {
+    questions.push({
+      q: `Day 10 - Question ${i + 1}: [Insert Question ${i + 1} here]`,
+      options: [`Option A (${i + 1})`, `Option B (${i + 1})`, `Option C (${i + 1})`, `Option D (${i + 1})`],
+      ans: i % 4
+    });
+  }
+}
+
+let currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let secondsLeft = 150 * 60;
+let timerInterval = null;
+
+function startExam() {
+  const name = document.getElementById("studentName").value.trim();
+  if (!name) {
+    alert("Please enter your Full Name before starting.");
+    return;
+  }
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  buildPalette();
+  renderQuestion();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer() {
+  if (secondsLeft <= 0) {
+    clearInterval(timerInterval);
+    finishExam();
+    return;
+  }
+  secondsLeft--;
+  const h = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+  const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+  const s = String(secondsLeft % 60).padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${h}:${m}:${s}`;
+}
+
+function buildPalette() {
+  const palette = document.getElementById("questionPalette");
+  palette.innerHTML = "";
+  questions.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "p-btn";
+    btn.textContent = idx + 1;
+    btn.id = `p-btn-${idx}`;
+    btn.onclick = () => { currentIndex = idx; renderQuestion(); };
+    palette.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  let answered = 0;
+  questions.forEach((_, idx) => {
+    const btn = document.getElementById(`p-btn-${idx}`);
+    btn.classList.remove("current", "answered");
+    if (userAnswers[idx] !== null) {
+      btn.classList.add("answered");
+      answered++;
+    }
+    if (idx === currentIndex) btn.classList.add("current");
+  });
+  document.getElementById("answeredCount").textContent = `Answered: ${answered} / ${questions.length}`;
+}
+
+function renderQuestion() {
+  const qObj = questions[currentIndex];
+  document.getElementById("qCounter").textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+  document.getElementById("questionText").textContent = `${currentIndex + 1}. ${qObj.q}`;
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  qObj.options.forEach((opt, idx) => {
+    const label = document.createElement("label");
+    label.className = "option-label";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "option";
+    radio.checked = userAnswers[currentIndex] === idx;
+    radio.onchange = () => {
+      userAnswers[currentIndex] = idx;
+      updatePalette();
+    };
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(`${letters[idx]}. ${opt}`));
+    container.appendChild(label);
+  });
+  updatePalette();
+}
+
+function nextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function clearResponse() {
+  userAnswers[currentIndex] = null;
+  renderQuestion();
+}
+
+function submitExam() {
+  if (confirm("Are you sure you want to submit the Day 10 exam?")) {
+    clearInterval(timerInterval);
+    finishExam();
+  }
+}
+
+function finishExam() {
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  let score = 0;
+  const tbody = document.getElementById("reviewBody");
+  tbody.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  questions.forEach((qObj, idx) => {
+    const uAns = userAnswers[idx];
+    const isCorrect = uAns === qObj.ans;
+    if (isCorrect) score++;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>${qObj.q}</td>
+      <td>${uAns !== null ? letters[uAns] + ". " + qObj.options[uAns] : "Not Answered"}</td>
+      <td>${letters[qObj.ans]}. ${qObj.options[qObj.ans]}</td>
+      <td class="${isCorrect ? 'correct' : 'wrong'}">${uAns === null ? "Skipped" : (isCorrect ? "Correct" : "Wrong")}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const name = document.getElementById("studentName").value.trim();
+  const roll = document.getElementById("rollNo").value.trim() || "N/A";
+  document.getElementById("finalScore").textContent = `Score: ${score} / ${questions.length}`;
+  document.getElementById("candidateSummary").textContent = `Candidate: ${name} | Roll No: ${roll} | Test: Day 10`;
+  window.finalScoreValue = score;
+}
+
+function sendWhatsApp() {
+  const name = document.getElementById("studentName").value.trim();
+  const roll = document.getElementById("rollNo").value.trim() || "N/A";
+  const msg = `Day 10 Exam Result%0AName: ${encodeURIComponent(name)}%0ARoll No: ${encodeURIComponent(roll)}%0AScore: ${window.finalScoreValue} / ${questions.length}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+}
+</script>
+</body>
+</html>
