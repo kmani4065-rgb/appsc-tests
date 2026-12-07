@@ -88,11 +88,16 @@
     .wrong-tag { color: var(--danger); font-weight: 700; }
     .right-tag { color: var(--success); font-weight: 700; }
     .skip-tag { color: var(--muted); font-weight: 700; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
   </style>
 </head>
 <body>
 
-<header>
+<header class="no-print">
   <div>
     <h1>Day 10 Full Mock: Soils, Natural Vegetation, Minerals & Averages</h1>
     <p>UPSC Prelims & Group 1 / Group 2 Standard (150 Questions)</p>
@@ -163,9 +168,10 @@
         <div class="stat-box"><h3 id="accuracyPct">0%</h3><span>Accuracy</span></div>
       </div>
 
-      <div class="nav-bar" data-html2canvas-ignore="true" style="margin-bottom:20px; padding:14px; background:#f1f5f9; border-radius:10px;">
-        <button class="btn btn-primary" onclick="downloadPDF()">📄 Download Answer Key & Explanations (PDF)</button>
-        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 Share Score on WhatsApp</button>
+      <div class="nav-bar no-print" data-html2canvas-ignore="true" style="margin-bottom:20px; padding:14px; background:#f1f5f9; border-radius:10px;">
+        <button class="btn btn-primary" onclick="downloadPDF()">📄 Download Answer Key PDF</button>
+        <button class="btn btn-outline" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 Send Score to Sir on WhatsApp</button>
       </div>
 
       <h3 style="margin-top:24px;">Detailed Key Sheet & Explanations</h3>
@@ -176,7 +182,6 @@
 
 <script>
   const questions = [
-    // ======================== SECTION 1: INDIAN SOILS (Q1 - Q35) ========================
     {
       topic: "Indian Soils",
       q: "Consider the following statements regarding Alluvial Soils in India:\n1. Khadar represents older alluvium deposited away from floodplains and contains calcareous concretions known as Kankar.\n2. Bhangar is newer alluvium enriched annually by floods and is more fertile than Khadar.\n3. Alluvial soils are generally rich in potash but deficient in phosphorus and nitrogen.\n\nWhich of the statements given above is/are correct?",
@@ -186,256 +191,144 @@
     },
     {
       topic: "Indian Soils",
-    // ======================== SECTION 3: MAJOR MINERAL BELTS (Q51 - Q80) ========================
     {
       topic: "Mineral Belts",
-      q: "Match List-I (Mineral Belt in India) with List-II (Major Minerals Found):\n\nList-I\nA. North-Eastern Peninsular Belt\nB. Central Belt (Chhattisgarh-MP-Maharashtra)\nC. Southern Belt (Karnataka-Tamil Nadu)\nD. North-Western Belt (Aravalli region)\n\nList-II\n1. Manganese, Bauxite, Limestone, Marble\n2. Copper, Lead, Zinc, Sandstone, Gypsum\n3. Coal, Iron Ore, Mica, Kyanite\n4. Ferrous minerals, Bauxite, Lignite (Neyveli)\n\nCode:",
-      options: ["A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2", "A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4"],
-      ans: 0,
-      exp: "Chhotanagpur/NE Peninsular belt is India's mineral heartland (Coal, Iron, Mica, Kyanite). Central belt has Manganese, Bauxite, Limestone. Southern belt has Iron, Bauxite, and Neyveli Lignite. NW Aravalli belt is rich in non-ferrous metals (Copper, Lead, Zinc)."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Consider the following pairs of Iron Ore mines and their respective states:\n1. Bailadila : Chhattisgarh\n2. Kudremukh : Karnataka\n3. Noamundi : Odisha\n4. Dalli-Rajhara : Jharkhand\n\nHow many of the above pairs are correctly matched?",
-      options: ["Only one", "Only two", "Only three", "All four"],
-      ans: 1,
-      exp: "Only pairs 1 and 2 are correctly matched. Noamundi is in West Singhbhum, Jharkhand (not Odisha), and Dalli-Rajhara is in Chhattisgarh (supplying Bhilai Steel Plant, not Jharkhand)."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Consider the following statements regarding Copper and Bauxite in India:\n1. Malanjkhand in Madhya Pradesh is India's largest open-pit copper mine.\n2. Khetri belt in Rajasthan has been famous for copper mining since the Harappan civilization.\n3. Odisha is the largest producer of Bauxite in India, with major deposits in Kalahandi and Koraput districts.\n\nWhich of the statements given above are correct?",
-      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+      q: "Which of the following is NOT a ferrous mineral?",
+      options: ["Iron ore", "Manganese", "Chromite", "Bauxite"],
       ans: 3,
-      exp: "All three statements are correct. Malanjkhand (Balaghat, MP), Khetri (Jhunjhunu, Rajasthan), and Singhbhum (Jharkhand) are India's primary copper hubs, while Odisha leads in bauxite."
+      exp: "Bauxite is an ore of aluminium, which is a non-ferrous metal. Iron ore, manganese, and chromite are ferrous minerals."
     },
     {
       topic: "Mineral Belts",
-      q: "With reference to Mica and Manganese in India, consider the following statements:\n1. India is a leading producer of sheet mica, with the Koderma-Gaya-Hazaribagh belt being a major producing region.\n2. Nellore belt in Andhra Pradesh produces high-quality ruby/green mica.\n3. Madhya Pradesh and Maharashtra together account for the bulk of India's manganese ore production.\n\nWhich of the statements given above are correct?",
-      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
-      ans: 3,
-      exp: "All three statements are correct. Koderma (Jharkhand) is known as the Mica Capital of India, Nellore (AP) is renowned for mica mining, and the Balaghat-Chhindwara-Nagpur-Bhandara belt leads in manganese."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Which of the following geological rock systems in India is the richest storehouse of metallic minerals such as iron ore, manganese, gold, and copper?",
-      options: ["Gondwana Rock System", "Dharwar Rock System", "Vindhyan Rock System", "Deccan Trap"],
+      q: "The 'Singhbhum Copper Belt' is located in which state?",
+      options: ["Odisha", "Jharkhand", "West Bengal", "Chhattisgarh"],
       ans: 1,
-      exp: "The Dharwar System (Archaean metamorphosed sedimentary rocks) is economically the most important rock system in India for metallic minerals."
+      exp: "Mosabani, Rakha, and Surda mines lie along the Singhbhum Copper Belt in East Singhbhum district, Jharkhand."
     },
     {
       topic: "Mineral Belts",
-      q: "Consider the following iron ore varieties:\n1. Magnetite : Finest quality iron ore with up to 70% iron content and strong magnetic properties\n2. Haematite : Most important industrial iron ore in terms of quantity used in India (50-60% iron)\n3. Limonite : Brown ore with 40-60% iron content, often hydrated\n4. Siderite : Iron carbonate ore with less than 40% iron content\n\nHow many of the above pairs are correctly matched?",
-      options: ["Only two", "Only three", "All four", "None"],
+      q: "Which of the following mineral belts is characterized by offshore petroleum and natural gas deposits along with coastal placer minerals?",
+      options: ["North-Eastern Peninsular Belt", "Central Belt", "Continental Shelf / Offshore Marine Belt", "Himalayan Belt"],
       ans: 2,
-      exp: "All four iron ore grades and their characteristics are accurately matched."
+      exp: "India's Continental Shelf (Mumbai High, Cambay, KG Basin, Cauvery Basin) holds rich hydrocarbon reserves and marine mineral resources."
     },
     {
       topic: "Mineral Belts",
-      q: "The 'Gurumahisani', 'Sulaipat', and 'Badampahar' mines, famous for high-grade haematite iron ore, are located in which district of Odisha?",
-      options: ["Sundargarh", "Mayurbhanj", "Keonjhar", "Koraput"],
+      q: "Makrana in Rajasthan is globally renowned for which metamorphic rock?",
+      options: ["Slate", "White Marble", "Quartzite", "Gneiss"],
       ans: 1,
-      exp: "Gurumahisani, Sulaipat, and Badampahar are located in the Mayurbhanj district of Odisha, forming part of the Odisha-Jharkhand iron ore belt."
+      exp: "Makrana marble (used in the Taj Mahal and Victoria Memorial) is a GI-tagged white marble from Nagaur district, Rajasthan."
     },
     {
       topic: "Mineral Belts",
-      q: "Consider the following statements regarding Chromite in India:\n1. Over 95% of India's chromite resources are concentrated in Odisha, particularly in the Sukinda Valley of Jajpur district.\n2. Chromite is an essential alloying mineral used in manufacturing stainless steel and ferro-chrome.\n\nWhich of the statements given above is/are correct?",
+      q: "Consider the following statements regarding Dolomite in India:\n1. Dolomite is a carbonate mineral composed of calcium magnesium carbonate and is widely used as a flux in iron and steel plants.\n2. Chhattisgarh and Andhra Pradesh are among the leading producers of dolomite in India.\n\nWhich of the statements given above is/are correct?",
       options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
       ans: 2,
-      exp: "Both statements are correct. Sukinda Valley (Odisha) holds the vast majority of India's chromite reserves."
+      exp: "Both statements are correct."
     },
     {
-      topic: "Mineral Belts",
-      q: "Match List-I (Mineral) with List-II (Famous Mining Centre):\n\nList-I\nA. Lead and Zinc\nB. Diamond\nC. Gold\nD. Uranium\n\nList-II\n1. Zawar Mines (Udaipur)\n2. Majhgawan / Panna\n3. Hutti Mines (Raichur)\n4. Tummalapalle (Kadapa)\n\nCode:",
+      topic: "Energy Resources",
+      q: "Consider the following statements regarding Coal resources in India:\n1. Gondwana coal accounts for nearly 98% of India's total coal reserves and is mainly bituminous in grade.\n2. Tertiary coal fields are mainly found in Assam, Meghalaya, Arunachal Pradesh, and Nagaland, and are characterized by low sulphur content.\n3. Jharia in Jharkhand is the largest coalfield in India and the primary source of prime coking coal.\n\nWhich of the statements given above is/are correct?",
+      options: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+      ans: 1,
+      exp: "Statements 1 and 3 are correct. Statement 2 is incorrect because Tertiary coal in Northeast India has a HIGH sulphur content."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Match List-I (Petroleum / Natural Gas Field) with List-II (State / Offshore Basin):\n\nList-I\nA. Ankleshwar and Kalol\nB. Naharkatiya and Moran\nC. Ravva Field\nD. Mangala and Bhagyam\n\nList-II\n1. Krishna-Godavari Offshore Basin\n2. Barmer Basin, Rajasthan\n3. Gujarat\n4. Assam\n\nCode:",
+      options: ["A-3, B-4, C-1, D-2", "A-4, B-3, C-1, D-2", "A-3, B-4, C-2, D-1", "A-2, B-4, C-1, D-3"],
+      ans: 0,
+      exp: "Ankleshwar & Kalol (Gujarat), Naharkatiya & Moran (Assam), Ravva (KG Offshore Basin), Mangala & Bhagyam (Barmer, Rajasthan)."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Consider the following Nuclear Power Plants in India and their respective states:\n1. Kaiga : Karnataka\n2. Kakrapar : Maharashtra\n3. Kudankulam : Tamil Nadu\n4. Narora : Uttar Pradesh\n\nWhich of the pairs given above are correctly matched?",
+      options: ["1, 2 and 3 only", "1, 3 and 4 only", "2, 3 and 4 only", "1, 2, 3 and 4"],
+      ans: 1,
+      exp: "Kakrapar Atomic Power Station is located in Gujarat, not Maharashtra."
+    },
+    {
+      topic: "Energy Resources",
+      q: "With reference to Non-Conventional Energy Resources in India, consider the following statements:\n1. Monazite sands along the Kerala coast are a major source of Thorium-232.\n2. Manikaran in Himachal Pradesh and Puga Valley in Ladakh are prominent sites for Geothermal energy.\n3. The Gulf of Khambhat and Gulf of Kachchh possess the highest tidal energy potential in India.\n\nWhich of the statements given above are correct?",
+      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+      ans: 3,
+      exp: "All three statements are correct."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Consider the following statements regarding Strategic Petroleum Reserves (SPR) in India:\n1. India's Phase-I underground rock cavern Strategic Petroleum Reserves are located at Visakhapatnam, Mangaluru, and Padur.\n2. They are managed by Indian Strategic Petroleum Reserves Limited (ISPRL), a special purpose vehicle under the Ministry of Petroleum and Natural Gas.\n\nWhich of the statements given above is/are correct?",
+      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+      ans: 2,
+      exp: "Both statements are correct. Phase-I SPRs are at Visakhapatnam, Mangaluru, and Padur."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Arrange the four types of coal in increasing order of their carbon content and calorific value:",
+      options: [
+        "Peat -> Lignite -> Bituminous -> Anthracite",
+        "Lignite -> Peat -> Bituminous -> Anthracite",
+        "Peat -> Bituminous -> Lignite -> Anthracite",
+        "Anthracite -> Bituminous -> Lignite -> Peat"
+      ],
+      ans: 0,
+      exp: "Peat (<40% carbon) -> Lignite (brown coal, 40-55%) -> Bituminous (60-80%) -> Anthracite (hard coal, >85-90% carbon)."
+    },
+    {
+      topic: "Energy Resources",
+      q: "Match List-I (Major Coalfield) with List-II (River Valley):\n\nList-I\nA. Raniganj and Jharia\nB. Talcher and Ib Valley\nC. Korba and Bisrampur\nD. Singareni\n\nList-II\n1. Damodar Valley\n2. Mahanadi Valley\n3. Son / Hasdeo Valley\n4. Godavari Valley\n\nCode:",
       options: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-2, C-3, D-1"],
       ans: 0,
-      exp: "Zawar (Rajasthan) is India's premier lead-zinc-silver mine; Panna (MP) is famous for diamonds; Hutti (Karnataka) is India's primary active gold mine; Tummalapalle (AP) holds massive uranium reserves."
+      exp: "India's Gondwana coalfields follow major river valleys: Damodar (Raniganj, Jharia, Bokaro), Mahanadi (Talcher, Ib), Son/Hasdeo (Korba, Singrauli), and Godavari (Singareni)."
     },
-    {
-      topic: "Mineral Belts",
-      q: "Which of the following minerals is classified as a 'Minor Mineral' under the Mines and Minerals (Development and Regulation) Act, 1957 (MMDR Act)?",
-      options: ["Coal and Lignite", "Iron Ore and Bauxite", "Building stones, gravel, ordinary clay, and ordinary sand", "Manganese and Chromite"],
-      ans: 2,
-      exp: "Under Section 3(e) of the MMDR Act, building stones, gravel, ordinary clay, and ordinary sand are notified as minor minerals regulated primarily by State Governments."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Consider the following statements regarding Limestone in India:\n1. Limestone is composed of calcium carbonate or double carbonates of calcium and magnesium and is found in sedimentary rocks of most geological formations except Gondwana.\n2. It is the basic raw material for the cement industry and essential for smelting iron ore in blast furnaces.\n\nWhich of the statements given above is/are correct?",
-      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
-      ans: 2,
-      exp: "Both statements are directly from NCERT Geography (Minerals and Energy Resources)."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "In the context of Critical Minerals identified by the Government of India, Lithium reserves were recently discovered in significant inferred quantities in:",
-      options: ["Salal-Haimana area of Reasi district, Jammu & Kashmir", "Singhbhum shear zone, Jharkhand", "Bailadila range, Chhattisgarh", "Kolar belt, Karnataka"],
-      ans: 0,
-      exp: "The Geological Survey of India (GSI) established inferred lithium resources of 5.9 million tonnes in the Salal-Haimana area of Reasi district, J&K."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Consider the following pairs of Bauxite deposits and their locations:\n1. Panchpatmali : Odisha\n2. Amarkantak Plateau : Madhya Pradesh / Chhattisgarh\n3. Lohardaga : Jharkhand\n4. Ratnagiri : Maharashtra\n\nHow many of the above pairs are correctly matched?",
-      options: ["Only two", "Only three", "All four", "None"],
-      ans: 2,
-      exp: "All four are major bauxite mining hubs in India (Panchpatmali in Koraput, Amarkantak, Lohardaga, and Ratnagiri/Kolhapur)."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Which of the following is the largest producer of Silver in India (mostly recovered as a by-product during lead and zinc smelting)?",
-      options: ["Karnataka", "Rajasthan", "Jharkhand", "Andhra Pradesh"],
-      ans: 1,
-      exp: "Rajasthan (Hindustan Zinc's Rampura Agucha and Zawar mines) produces over 90% of India's silver."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Consider the following statements regarding Gypsum in India:\n1. Rajasthan accounts for over 80% of India's total gypsum production, with major deposits in Bikaner, Nagaur, and Jaisalmer.\n2. Gypsum is primarily used in cement manufacturing, plaster of Paris, and soil reclamation.\n\nWhich of the statements given above is/are correct?",
-      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
-      ans: 2,
-      exp: "Both statements are correct. Rajasthan dominates India's gypsum output."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "The 'South-Western Mineral Belt' of India spans across which of the following regions?",
-      options: ["Karnataka, Goa, and contiguous Tamil Nadu uplands and Kerala", "Gujarat and western Rajasthan", "Assam and Meghalaya plateau", "Bundelkhand and Vindhyan ranges"],
-      ans: 0,
-      exp: "The South-Western belt covers Karnataka, Goa, and contiguous Tamil Nadu uplands and Kerala, rich in ferrous metals, bauxite, and beach placer minerals."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Which of the following heavy minerals are extracted from the coastal beach placer sands of Kerala, Tamil Nadu, and Odisha?\n1. Ilmenite\n2. Rutile\n3. Zircon\n4. Monazite\n\nSelect the correct answer:",
-    // ======================== ENERGY RESOURCES (Q101 - Q115) ========================
     {
       topic: "Energy Resources",
-      q: "Consider the following statements regarding Mumbai High offshore oilfield:\n1. It is located in the Arabian Sea about 160 km off the coast of Mumbai on the continental shelf.\n2. Commercial production at Mumbai High began in the 1970s using the drilling platform Sagar Samrat.\n3. It produces light, low-sulphur crude oil compared to heavy onshore crudes.\n\nWhich of the statements given above are correct?",
+      q: "Consider the following statements regarding Lignite in India:\n1. Neyveli in Cuddalore district of Tamil Nadu is the largest lignite deposit in India.\n2. Lignite is used primarily for thermal power generation at pithead power stations.\n3. Apart from Tamil Nadu, significant lignite reserves are found in Gujarat (Panandhro) and Rajasthan (Palana).\n\nWhich of the statements given above are correct?",
       options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
       ans: 3,
-      exp: "All three statements are correct. Discovered in 1974 and brought into production in 1976 via Sagar Samrat, Mumbai High yields high-grade light crude."
+      exp: "All three statements are correct."
     },
     {
       topic: "Energy Resources",
-      q: "Which of the following is the largest single-location Hydroelectric Power Plant in India by installed capacity?",
-      options: ["Tehri Hydro Power Complex (Uttarakhand)", "Koyna Hydroelectric Project (Maharashtra)", "Srisailam Dam (Andhra Pradesh)", "Nathpa Jhakri (Himachal Pradesh)"],
+      q: "Which of the following is the oldest oil-producing field in India, where commercial oil production began in 1889?",
+      options: ["Ankleshwar", "Digboi", "Mumbai High", "Moran-Hugrijan"],
       ans: 1,
-      exp: "Koyna Hydroelectric Project in Maharashtra has a total installed capacity of 1,960 MW, making it India's largest completed hydroelectric power plant."
+      exp: "Digboi in Tinsukia district of Assam is Asia's oldest continuously operating oil refinery and oilfield."
     },
     {
       topic: "Energy Resources",
-      q: "Consider the following pairs of Thermal Power Plants and their States:\n1. Vindhyachal : Madhya Pradesh\n2. Mundra : Gujarat\n3. Talcher : Odisha\n4. Ramagundam : Telangana\n\nHow many of the above pairs are correctly matched?",
-      options: ["Only two", "Only three", "All four", "None"],
-      ans: 2,
-      exp: "All four major thermal power stations are accurately matched with their respective states (Vindhyachal in MP is India's largest thermal power station)."
-    },
-    {
-      topic: "Energy Resources",
-      q: "With reference to Shale Gas potential in India, which of the following sedimentary basins have been identified as prospective zones?\n1. Cambay Basin\n2. Krishna-Godavari (KG) Basin\n3. Cauvery Basin\n4. Damodar Valley (Gondwana) Basin\n\nSelect the correct answer:",
-      options: ["1 and 2 only", "2 and 3 only", "1, 3 and 4 only", "1, 2, 3 and 4"],
-      ans: 3,
-      exp: "All four basins—Cambay, KG, Cauvery, and Damodar Valley—are identified by the Directorate General of Hydrocarbons (DGH) for shale gas/oil prospects."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Assertion (A): Most of India's major iron and steel plants are located near coal and iron ore belts rather than coastal ports.\nReason (R): Both coal and iron ore are weight-losing raw materials, making transport over long distances expensive.\n\nSelect the correct answer:",
-      options: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
-      ans: 0,
-      exp: "According to Alfred Weber's industrial location theory, weight-losing raw materials pull heavy industries like iron and steel close to coalfields and iron ore mines."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Which of the following organizations is responsible for the exploration, production, and management of atomic minerals such as Uranium and Thorium in India?",
-      options: ["Geological Survey of India (GSI)", "Atomic Minerals Directorate for Exploration and Research (AMD)", "Mineral Exploration and Consultancy Limited (MECL)", "Indian Bureau of Mines (IBM)"],
-      ans: 1,
-      exp: "AMD (headquartered in Hyderabad) under the Department of Atomic Energy surveys and evaluates atomic mineral resources in India."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following statements regarding the PM-KUSUM scheme:\n1. It aims to add solar capacity by installing standalone solar agricultural pumps and solarizing existing grid-connected pumps.\n2. Farmers can sell surplus solar power generated on barren/fallow land back to the distribution companies (DISCOMs).\n\nWhich of the statements given above is/are correct?",
+      q: "Consider the following statements regarding Coal Bed Methane (CBM):\n1. CBM is an unconventional form of natural gas extracted from coal seams, consisting predominantly of methane.\n2. The Damodar Koel valley and Son valley coalfields hold major CBM blocks in India.\n\nWhich of the statements given above is/are correct?",
       options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
       ans: 2,
-      exp: "Both statements accurately describe Components A, B, and C of the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM)."
+      exp: "Both statements are correct. Raniganj, Jharia, Bokaro, and Sohagpur are prime CBM blocks in India."
     },
     {
       topic: "Energy Resources",
-      q: "In which of the following regions of India is 'Rat-hole mining' of coal practiced, which was banned by the National Green Tribunal (NGT) due to environmental and safety hazards?",
-      options: ["Jaintia Hills, Meghalaya", "Jharia, Jharkhand", "Korba, Chhattisgarh", "Singareni, Telangana"],
-      ans: 0,
-      exp: "Rat-hole mining (digging narrow horizontal tunnels into hill slopes to extract thin Tertiary coal seams) was practiced widely in Meghalaya's Jaintia Hills."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Match List-I (Oil Refinery) with List-II (State):\n\nList-I\nA. Jamnagar\nB. Paradip\nC. Numaligarh\nD. Bina\n\nList-II\n1. Madhya Pradesh\n2. Assam\n3. Odisha\n4. Gujarat\n\nCode:",
-      options: ["A-4, B-3, C-2, D-1", "A-4, B-2, C-3, D-1", "A-3, B-4, C-2, D-1", "A-1, B-3, C-2, D-4"],
-      ans: 0,
-      exp: "Jamnagar (Gujarat - world's largest refining complex), Paradip (Odisha), Numaligarh (Assam), and Bina (Madhya Pradesh)."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Which of the following is the correct sequence of India's electricity generation capacity by source from highest to lowest share?",
+      q: "What is 'Gas Hydrate' (often called 'Fire Ice'), recently explored by India in the Krishna-Godavari and Mahanadi offshore basins?",
       options: [
-        "Thermal (Coal/Gas) > Renewable Energy (Solar/Wind) > Large Hydro > Nuclear",
-        "Renewable Energy > Thermal > Large Hydro > Nuclear",
-        "Thermal > Large Hydro > Renewable Energy > Nuclear",
-        "Thermal > Nuclear > Renewable Energy > Large Hydro"
-      ],
-      ans: 0,
-      exp: "According to the Central Electricity Authority (CEA), Thermal (mostly coal) holds the largest share (~50%+), followed by Renewable Energy (~32%+), Large Hydro (~10%), and Nuclear (~1.8%)."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following statements regarding the International Solar Alliance (ISA):\n1. It was jointly launched by India and France at COP21 in Paris in 2015.\n2. Its headquarters is located in Gurugram, Haryana.\n3. Membership is now open to all member states of the United Nations.\n\nWhich of the statements given above are correct?",
-      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
-      ans: 3,
-      exp: "All three statements are correct. Following the 2020 framework amendment, all UN member states are eligible to join ISA."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Which of the following coalfields is located in the state of Telangana?",
-      options: ["Singrauli", "Singareni", "Raniganj", "Bokaro"],
-      ans: 1,
-      exp: "Singareni Collieries (Godavari valley) is in Telangana, whereas Singrauli is on the Madhya Pradesh-Uttar Pradesh border."
-    },
-    {
-      topic: "Energy Resources",
-      q: "What is 'Ultra Mega Power Project (UMPP)' in India?",
-      options: [
-        "A nuclear power plant with capacity above 5,000 MW",
-        "A coal-based thermal power project with a capacity of 4,000 MW or above",
-        "A floating solar project built on coastal lagoons",
-        "A pumped-storage hydro project in the Western Ghats"
+        "Liquid petroleum mixed with heavy crude",
+        "Crystalline ice-like solid formed of water molecules trapping methane gas under high pressure and low temperature",
+        "Compressed hydrogen stored in underground salt caverns",
+        "Synthetic gas produced by underground coal gasification"
       ],
       ans: 1,
-      exp: "UMPPs (such as Sasan in MP and Mundra in Gujarat) are coal-fired thermal projects of 4,000 MW or higher capacity using supercritical technology."
+      exp: "Gas hydrates are ice-like crystalline structures of water and natural gas (methane) found in deep-sea continental margin sediments."
     },
     {
       topic: "Energy Resources",
-      q: "Consider the following pairs of Wind Energy sites and their States:\n1. Muppandal : Tamil Nadu\n2. Jaisalmer : Rajasthan\n3. Brahmanvel : Maharashtra\n4. Lamba : Gujarat\n\nHow many of the above pairs are correctly matched?",
+      q: "Consider the following pairs of Uranium mines/deposits and their States:\n1. Jaduguda : Jharkhand\n2. Turamdih : Jharkhand\n3. Domiasiat : Meghalaya\n4. Lambapur-Peddagattu : Telangana\n\nHow many of the above pairs are correctly matched?",
       options: ["Only two", "Only three", "All four", "None"],
       ans: 2,
-      exp: "All four are major wind power farms in India."
+      exp: "All four are well-known uranium deposits/mines in India."
     },
     {
       topic: "Energy Resources",
-      q: "Which of the following bio-fuels is produced by the transesterification of vegetable oils or animal fats (such as Jatropha or used cooking oil) and blended with diesel?",
-      options: ["Bio-ethanol", "Biodiesel", "Compressed Biogas (CBG)", "Syngas"],
+      q: "In India's three-stage nuclear power programme formulated by Dr. Homi J. Bhabha, the third stage is specifically designed to utilize:",
+      options: ["Imported enriched Uranium-235", "Domestic Thorium-232 converted into fissile Uranium-233", "Heavy water moderated natural uranium reactors", "Fast breeder reactors running solely on Plutonium-239"],
       ans: 1,
-      exp: "Biodiesel (Fatty Acid Methyl Esters - FAME) is produced via transesterification of lipids/oils, whereas bio-ethanol is produced by fermenting sugars/starch."
-    },
-
-    // ======================== SECTION 5: APTITUDE - AVERAGES (Q116 - Q150) ========================
-    {
-      topic: "Aptitude: Averages",
-      q: "The average weight of 24 students in a UPSC coaching batch is 58 kg. When the weight of the mentor is included, the average weight increases by 0.5 kg. What is the weight of the mentor?",
-      options: ["70 kg", "70.5 kg", "72 kg", "68.5 kg"],
-      ans: 1,
-      exp: "New weight = Old average + (New total persons × increase) = 58 + (25 × 0.5) = 58 + 12.5 = 70.5 kg."
+      exp: "Stage 1: Pressurized Heavy Water Reactors (Natural U); Stage 2: Fast Breeder Reactors (Pu-239); Stage 3: Advanced Thorium-based reactors (Th-232 -> U-233)."
     },
     {
-      topic: "Aptitude: Averages",
-      q: "The average of 11 consecutive odd integers is 39. What is the product of the smallest and the largest integers in this sequence?",
-      options: ["1421", "1440", "1517", "1365"],
-      ans: 0,
-      exp: "Middle (6th) odd integer = 39. Smallest = 39 - 10 = 29; Largest = 39 + 10 = 49. Product = 29 × 49 = 1421."
-    },
-    {
-      topic: "Aptitude: Averages",
-      q: "In an exam, the average marks of 40 students were calculated as 64. Later, it was found that the marks of two students were wrongly entered as 42 and 56 instead of 62 and 76 respectively. What is the correct average?",
-      options: ["64.5", "65.0", "65.5", "66.0"],
+      topic: "Energy Resources",
+      q: "Which of the following states has the highest installed Wind Power capacity in India?",
+      options: ["Maharashtra", "Gujarat and Tamil Nadu", "Rajasthan", "Madhya Pradesh"],
       ans: 1,
