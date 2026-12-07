@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Day 10 Mock Exam - Group 1 & Group 2 | Soils, Vegetation, Minerals & Averages</title>
+  <title>Day 10 Full Mock: Soils, Natural Vegetation, Minerals & Averages</title>
   <script src="https://cloudflare.com"></script>
   <style>
     :root {
@@ -11,7 +11,6 @@
       --secondary: #2b6cb0;
       --accent: #38a169;
       --danger: #e53e3e;
-      --warning: #dd6b20;
       --bg: #f7fafc;
       --card: #ffffff;
       --text: #2d3748;
@@ -24,10 +23,11 @@
       position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    header h1 { font-size: 1.1rem; font-weight: 700; }
+    header h1 { font-size: 1.05rem; font-weight: 700; }
+    .sub-header { font-size: 0.82rem; color: #cbd5e0; }
     .timer-box {
       background: #fff; color: var(--primary); padding: 6px 14px;
-      border-radius: 6px; font-weight: 700; font-size: 1rem;
+      border-radius: 6px; font-weight: 700; font-size: 0.95rem;
     }
     .container { max-width: 960px; margin: 20px auto; padding: 0 15px; }
     .card {
@@ -35,25 +35,31 @@
       border-radius: 10px; padding: 22px; margin-bottom: 20px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
+    .info-box {
+      background: #fefcbf; border: 1px solid #f6e05e; border-radius: 8px;
+      padding: 14px 18px; margin: 14px 0 18px; font-size: 0.92rem;
+    }
+    .info-box ul { margin-left: 18px; margin-top: 6px; }
     .btn {
       display: inline-block; padding: 12px 22px; border: none; border-radius: 6px;
       font-size: 1rem; font-weight: 600; cursor: pointer; text-align: center;
       text-decoration: none; transition: 0.2s;
     }
-    .btn-primary { background: var(--secondary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: #2c5282; }
     .btn-success { background: var(--accent); color: #fff; }
     .btn-success:hover { background: #2f855a; }
     .btn-whatsapp { background: #25D366; color: #fff; }
     .btn-whatsapp:hover { background: #1ebe57; }
     .btn-outline { background: #edf2f7; color: var(--text); border: 1px solid #cbd5e0; }
-    input[type="text"], input[type="tel"] {
+    input[type="text"] {
       width: 100%; padding: 12px; margin: 8px 0 16px; border: 1px solid #cbd5e0;
       border-radius: 6px; font-size: 1rem;
     }
     .q-header {
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+      flex-wrap: wrap; gap: 8px;
     }
     .q-badge {
       background: #ebf8ff; color: var(--secondary); padding: 4px 10px;
@@ -98,28 +104,37 @@
 <body>
 
 <header>
-  <h1>Day 10 Mock Exam | Group 1 & Group 2 Standard</h1>
+  <div>
+    <h1>Day 10 Full Mock: Soils, Natural Vegetation, Minerals & Averages</h1>
+    <div class="sub-header">UPSC Prelims & Group 1 / Group 2 Standard (150 Questions)</div>
+  </div>
   <div class="timer-box" id="timerDisplay">Time Left: 150:00</div>
 </header>
 
 <div class="container">
   <!-- START SCREEN -->
   <div id="startScreen" class="card">
-    <h2 style="color:var(--primary); margin-bottom:10px;">Day 10: Soils, Natural Vegetation, Minerals, Energy & Averages</h2>
+    <h2 style="color:var(--primary); margin-bottom:8px;">Candidate Registration</h2>
     <p style="margin-bottom:14px; color:#4a5568;">
-      <strong>Syllabus Covered:</strong> Indian Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India (Q1–Q125) & Quantitative Aptitude: Averages (Q126–Q150).
+      Syllabus: Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India & Aptitude (Averages).
     </p>
-    <ul style="margin-left:20px; margin-bottom:18px; color:#4a5568;">
-      <li><strong>Total Questions:</strong> 150 (Non-Repeating Group 1 & Group 2 Pattern)</li>
-      <li><strong>Marking Scheme:</strong> +1 Mark for Correct Answer | -0.33 Mark for Wrong Answer | 0 for Unattempted</li>
-      <li><strong>Duration:</strong> 150 Minutes</li>
-      <li><strong>On Submission:</strong> Automatically downloads your Answer Key & Response PDF and prepares your WhatsApp score report.</li>
-    </ul>
-    <label for="studentName"><strong>Enter Student Full Name *</strong></label>
-    <input type="text" id="studentName" placeholder="e.g., K. Sai Kiran" required />
-    <label for="studentPhone"><strong>Enter Student Roll No / Mobile (Optional)</strong></label>
-    <input type="text" id="studentPhone" placeholder="e.g., Batch-A / 9876543210" />
-    <button type="button" class="btn btn-primary" onclick="startExam()">Start Exam Now</button>
+
+    <label for="studentName"><strong>Student Full Name *</strong></label>
+    <input type="text" id="studentName" placeholder="Enter your full name" required />
+
+    <label for="studentPhone"><strong>Roll Number / Batch ID (Optional)</strong></label>
+    <input type="text" id="studentPhone" placeholder="e.g., UPSC-B1-042" />
+
+    <div class="info-box">
+      <strong>Exam Pattern Instructions:</strong>
+      <ul>
+        <li><strong>Total Questions Loaded: <span id="loadedCount">0</span></strong></li>
+        <li><strong>Marking Scheme:</strong> +1.00 for Correct | -0.33 for Incorrect | 0 for Unattempted</li>
+        <li>Download your <strong>Answer Key PDF</strong> and share your score via <strong>WhatsApp</strong> upon submission.</li>
+      </ul>
+    </div>
+
+    <button type="button" class="btn btn-primary" onclick="startExam()">Start Mock Test</button>
   </div>
 
   <!-- EXAM SCREEN -->
@@ -144,7 +159,7 @@
 
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <strong>Question Palette (Click any number to jump)</strong>
+        <strong>Question Palette (Tap any number to jump)</strong>
         <span style="font-size:0.85rem; color:#4a5568;">Green = Answered | White = Unanswered</span>
       </div>
       <div class="palette-grid" id="paletteGrid"></div>
@@ -181,7 +196,7 @@
         <button type="button" class="btn btn-primary" onclick="generatePDF()">Download PDF & Key Sheet Again</button>
       </div>
       <p style="margin-top:10px; font-size:0.9rem; color:#4a5568;">
-        * Your Answer Key PDF has been triggered for download automatically. Please click the green WhatsApp button above to submit your score to your mentor.
+        * Your Answer Key PDF has been triggered for download automatically. Tap the green WhatsApp button above to send your score to your mentor.
       </p>
     </div>
 
@@ -196,6 +211,4 @@
 const MENTOR_WHATSAPP = "917993550450";
 
 const rawQuestions = [
-  // 1-35: INDIAN SOILS (Group 1 & 2 Statement/Match Format)
   { q: "Consider the following statements regarding Alluvial Soils in India:\n1. Khadar represents older alluvium found away from floodplains and contains calcareous kankar nodules.\n2. Bhangar represents new alluvium deposited annually by floods and is more fertile.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 3 },
-  { q: "Which of the following statements about Black Cotton Soil (Regur) is NOT correct?", o: ["It is derived from the weathering of Deccan Trap basaltic lava.", "It is rich in lime, iron, magnesia, and alumina.", "It is rich in phosphorus, nitrogen, and organic matter.", "It develops deep cracks during dry seasons, aiding self-aeration."], a: 2 },
