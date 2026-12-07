@@ -3,332 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Day 10 Full Mock Test (150 Qs) | UPSC & Group 1/2 Prelims</title>
+  <title>Day 10 Mock Exam - Group 1 & Group 2 | Soils, Vegetation, Minerals & Averages</title>
   <script src="https://cloudflare.com"></script>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #eff6ff;
-      --accent: #0f766e;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --bg: #f8fafc;
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #38a169;
+      --danger: #e53e3e;
+      --warning: #dd6b20;
+      --bg: #f7fafc;
       --card: #ffffff;
+      --text: #2d3748;
       --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
     header {
-      background: var(--primary); color: #fff; padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      background: var(--primary); color: #fff; padding: 14px 20px;
+      position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    header h1 { margin: 0; font-size: 1.1rem; }
-    header p { margin: 2px 0 0; font-size: 0.8rem; opacity: 0.9; }
+    header h1 { font-size: 1.1rem; font-weight: 700; }
     .timer-box {
-      background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 8px;
-      font-weight: 700; font-size: 1rem; letter-spacing: 0.5px;
+      background: #fff; color: var(--primary); padding: 6px 14px;
+      border-radius: 6px; font-weight: 700; font-size: 1rem;
     }
-    .container { max-width: 980px; margin: 20px auto; padding: 0 16px; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 15px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 22px; margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
     .btn {
-      border: none; border-radius: 8px; padding: 11px 18px; font-size: 0.92rem;
-      font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px;
+      display: inline-block; padding: 12px 22px; border: none; border-radius: 6px;
+      font-size: 1rem; font-weight: 600; cursor: pointer; text-align: center;
+      text-decoration: none; transition: 0.2s;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #1e40af; }
-    .btn-success { background: var(--success); color: #fff; }
+    .btn-primary { background: var(--secondary); color: #fff; }
+    .btn-primary:hover { background: #2c5282; }
+    .btn-success { background: var(--accent); color: #fff; }
+    .btn-success:hover { background: #2f855a; }
     .btn-whatsapp { background: #25D366; color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f1f5f9; }
-    .input-group { margin-bottom: 14px; }
-    .input-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
-    .input-group input {
-      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem;
+    .btn-whatsapp:hover { background: #1ebe57; }
+    .btn-outline { background: #edf2f7; color: var(--text); border: 1px solid #cbd5e0; }
+    input[type="text"], input[type="tel"] {
+      width: 100%; padding: 12px; margin: 8px 0 16px; border: 1px solid #cbd5e0;
+      border-radius: 6px; font-size: 1rem;
     }
-    .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem;
-      font-weight: 700; background: var(--primary-light); color: var(--primary); margin-bottom: 10px;
+    .q-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
     }
-    .q-text { font-size: 1rem; font-weight: 600; white-space: pre-line; margin-bottom: 16px; }
-    .option {
-      display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px;
-      border: 1px solid var(--border); border-radius: 8px; margin-bottom: 9px; cursor: pointer;
+    .q-badge {
+      background: #ebf8ff; color: var(--secondary); padding: 4px 10px;
+      border-radius: 20px; font-size: 0.85rem; font-weight: 600;
     }
-    .option:hover { background: #f8fafc; border-color: #94a3b8; }
-    .option.selected { background: var(--primary-light); border-color: var(--primary); font-weight: 600; }
-    .option input { margin-top: 4px; accent-color: var(--primary); }
-    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .palette { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; max-height: 220px; overflow-y: auto; }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; white-space: pre-line; }
+    .option-label {
+      display: block; padding: 12px 15px; margin-bottom: 10px;
+      border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+      transition: 0.15s; background: #fff;
+    }
+    .option-label:hover { background: #edf2f7; }
+    .option-label input { margin-right: 10px; transform: scale(1.15); }
+    .option-label.selected { border-color: var(--secondary); background: #ebf8ff; font-weight: 600; }
+    .nav-controls {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+    }
+    .palette-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px; max-height: 260px; overflow-y: auto; margin-top: 12px;
+    }
     .p-btn {
-      width: 34px; height: 32px; border-radius: 6px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      padding: 6px 0; border: 1px solid #cbd5e0; border-radius: 4px;
+      background: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
     .p-btn.answered { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .p-btn.active { outline: 2px solid var(--primary); }
-    .hidden { display: none !important; }
-    .score-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;
+    .p-btn.current { outline: 2px solid var(--primary); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px; margin: 18px 0;
     }
     .stat-box {
-      padding: 12px; border-radius: 10px; border: 1px solid var(--border); text-align: center; background: #f8fafc;
+      padding: 15px; border-radius: 8px; text-align: center; border: 1px solid var(--border);
     }
-    .stat-box h3 { margin: 0; font-size: 1.35rem; color: var(--primary); }
-    .stat-box span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .review-item { border-bottom: 1px solid var(--border); padding: 14px 0; page-break-inside: avoid; }
-    .exp-box {
-      background: #f0fdf4; border-left: 4px solid var(--success); padding: 9px 13px;
-      margin-top: 8px; border-radius: 4px; font-size: 0.88rem;
-    }
-    .wrong-tag { color: var(--danger); font-weight: 700; }
-    .right-tag { color: var(--success); font-weight: 700; }
-    .skip-tag { color: var(--muted); font-weight: 700; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: none; padding: 0; }
-    }
+    .stat-num { font-size: 1.6rem; font-weight: 700; }
+    .hidden { display: none !important; }
+    .review-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .ans-correct { color: var(--accent); font-weight: 700; }
+    .ans-wrong { color: var(--danger); font-weight: 700; }
   </style>
 </head>
 <body>
 
-<header class="no-print">
-  <div>
-    <h1>Day 10 Full Mock: Soils, Natural Vegetation, Minerals & Averages</h1>
-    <p>UPSC Prelims & Group 1 / Group 2 Standard (150 Questions)</p>
-  </div>
-  <div class="timer-box hidden" id="timerBox">Time Left: <span id="timer">150:00</span></div>
+<header>
+  <h1>Day 10 Mock Exam | Group 1 & Group 2 Standard</h1>
+  <div class="timer-box" id="timerDisplay">Time Left: 150:00</div>
 </header>
 
 <div class="container">
-  <div class="card" id="startScreen">
-    <h2>Candidate Registration</h2>
-    <p style="color:var(--muted); margin-top:-6px;">
-      Syllabus: Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India & Aptitude (Averages).
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <h2 style="color:var(--primary); margin-bottom:10px;">Day 10: Soils, Natural Vegetation, Minerals, Energy & Averages</h2>
+    <p style="margin-bottom:14px; color:#4a5568;">
+      <strong>Syllabus Covered:</strong> Indian Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India (Q1–Q125) & Quantitative Aptitude: Averages (Q126–Q150).
     </p>
-    <div class="input-group">
-      <label for="studentName">Student Full Name *</label>
-      <input type="text" id="studentName" placeholder="Enter your full name" required />
-    </div>
-    <div class="input-group">
-      <label for="studentId">Roll Number / Batch ID (Optional)</label>
-      <input type="text" id="studentId" placeholder="e.g., UPSC-B1-042" />
-    </div>
-    <div style="background:#fffbeb; border:1px solid #fde68a; padding:12px 16px; border-radius:8px; font-size:0.88rem; margin-bottom:16px;">
-      <strong>Exam Pattern Instructions:</strong><br>
-      • Total Questions Loaded: <strong id="totalQCount">0</strong><br>
-      • Marking Scheme: <strong>+1.00</strong> for Correct | <strong>-0.33</strong> for Incorrect | <strong>0</strong> for Unattempted<br>
-      • Download your <strong>Answer Key + Explanations PDF</strong> and share your score via <strong>WhatsApp</strong> upon submission.
-    </div>
-    <button class="btn btn-primary" onclick="startExam()">Start Mock Test</button>
+    <ul style="margin-left:20px; margin-bottom:18px; color:#4a5568;">
+      <li><strong>Total Questions:</strong> 150 (Non-Repeating Group 1 & Group 2 Pattern)</li>
+      <li><strong>Marking Scheme:</strong> +1 Mark for Correct Answer | -0.33 Mark for Wrong Answer | 0 for Unattempted</li>
+      <li><strong>Duration:</strong> 150 Minutes</li>
+      <li><strong>On Submission:</strong> Automatically downloads your Answer Key & Response PDF and prepares your WhatsApp score report.</li>
+    </ul>
+    <label for="studentName"><strong>Enter Student Full Name *</strong></label>
+    <input type="text" id="studentName" placeholder="e.g., K. Sai Kiran" required />
+    <label for="studentPhone"><strong>Enter Student Roll No / Mobile (Optional)</strong></label>
+    <input type="text" id="studentPhone" placeholder="e.g., Batch-A / 9876543210" />
+    <button type="button" class="btn btn-primary" onclick="startExam()">Start Exam Now</button>
   </div>
 
-  <div id="quizScreen" class="hidden">
+  <!-- EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="badge" id="qTopic">Topic</span>
-        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;" id="qCounter">Question 1</span>
+      <div class="q-header">
+        <span class="q-badge" id="qSectionBadge">Section A: Geography</span>
+        <span style="font-weight:700;" id="qCounter">Question 1 of 150</span>
       </div>
-      <div class="q-text" id="qText"></div>
+      <div class="q-text" id="questionText"></div>
       <div id="optionsContainer"></div>
 
-      <div class="nav-bar">
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-outline" onclick="prevQ()">← Previous</button>
-          <button class="btn btn-outline" onclick="clearResponse()">Clear</button>
-          <button class="btn btn-primary" onclick="nextQ()">Save & Next →</button>
+      <div class="nav-controls">
+        <div>
+          <button type="button" class="btn btn-outline" onclick="prevQuestion()">&larr; Previous</button>
+          <button type="button" class="btn btn-outline" onclick="clearResponse()">Clear</button>
+          <button type="button" class="btn btn-primary" onclick="nextQuestion()">Save & Next &rarr;</button>
         </div>
-        <button class="btn btn-success" onclick="confirmSubmit()">Submit Exam</button>
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam</button>
       </div>
     </div>
 
     <div class="card">
-      <strong style="font-size:0.9rem;">Question Palette (Green = Answered)</strong>
-      <div class="palette" id="palette"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong>Question Palette (Click any number to jump)</strong>
+        <span style="font-size:0.85rem; color:#4a5568;">Green = Answered | White = Unanswered</span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
     </div>
   </div>
 
+  <!-- RESULT SCREEN -->
   <div id="resultScreen" class="hidden">
-    <div class="card" id="pdfContent">
-      <div style="border-bottom:2px solid var(--primary); padding-bottom:12px; margin-bottom:16px;">
-        <h2 style="margin:0; color:var(--primary);">UPSC / Group 1 & 2 Performance Report</h2>
-        <p style="margin:4px 0 0; font-size:0.9rem;" id="candidateMeta"></p>
+    <div class="card">
+      <h2 style="color:var(--primary);">Exam Submitted Successfully!</h2>
+      <p id="resultStudentInfo" style="margin-top:6px; font-weight:600;"></p>
+
+      <div class="stats-grid">
+        <div class="stat-box" style="background:#f0fff4;">
+          <div class="stat-num" style="color:var(--accent);" id="resCorrect">0</div>
+          <div>Correct Answers</div>
+        </div>
+        <div class="stat-box" style="background:#fff5f5;">
+          <div class="stat-num" style="color:var(--danger);" id="resWrong">0</div>
+          <div>Wrong Answers</div>
+        </div>
+        <div class="stat-box" style="background:#edf2f7;">
+          <div class="stat-num" style="color:#4a5568;" id="resUnattempted">0</div>
+          <div>Unattempted</div>
+        </div>
+        <div class="stat-box" style="background:#ebf8ff;">
+          <div class="stat-num" style="color:var(--secondary);" id="resScore">0.00</div>
+          <div>Net Score (out of 150)</div>
+        </div>
       </div>
 
-      <div class="score-grid">
-        <div class="stat-box"><h3 id="netScore">0</h3><span>Net Score</span></div>
-        <div class="stat-box"><h3 id="correctCount" style="color:var(--success)">0</h3><span>Correct (+1)</span></div>
-        <div class="stat-box"><h3 id="wrongCount" style="color:var(--danger)">0</h3><span>Incorrect (-0.33)</span></div>
-        <div class="stat-box"><h3 id="skipCount" style="color:var(--muted)">0</h3><span>Unattempted</span></div>
-        <div class="stat-box"><h3 id="accuracyPct">0%</h3><span>Accuracy</span></div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+        <a id="whatsappShareBtn" href="#" target="_blank" class="btn btn-whatsapp">Send Score on WhatsApp</a>
+        <button type="button" class="btn btn-primary" onclick="generatePDF()">Download PDF & Key Sheet Again</button>
       </div>
+      <p style="margin-top:10px; font-size:0.9rem; color:#4a5568;">
+        * Your Answer Key PDF has been triggered for download automatically. Please click the green WhatsApp button above to submit your score to your mentor.
+      </p>
+    </div>
 
-      <div class="nav-bar no-print" data-html2canvas-ignore="true" style="margin-bottom:20px; padding:14px; background:#f1f5f9; border-radius:10px;">
-        <button class="btn btn-primary" onclick="downloadPDF()">📄 Download Answer Key PDF</button>
-        <button class="btn btn-outline" onclick="window.print()">🖨️ Print / Save PDF</button>
-        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 Send Score to Sir on WhatsApp</button>
-      </div>
-
-      <h3 style="margin-top:24px;">Detailed Key Sheet & Explanations</h3>
+    <div class="card">
+      <h3 style="margin-bottom:12px; color:var(--primary);">Detailed Answer Key & Response Sheet</h3>
       <div id="reviewContainer"></div>
     </div>
   </div>
 </div>
 
 <script>
-  const questions = [
-    {
-      topic: "Indian Soils",
-      q: "Consider the following statements regarding Alluvial Soils in India:\n1. Khadar represents older alluvium deposited away from floodplains and contains calcareous concretions known as Kankar.\n2. Bhangar is newer alluvium enriched annually by floods and is more fertile than Khadar.\n3. Alluvial soils are generally rich in potash but deficient in phosphorus and nitrogen.\n\nWhich of the statements given above is/are correct?",
-      options: ["1 and 2 only", "3 only", "2 and 3 only", "1, 2 and 3"],
-      ans: 1,
-      exp: "Statements 1 and 2 are interchanged: Bhangar is older alluvium containing Kankar nodules, while Khadar is newer, finer floodplain alluvium. Statement 3 is correct."
-    },
-    {
-      topic: "Indian Soils",
-    {
-      topic: "Mineral Belts",
-      q: "Which of the following is NOT a ferrous mineral?",
-      options: ["Iron ore", "Manganese", "Chromite", "Bauxite"],
-      ans: 3,
-      exp: "Bauxite is an ore of aluminium, which is a non-ferrous metal. Iron ore, manganese, and chromite are ferrous minerals."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "The 'Singhbhum Copper Belt' is located in which state?",
-      options: ["Odisha", "Jharkhand", "West Bengal", "Chhattisgarh"],
-      ans: 1,
-      exp: "Mosabani, Rakha, and Surda mines lie along the Singhbhum Copper Belt in East Singhbhum district, Jharkhand."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Which of the following mineral belts is characterized by offshore petroleum and natural gas deposits along with coastal placer minerals?",
-      options: ["North-Eastern Peninsular Belt", "Central Belt", "Continental Shelf / Offshore Marine Belt", "Himalayan Belt"],
-      ans: 2,
-      exp: "India's Continental Shelf (Mumbai High, Cambay, KG Basin, Cauvery Basin) holds rich hydrocarbon reserves and marine mineral resources."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Makrana in Rajasthan is globally renowned for which metamorphic rock?",
-      options: ["Slate", "White Marble", "Quartzite", "Gneiss"],
-      ans: 1,
-      exp: "Makrana marble (used in the Taj Mahal and Victoria Memorial) is a GI-tagged white marble from Nagaur district, Rajasthan."
-    },
-    {
-      topic: "Mineral Belts",
-      q: "Consider the following statements regarding Dolomite in India:\n1. Dolomite is a carbonate mineral composed of calcium magnesium carbonate and is widely used as a flux in iron and steel plants.\n2. Chhattisgarh and Andhra Pradesh are among the leading producers of dolomite in India.\n\nWhich of the statements given above is/are correct?",
-      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
-      ans: 2,
-      exp: "Both statements are correct."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following statements regarding Coal resources in India:\n1. Gondwana coal accounts for nearly 98% of India's total coal reserves and is mainly bituminous in grade.\n2. Tertiary coal fields are mainly found in Assam, Meghalaya, Arunachal Pradesh, and Nagaland, and are characterized by low sulphur content.\n3. Jharia in Jharkhand is the largest coalfield in India and the primary source of prime coking coal.\n\nWhich of the statements given above is/are correct?",
-      options: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
-      ans: 1,
-      exp: "Statements 1 and 3 are correct. Statement 2 is incorrect because Tertiary coal in Northeast India has a HIGH sulphur content."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Match List-I (Petroleum / Natural Gas Field) with List-II (State / Offshore Basin):\n\nList-I\nA. Ankleshwar and Kalol\nB. Naharkatiya and Moran\nC. Ravva Field\nD. Mangala and Bhagyam\n\nList-II\n1. Krishna-Godavari Offshore Basin\n2. Barmer Basin, Rajasthan\n3. Gujarat\n4. Assam\n\nCode:",
-      options: ["A-3, B-4, C-1, D-2", "A-4, B-3, C-1, D-2", "A-3, B-4, C-2, D-1", "A-2, B-4, C-1, D-3"],
-      ans: 0,
-      exp: "Ankleshwar & Kalol (Gujarat), Naharkatiya & Moran (Assam), Ravva (KG Offshore Basin), Mangala & Bhagyam (Barmer, Rajasthan)."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following Nuclear Power Plants in India and their respective states:\n1. Kaiga : Karnataka\n2. Kakrapar : Maharashtra\n3. Kudankulam : Tamil Nadu\n4. Narora : Uttar Pradesh\n\nWhich of the pairs given above are correctly matched?",
-      options: ["1, 2 and 3 only", "1, 3 and 4 only", "2, 3 and 4 only", "1, 2, 3 and 4"],
-      ans: 1,
-      exp: "Kakrapar Atomic Power Station is located in Gujarat, not Maharashtra."
-    },
-    {
-      topic: "Energy Resources",
-      q: "With reference to Non-Conventional Energy Resources in India, consider the following statements:\n1. Monazite sands along the Kerala coast are a major source of Thorium-232.\n2. Manikaran in Himachal Pradesh and Puga Valley in Ladakh are prominent sites for Geothermal energy.\n3. The Gulf of Khambhat and Gulf of Kachchh possess the highest tidal energy potential in India.\n\nWhich of the statements given above are correct?",
-      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
-      ans: 3,
-      exp: "All three statements are correct."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following statements regarding Strategic Petroleum Reserves (SPR) in India:\n1. India's Phase-I underground rock cavern Strategic Petroleum Reserves are located at Visakhapatnam, Mangaluru, and Padur.\n2. They are managed by Indian Strategic Petroleum Reserves Limited (ISPRL), a special purpose vehicle under the Ministry of Petroleum and Natural Gas.\n\nWhich of the statements given above is/are correct?",
-      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
-      ans: 2,
-      exp: "Both statements are correct. Phase-I SPRs are at Visakhapatnam, Mangaluru, and Padur."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Arrange the four types of coal in increasing order of their carbon content and calorific value:",
-      options: [
-        "Peat -> Lignite -> Bituminous -> Anthracite",
-        "Lignite -> Peat -> Bituminous -> Anthracite",
-        "Peat -> Bituminous -> Lignite -> Anthracite",
-        "Anthracite -> Bituminous -> Lignite -> Peat"
-      ],
-      ans: 0,
-      exp: "Peat (<40% carbon) -> Lignite (brown coal, 40-55%) -> Bituminous (60-80%) -> Anthracite (hard coal, >85-90% carbon)."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Match List-I (Major Coalfield) with List-II (River Valley):\n\nList-I\nA. Raniganj and Jharia\nB. Talcher and Ib Valley\nC. Korba and Bisrampur\nD. Singareni\n\nList-II\n1. Damodar Valley\n2. Mahanadi Valley\n3. Son / Hasdeo Valley\n4. Godavari Valley\n\nCode:",
-      options: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-2, C-3, D-1"],
-      ans: 0,
-      exp: "India's Gondwana coalfields follow major river valleys: Damodar (Raniganj, Jharia, Bokaro), Mahanadi (Talcher, Ib), Son/Hasdeo (Korba, Singrauli), and Godavari (Singareni)."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following statements regarding Lignite in India:\n1. Neyveli in Cuddalore district of Tamil Nadu is the largest lignite deposit in India.\n2. Lignite is used primarily for thermal power generation at pithead power stations.\n3. Apart from Tamil Nadu, significant lignite reserves are found in Gujarat (Panandhro) and Rajasthan (Palana).\n\nWhich of the statements given above are correct?",
-      options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
-      ans: 3,
-      exp: "All three statements are correct."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Which of the following is the oldest oil-producing field in India, where commercial oil production began in 1889?",
-      options: ["Ankleshwar", "Digboi", "Mumbai High", "Moran-Hugrijan"],
-      ans: 1,
-      exp: "Digboi in Tinsukia district of Assam is Asia's oldest continuously operating oil refinery and oilfield."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following statements regarding Coal Bed Methane (CBM):\n1. CBM is an unconventional form of natural gas extracted from coal seams, consisting predominantly of methane.\n2. The Damodar Koel valley and Son valley coalfields hold major CBM blocks in India.\n\nWhich of the statements given above is/are correct?",
-      options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
-      ans: 2,
-      exp: "Both statements are correct. Raniganj, Jharia, Bokaro, and Sohagpur are prime CBM blocks in India."
-    },
-    {
-      topic: "Energy Resources",
-      q: "What is 'Gas Hydrate' (often called 'Fire Ice'), recently explored by India in the Krishna-Godavari and Mahanadi offshore basins?",
-      options: [
-        "Liquid petroleum mixed with heavy crude",
-        "Crystalline ice-like solid formed of water molecules trapping methane gas under high pressure and low temperature",
-        "Compressed hydrogen stored in underground salt caverns",
-        "Synthetic gas produced by underground coal gasification"
-      ],
-      ans: 1,
-      exp: "Gas hydrates are ice-like crystalline structures of water and natural gas (methane) found in deep-sea continental margin sediments."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Consider the following pairs of Uranium mines/deposits and their States:\n1. Jaduguda : Jharkhand\n2. Turamdih : Jharkhand\n3. Domiasiat : Meghalaya\n4. Lambapur-Peddagattu : Telangana\n\nHow many of the above pairs are correctly matched?",
-      options: ["Only two", "Only three", "All four", "None"],
-      ans: 2,
-      exp: "All four are well-known uranium deposits/mines in India."
-    },
-    {
-      topic: "Energy Resources",
-      q: "In India's three-stage nuclear power programme formulated by Dr. Homi J. Bhabha, the third stage is specifically designed to utilize:",
-      options: ["Imported enriched Uranium-235", "Domestic Thorium-232 converted into fissile Uranium-233", "Heavy water moderated natural uranium reactors", "Fast breeder reactors running solely on Plutonium-239"],
-      ans: 1,
-      exp: "Stage 1: Pressurized Heavy Water Reactors (Natural U); Stage 2: Fast Breeder Reactors (Pu-239); Stage 3: Advanced Thorium-based reactors (Th-232 -> U-233)."
-    },
-    {
-      topic: "Energy Resources",
-      q: "Which of the following states has the highest installed Wind Power capacity in India?",
-      options: ["Maharashtra", "Gujarat and Tamil Nadu", "Rajasthan", "Madhya Pradesh"],
-      ans: 1,
+const MENTOR_WHATSAPP = "917993550450";
+
+const rawQuestions = [
+  // 1-35: INDIAN SOILS (Group 1 & 2 Statement/Match Format)
+  { q: "Consider the following statements regarding Alluvial Soils in India:\n1. Khadar represents older alluvium found away from floodplains and contains calcareous kankar nodules.\n2. Bhangar represents new alluvium deposited annually by floods and is more fertile.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 3 },
+  { q: "Which of the following statements about Black Cotton Soil (Regur) is NOT correct?", o: ["It is derived from the weathering of Deccan Trap basaltic lava.", "It is rich in lime, iron, magnesia, and alumina.", "It is rich in phosphorus, nitrogen, and organic matter.", "It develops deep cracks during dry seasons, aiding self-aeration."], a: 2 },
