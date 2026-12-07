@@ -3,141 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Day 10 Full Mock: Soils, Natural Vegetation, Minerals & Averages</title>
+  <title>Day 10 Mock Exam | Soils, Vegetation, Minerals, Energy & Averages</title>
   <script src="https://cloudflare.com"></script>
   <style>
-    :root {
-      --primary: #1a365d;
-      --secondary: #2b6cb0;
-      --accent: #38a169;
-      --danger: #e53e3e;
-      --bg: #f7fafc;
-      --card: #ffffff;
-      --text: #2d3748;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header {
-      background: var(--primary); color: #fff; padding: 14px 20px;
-      position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    }
-    header h1 { font-size: 1.05rem; font-weight: 700; }
-    .sub-header { font-size: 0.82rem; color: #cbd5e0; }
-    .timer-box {
-      background: #fff; color: var(--primary); padding: 6px 14px;
-      border-radius: 6px; font-weight: 700; font-size: 0.95rem;
-    }
-    .container { max-width: 960px; margin: 20px auto; padding: 0 15px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 22px; margin-bottom: 20px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-    .info-box {
-      background: #fefcbf; border: 1px solid #f6e05e; border-radius: 8px;
-      padding: 14px 18px; margin: 14px 0 18px; font-size: 0.92rem;
-    }
-    .info-box ul { margin-left: 18px; margin-top: 6px; }
-    .btn {
-      display: inline-block; padding: 12px 22px; border: none; border-radius: 6px;
-      font-size: 1rem; font-weight: 600; cursor: pointer; text-align: center;
-      text-decoration: none; transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #2c5282; }
-    .btn-success { background: var(--accent); color: #fff; }
-    .btn-success:hover { background: #2f855a; }
-    .btn-whatsapp { background: #25D366; color: #fff; }
-    .btn-whatsapp:hover { background: #1ebe57; }
-    .btn-outline { background: #edf2f7; color: var(--text); border: 1px solid #cbd5e0; }
-    input[type="text"] {
-      width: 100%; padding: 12px; margin: 8px 0 16px; border: 1px solid #cbd5e0;
-      border-radius: 6px; font-size: 1rem;
-    }
-    .q-header {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
-      flex-wrap: wrap; gap: 8px;
-    }
-    .q-badge {
-      background: #ebf8ff; color: var(--secondary); padding: 4px 10px;
-      border-radius: 20px; font-size: 0.85rem; font-weight: 600;
-    }
-    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; white-space: pre-line; }
-    .option-label {
-      display: block; padding: 12px 15px; margin-bottom: 10px;
-      border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
-      transition: 0.15s; background: #fff;
-    }
-    .option-label:hover { background: #edf2f7; }
-    .option-label input { margin-right: 10px; transform: scale(1.15); }
-    .option-label.selected { border-color: var(--secondary); background: #ebf8ff; font-weight: 600; }
-    .nav-controls {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 20px;
-    }
-    .palette-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
-      gap: 6px; max-height: 260px; overflow-y: auto; margin-top: 12px;
-    }
-    .p-btn {
-      padding: 6px 0; border: 1px solid #cbd5e0; border-radius: 4px;
-      background: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    }
-    .p-btn.answered { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .p-btn.current { outline: 2px solid var(--primary); }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px; margin: 18px 0;
-    }
-    .stat-box {
-      padding: 15px; border-radius: 8px; text-align: center; border: 1px solid var(--border);
-    }
-    .stat-num { font-size: 1.6rem; font-weight: 700; }
-    .hidden { display: none !important; }
-    .review-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
-    .ans-correct { color: var(--accent); font-weight: 700; }
-    .ans-wrong { color: var(--danger); font-weight: 700; }
+    :root { --primary:#1a365d; --secondary:#2b6cb0; --accent:#38a169; --danger:#e53e3e; --bg:#f7fafc; --card:#fff; --text:#2d3748; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:var(--primary); color:#fff; padding:14px 20px; position:sticky; top:0; z-index:1000; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+    header h1 { font-size:1.05rem; font-weight:700; }
+    .timer-box { background:#fff; color:var(--primary); padding:6px 14px; border-radius:6px; font-weight:700; font-size:0.95rem; }
+    .container { max-width:960px; margin:20px auto; padding:0 15px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+    .info-box { background:#fefcbf; border:1px solid #f6e05e; border-radius:8px; padding:14px 18px; margin:14px 0 18px; font-size:0.92rem; }
+    .info-box ul { margin-left:18px; margin-top:6px; }
+    .btn { display:inline-block; padding:12px 22px; border:none; border-radius:6px; font-size:1rem; font-weight:600; cursor:pointer; text-align:center; text-decoration:none; }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-success { background:var(--accent); color:#fff; }
+    .btn-whatsapp { background:#25D366; color:#fff; }
+    .btn-outline { background:#edf2f7; color:var(--text); border:1px solid #cbd5e0; }
+    input[type="text"] { width:100%; padding:12px; margin:8px 0 16px; border:1px solid #cbd5e0; border-radius:6px; font-size:1rem; }
+    .q-header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+    .q-badge { background:#ebf8ff; color:var(--secondary); padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:600; }
+    .q-text { font-size:1.05rem; font-weight:600; margin-bottom:16px; white-space:pre-line; }
+    .option-label { display:block; padding:12px 15px; margin-bottom:10px; border:1px solid var(--border); border-radius:8px; cursor:pointer; background:#fff; }
+    .option-label:hover { background:#edf2f7; }
+    .option-label input { margin-right:10px; transform:scale(1.15); }
+    .option-label.selected { border-color:var(--secondary); background:#ebf8ff; font-weight:600; }
+    .nav-controls { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .palette-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:6px; max-height:260px; overflow-y:auto; margin-top:12px; }
+    .p-btn { padding:6px 0; border:1px solid #cbd5e0; border-radius:4px; background:#fff; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .p-btn.answered { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .p-btn.current { outline:2px solid var(--primary); }
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:18px 0; }
+    .stat-box { padding:15px; border-radius:8px; text-align:center; border:1px solid var(--border); }
+    .stat-num { font-size:1.6rem; font-weight:700; }
+    .hidden { display:none !important; }
+    .review-item { border-bottom:1px solid var(--border); padding:14px 0; }
+    .ans-correct { color:var(--accent); font-weight:700; }
+    .ans-wrong { color:var(--danger); font-weight:700; }
   </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>Day 10 Full Mock: Soils, Natural Vegetation, Minerals & Averages</h1>
-    <div class="sub-header">UPSC Prelims & Group 1 / Group 2 Standard (150 Questions)</div>
-  </div>
+  <h1>Day 10 Mock Exam | Group 1 & Group 2 Standard</h1>
   <div class="timer-box" id="timerDisplay">Time Left: 150:00</div>
 </header>
 
 <div class="container">
-  <!-- START SCREEN -->
   <div id="startScreen" class="card">
-    <h2 style="color:var(--primary); margin-bottom:8px;">Candidate Registration</h2>
-    <p style="margin-bottom:14px; color:#4a5568;">
-      Syllabus: Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India & Aptitude (Averages).
-    </p>
-
-    <label for="studentName"><strong>Student Full Name *</strong></label>
-    <input type="text" id="studentName" placeholder="Enter your full name" required />
-
-    <label for="studentPhone"><strong>Roll Number / Batch ID (Optional)</strong></label>
-    <input type="text" id="studentPhone" placeholder="e.g., UPSC-B1-042" />
-
+    <h2 style="color:var(--primary); margin-bottom:8px;">Day 10: Soils, Natural Vegetation, Minerals, Energy & Averages</h2>
+    <p style="color:#4a5568;">Syllabus: Indian Soil Types, Forest Classification, Major Mineral Belts, Energy Resources in India (Q1–Q125) & Aptitude: Averages (Q126–Q150).</p>
     <div class="info-box">
-      <strong>Exam Pattern Instructions:</strong>
+      <strong>Exam Instructions:</strong>
       <ul>
-        <li><strong>Total Questions Loaded: <span id="loadedCount">0</span></strong></li>
-        <li><strong>Marking Scheme:</strong> +1.00 for Correct | -0.33 for Incorrect | 0 for Unattempted</li>
-        <li>Download your <strong>Answer Key PDF</strong> and share your score via <strong>WhatsApp</strong> upon submission.</li>
+        <li><strong>Questions Ready: <span id="loadedCount">0</span> / 150</strong></li>
+        <li><strong>Marking Scheme:</strong> +1.00 Correct | -0.33 Wrong | 0 Unattempted | Duration: 150 Mins</li>
+        <li>Auto-downloads your <strong>PDF Key Sheet</strong> and prepares your <strong>WhatsApp Score Report</strong> on submission.</li>
       </ul>
     </div>
-
-    <button type="button" class="btn btn-primary" onclick="startExam()">Start Mock Test</button>
+    <label for="studentName"><strong>Enter Student Full Name *</strong></label>
+    <input type="text" id="studentName" placeholder="Enter your full name" required />
+    <label for="studentPhone"><strong>Enter Roll No / Mobile (Optional)</strong></label>
+    <input type="text" id="studentPhone" placeholder="e.g., Batch-A / 9876543210" />
+    <button type="button" class="btn btn-primary" onclick="startExam()">Start Exam Now</button>
   </div>
 
-  <!-- EXAM SCREEN -->
   <div id="examScreen" class="hidden">
     <div class="card">
       <div class="q-header">
@@ -146,7 +77,6 @@
       </div>
       <div class="q-text" id="questionText"></div>
       <div id="optionsContainer"></div>
-
       <div class="nav-controls">
         <div>
           <button type="button" class="btn btn-outline" onclick="prevQuestion()">&larr; Previous</button>
@@ -156,50 +86,30 @@
         <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam</button>
       </div>
     </div>
-
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <strong>Question Palette (Tap any number to jump)</strong>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <strong>Question Palette (Tap number to jump)</strong>
         <span style="font-size:0.85rem; color:#4a5568;">Green = Answered | White = Unanswered</span>
       </div>
       <div class="palette-grid" id="paletteGrid"></div>
     </div>
   </div>
 
-  <!-- RESULT SCREEN -->
   <div id="resultScreen" class="hidden">
     <div class="card">
       <h2 style="color:var(--primary);">Exam Submitted Successfully!</h2>
       <p id="resultStudentInfo" style="margin-top:6px; font-weight:600;"></p>
-
       <div class="stats-grid">
-        <div class="stat-box" style="background:#f0fff4;">
-          <div class="stat-num" style="color:var(--accent);" id="resCorrect">0</div>
-          <div>Correct Answers</div>
-        </div>
-        <div class="stat-box" style="background:#fff5f5;">
-          <div class="stat-num" style="color:var(--danger);" id="resWrong">0</div>
-          <div>Wrong Answers</div>
-        </div>
-        <div class="stat-box" style="background:#edf2f7;">
-          <div class="stat-num" style="color:#4a5568;" id="resUnattempted">0</div>
-          <div>Unattempted</div>
-        </div>
-        <div class="stat-box" style="background:#ebf8ff;">
-          <div class="stat-num" style="color:var(--secondary);" id="resScore">0.00</div>
-          <div>Net Score (out of 150)</div>
-        </div>
+        <div class="stat-box" style="background:#f0fff4;"><div class="stat-num" style="color:var(--accent);" id="resCorrect">0</div><div>Correct</div></div>
+        <div class="stat-box" style="background:#fff5f5;"><div class="stat-num" style="color:var(--danger);" id="resWrong">0</div><div>Wrong</div></div>
+        <div class="stat-box" style="background:#edf2f7;"><div class="stat-num" style="color:#4a5568;" id="resUnattempted">0</div><div>Unattempted</div></div>
+        <div class="stat-box" style="background:#ebf8ff;"><div class="stat-num" style="color:var(--secondary);" id="resScore">0.00</div><div>Net Score (/150)</div></div>
       </div>
-
       <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
         <a id="whatsappShareBtn" href="#" target="_blank" class="btn btn-whatsapp">Send Score on WhatsApp</a>
-        <button type="button" class="btn btn-primary" onclick="generatePDF()">Download PDF & Key Sheet Again</button>
+        <button type="button" class="btn btn-primary" onclick="generatePDF()">Download PDF Key Sheet Again</button>
       </div>
-      <p style="margin-top:10px; font-size:0.9rem; color:#4a5568;">
-        * Your Answer Key PDF has been triggered for download automatically. Tap the green WhatsApp button above to send your score to your mentor.
-      </p>
     </div>
-
     <div class="card">
       <h3 style="margin-bottom:12px; color:var(--primary);">Detailed Answer Key & Response Sheet</h3>
       <div id="reviewContainer"></div>
@@ -212,3 +122,7 @@ const MENTOR_WHATSAPP = "917993550450";
 
 const rawQuestions = [
   { q: "Consider the following statements regarding Alluvial Soils in India:\n1. Khadar represents older alluvium found away from floodplains and contains calcareous kankar nodules.\n2. Bhangar represents new alluvium deposited annually by floods and is more fertile.\nWhich of the statements given above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 3 },
+  { q: "Which of the following statements about Black Cotton Soil (Regur) is NOT correct?", o: ["It is derived from the weathering of Deccan Trap basaltic lava.", "It is rich in lime, iron, magnesia, and alumina.", "It is rich in phosphorus, nitrogen, and organic matter.", "It develops deep cracks during dry seasons, aiding self-aeration."], a: 2 },
+  { q: "Match List-I (Soil Type) with List-II (Characteristic/Crop):\n1. Laterite Soil — A. Cashew nuts and tapioca\n2. Red Soil — B. Develops due to crystalline igneous rocks\n3. Peaty Soil — C. Heavy rainfall and high humidity areas like Kuttanad\n4. Arid Soil — D. High phosphate and calcium carbonate (kankar) layer\nSelect the correct code:", o: ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-A, 2-C, 3-B, 4-D", "1-D, 2-B, 3-C, 4-A"], a: 0 },
+  { q: "The red colour of Red and Yellow soils in Peninsular India is primarily due to:", o: ["High concentration of titanium oxide", "Wide diffusion of iron in crystalline and metamorphic rocks", "Accumulation of humus in semi-arid climates", "Leaching of silica under tropical monsoon rains"], a: 1 },
+  { q: "Consider the following statements about Laterite Soils:\n1. They are formed under conditions of high temperature and heavy rainfall with alternate wet and dry periods.\n2. Intense leaching washes away lime and silica, leaving behind iron oxide and aluminium compounds.\nWhich of the above is/are correct?", o: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], a: 2 },
