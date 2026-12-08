@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 12 - UPSC / Group 1 & 2 Online Mock Exam (150 Questions)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #2563eb;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --danger: #b91c1c;
+    --warning: #b45309;
+    --whatsapp: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  header h1 { font-size: 1.15rem; font-weight: 700; }
+  .header-stats { display: flex; gap: 14px; align-items: center; font-size: 0.9rem; font-weight: 600; }
+  .timer-badge { background: #dc2626; padding: 5px 12px; border-radius: 20px; font-variant-numeric: tabular-nums; }
+  .progress-badge { background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px; }
+  .container { max-width: 960px; margin: 20px auto; padding: 0 15px 60px; }
+  .card { background: var(--card); border-radius: 10px; padding: 20px; margin-bottom: 18px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .student-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
+  .form-group input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border: none; border-radius: 7px; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.99); }
+  .btn-primary { background: var(--primary-light); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .nav-palette {
+    display: flex; flex-wrap: wrap; gap: 5px; max-height: 150px; overflow-y: auto;
+    padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); margin-top: 12px;
+  }
+  .palette-btn {
+    width: 32px; height: 30px; border: 1px solid var(--border); border-radius: 4px;
+    background: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: var(--text);
+  }
+  .palette-btn.answered { background: var(--primary-light); color: #fff; border-color: var(--primary-light); }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .q-num { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+  .clear-opt { font-size: 0.8rem; color: var(--muted); background: none; border: none; cursor: pointer; text-decoration: underline; }
+  .q-text { font-size: 1.02rem; font-weight: 600; margin-bottom: 14px; }
+  .options-list { display: flex; flex-direction: column; gap: 9px; }
+  .option-label {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 7px; cursor: pointer; transition: background 0.15s;
+  }
+  .option-label:hover { background: #f8fafc; }
+  .option-label input { margin-top: 4px; accent-color: var(--primary-light); }
+  .option-label.correct-ans { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .option-label.wrong-ans { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat-box { padding: 14px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+  .stat-box h3 { font-size: 1.5rem; margin-bottom: 4px; }
+  .stat-box p { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+  .action-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .hidden { display: none !important; }
+
+  /* Clean Print / Save-as-PDF Styles */
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    header, #startSection, #paletteCard, #submitCard, .action-bar, .clear-opt { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .card { border: none; box-shadow: none; padding: 8px 0; margin-bottom: 10px; page-break-inside: avoid; }
+    #resultSection { border: 2px solid #000; padding: 14px; margin-bottom: 18px; border-radius: 6px; }
+    .option-label { border: 1px solid #ccc; padding: 6px 10px; }
+    .print-header { display: block !important; text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 16px; }
+  }
+  .print-header { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Day 12 Mock Test — UPSC / Group 1 &amp; 2 (150 Qs)</h1>
+  <div class="header-stats">
+    <span class="progress-badge" id="answeredCount">Answered: 0 / 150</span>
+    <span class="timer-badge" id="timerDisplay">02:30:00</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="print-header">
+    <h2>DAY 12 MOCK EXAM — ANSWER &amp; RESPONSE SHEET</h2>
+    <p id="printMeta"></p>
+  </div>
+
+  <!-- Student Details Section -->
+  <div class="card" id="startSection">
+    <h2 style="margin-bottom: 8px; color: var(--primary);">Candidate Details</h2>
+    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px;">
+      Total Questions: <strong>150 (Non-Repeated)</strong> | Duration: <strong>150 Minutes</strong> | Enter your details below to begin.
+    </p>
+    <div class="student-form">
+      <div class="form-group">
+        <label for="studentName">Full Name *</label>
+        <input type="text" id="studentName" placeholder="Enter student name" required>
+      </div>
+      <div class="form-group">
+        <label for="studentRoll">Roll Number / Batch ID</label>
+        <input type="text" id="studentRoll" placeholder="e.g., G1-104">
+      </div>
+      <div class="form-group">
+        <label for="teacherWa">Teacher WhatsApp Number (with Country Code)</label>
+        <input type="text" id="teacherWa" value="91" placeholder="e.g., 919876543210">
+      </div>
+    </div>
+    <div style="margin-top: 16px;">
+      <button class="btn btn-primary" onclick="startExam()">Start Day 12 Exam</button>
+    </div>
+  </div>
+
+  <!-- Result Summary Card (Shown After Submission) -->
+  <div class="card hidden" id="resultSection">
+    <h2 style="color: var(--primary); margin-bottom: 6px;">Day 12 Exam Scorecard</h2>
+    <p id="candidateSummary" style="font-size: 0.92rem; color: var(--muted);"></p>
+    <div class="result-grid">
+      <div class="stat-box" style="background:#eff6ff;">
+        <h3 style="color:#1d4ed8;" id="resScore">0 / 150</h3>
+        <p>TOTAL SCORE</p>
+      </div>
+      <div class="stat-box" style="background:#f0fdf4;">
+        <h3 style="color:#15803d;" id="resCorrect">0</h3>
+        <p>CORRECT</p>
+      </div>
+      <div class="stat-box" style="background:#fef2f2;">
+        <h3 style="color:#b91c1c;" id="resWrong">0</h3>
+        <p>WRONG</p>
+      </div>
+      <div class="stat-box" style="background:#fffbeb;">
+        <h3 style="color:#b45309;" id="resUnanswered">0</h3>
+        <p>UNANSWERED</p>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn btn-whatsapp" onclick="shareWhatsApp()">Send Result to Teacher on WhatsApp</button>
+      <button class="btn btn-primary" onclick="downloadPDF()">Download Answer Key &amp; Response PDF</button>
+    </div>
+  </div>
+
+  <!-- Question Navigation Palette -->
+  <div class="card hidden" id="paletteCard">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:0.92rem;">Question Navigator (Click to jump)</strong>
+      <span style="font-size:0.82rem; color:var(--muted);">Blue = Answered | White = Unanswered</span>
+    </div>
+    <div class="nav-palette" id="navPalette"></div>
+  </div>
+
+  <!-- Questions Container -->
+  <div id="questionsContainer" class="hidden"></div>
+
+  <!-- Submit Card -->
+  <div class="card hidden" id="submitCard" style="text-align:center;">
+    <p style="margin-bottom:12px; font-weight:600;">Review your answers before final submission.</p>
+    <button class="btn btn-success" style="font-size:1.05rem; padding:13px 28px;" onclick="submitExam()">Submit Exam &amp; View Answer Key</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"q": "Which Article of the Indian Constitution deals with the Amendment of the Constitution?", "opts": ["Article 352", "Article 360", "Article 368", "Article 370"], "ans": 2}, {"q": "Who was the Chairman of the Drafting Committee of the Indian Constituent Assembly?", "opts": ["Dr. Rajendra Prasad", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Vallabhbhai Patel"], "ans": 1}, {"q": "The concept of 'Fundamental Duties' in the Indian Constitution was borrowed from which country?", "opts": ["USA", "USSR (Russia)", "United Kingdom", "Ireland"], "ans": 1}, {"q": "Which Schedule of the Indian Constitution contains provisions regarding Anti-Defection Law?", "opts": ["Eighth Schedule", "Ninth Schedule", "Tenth Schedule", "Eleventh Schedule"], "ans": 2}, {"q": "What is the minimum age required to become a member of the Rajya Sabha?", "opts": ["21 years", "25 years", "30 years", "35 years"], "ans": 2}, {"q": "Who appoints the Chief Election Commissioner of India?", "opts": ["Prime Minister", "Chief Justice of India", "President of India", "Speaker of Lok Sabha"], "ans": 2}, {"q": "Which Constitutional Amendment Act lowered the voting age from 21 years to 18 years?", "opts": ["42nd Amendment", "44th Amendment", "61st Amendment", "73rd Amendment"], "ans": 2}, {"q": "Under which Article can the President of India proclaim a Financial Emergency?", "opts": ["Article 352", "Article 356", "Article 360", "Article 365"], "ans": 2}, {"q": "The Panchayati Raj system was constitutionalized through which Amendment Act?", "opts": ["71st Amendment", "72nd Amendment", "73rd Amendment", "74th Amendment"], "ans": 2}, {"q": "Who is the ex-officio Chairman of the Rajya Sabha?", "opts": ["President", "Vice-President", "Prime Minister", "Leader of the House"], "ans": 1}, {"q": "Which writ is issued by a higher court to a lower court to prevent it from exceeding its jurisdiction?", "opts": ["Habeas Corpus", "Mandamus", "Prohibition", "Quo-Warranto"], "ans": 2}, {"q": "The Directive Principles of State Policy are enumerated in which Part of the Indian Constitution?", "opts": ["Part II", "Part III", "Part IV", "Part IV-A"], "ans": 2}, {"q": "How many languages are currently recognized in the Eighth Schedule of the Indian Constitution?", "opts": ["18", "20", "22", "24"], "ans": 2}, {"q": "Who administers the oath of office to the Governor of a State?", "opts": ["President of India", "Chief Justice of the High Court", "Chief Minister", "Speaker of Legislative Assembly"], "ans": 1}, {"q": "Which committee recommended the inclusion of Fundamental Duties in the Indian Constitution?", "opts": ["Sarkaria Commission", "Swaran Singh Committee", "Balwant Rai Mehta Committee", "Punchhi Commission"], "ans": 1}, {"q": "A Money Bill can be introduced only in which House of Parliament?", "opts": ["Lok Sabha", "Rajya Sabha", "Either House", "Joint Sitting"], "ans": 0}, {"q": "What is the maximum gap permissible between two sessions of Parliament?", "opts": ["3 months", "4 months", "6 months", "9 months"], "ans": 2}, {"q": "Which Article guarantees Right to Constitutional Remedies?", "opts": ["Article 14", "Article 19", "Article 21", "Article 32"], "ans": 3}, {"q": "Who was the first woman Governor of an Indian State?", "opts": ["Sucheta Kripalani", "Sarojini Naidu", "Vijayalakshmi Pandit", "Indira Gandhi"], "ans": 1}, {"q": "The Finance Commission of India is constituted by the President every how many years?", "opts": ["3 years", "4 years", "5 years", "6 years"], "ans": 2}, {"q": "Which Article of the Constitution abolishes 'Untouchability'?", "opts": ["Article 15", "Article 16", "Article 17", "Article 18"], "ans": 2}, {"q": "The Joint Sitting of both Houses of Parliament is presided over by whom?", "opts": ["President", "Vice-President", "Speaker of Lok Sabha", "Prime Minister"], "ans": 2}, {"q": "Which state was the first to implement the Panchayati Raj system in India in 1959?", "opts": ["Tamil Nadu", "Rajasthan", "Andhra Pradesh", "Gujarat"], "ans": 1}, {"q": "Who is known as the Guardian of the Public Purse in India?", "opts": ["Finance Minister", "Reserve Bank Governor", "Comptroller and Auditor General", "Prime Minister"], "ans": 2}, {"q": "Which Part of the Constitution deals with Emergency Provisions?", "opts": ["Part XV", "Part XVII", "Part XVIII", "Part XX"], "ans": 2}, {"q": "Where did Gautama Buddha deliver his first sermon (Dharmachakrapravartana)?", "opts": ["Bodh Gaya", "Sarnath", "Kushinagar", "Lumbini"], "ans": 1}, {"q": "Who was the founder of the Mauryan Empire?", "opts": ["Ashoka", "Bindusara", "Chandragupta Maurya", "Brihadratha"], "ans": 2}, {"q": "The famous Rock-cut Kailasa Temple at Ellora was built by which Rashtrakuta ruler?", "opts": ["Dantidurga", "Krishna I", "Amoghavarsha", "Govinda III"], "ans": 1}, {"q": "Who wrote the ancient Sanskrit play 'Mudrarakshasa'?", "opts": ["Kalidasa", "Vishakhadatta", "Bhasa", "Banabhatta"], "ans": 1}, {"q": "The Battle of Plassey was fought in which year?", "opts": ["1757", "1761", "1764", "1773"], "ans": 0}, {"q": "Who founded the 'Brahmo Samaj' in 1828?", "opts": ["Swami Vivekananda", "Dayananda Saraswati", "Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar"], "ans": 2}, {"q": "During whose Viceroyalty was the Vernacular Press Act of 1878 passed?", "opts": ["Lord Ripon", "Lord Lytton", "Lord Curzon", "Lord Dufferin"], "ans": 1}, {"q": "Who gave the slogan 'Swaraj is my birthright and I shall have it'?", "opts": ["Lala Lajpat Rai", "Bipin Chandra Pal", "Bal Gangadhar Tilak", "Gopal Krishna Gokhale"], "ans": 2}, {"q": "The Partition of Bengal in 1905 was carried out by which British Viceroy?", "opts": ["Lord Curzon", "Lord Minto", "Lord Hardinge", "Lord Chelmsford"], "ans": 0}, {"q": "In which session of the Indian National Congress was 'Purna Swaraj' declared as the goal?", "opts": ["Calcutta 1928", "Lahore 1929", "Karachi 1931", "Lucknow 1916"], "ans": 1}, {"q": "Who founded the 'Servants of India Society' in 1905?", "opts": ["Dadabhai Naoroji", "Gopal Krishna Gokhale", "M.G. Ranade", "Annie Besant"], "ans": 1}, {"q": "The Dandi March started on which date in 1930?", "opts": ["January 26", "March 12", "April 6", "August 8"], "ans": 1}, {"q": "Who was the first Indian woman President of the Indian National Congress?", "opts": ["Annie Besant", "Sarojini Naidu", "Nellie Sengupta", "Aruna Asaf Ali"], "ans": 1}, {"q": "The Chauri Chaura incident led to the suspension of which movement?", "opts": ["Swadeshi Movement", "Non-Cooperation Movement", "Civil Disobedience Movement", "Quit India Movement"], "ans": 1}, {"q": "Who led the Vellore Mutiny of 1806 against the British?", "opts": ["Kattabomman", "Marudhu Brothers", "Tipu Sultan's sons and Indian sepoys", "Dheeran Chinnamalai"], "ans": 2}, {"q": "Which Chola king assumed the title 'Gangaikonda Chola'?", "opts": ["Rajaraja I", "Rajendra I", "Kulottunga I", "Vijayalaya"], "ans": 1}, {"q": "The Sangam literature was primarily written in which language?", "opts": ["Sanskrit", "Prakrit", "Tamil", "Pali"], "ans": 2}, {"q": "Who established the 'Satyashodhak Samaj' in 1873?", "opts": ["Dr. B.R. Ambedkar", "Jyotirao Phule", "Periyar E.V. Ramasamy", "Narayana Guru"], "ans": 1}, {"q": "The Poona Pact of 1932 was signed between Mahatma Gandhi and whom?", "opts": ["Muhammad Ali Jinnah", "Dr. B.R. Ambedkar", "Lord Irwin", "Subhas Chandra Bose"], "ans": 1}, {"q": "Who was the Governor-General of India during the Revolt of 1857?", "opts": ["Lord Dalhousie", "Lord Canning", "Lord Elgin", "Lord Lawrence"], "ans": 1}, {"q": "The Indus Valley site 'Lothal' is located in which modern Indian state?", "opts": ["Rajasthan", "Haryana", "Gujarat", "Punjab"], "ans": 2}, {"q": "Who composed the 'Aihole Inscription' praising Pulakeshin II?", "opts": ["Harishena", "Ravikirti", "Banabhatta", "Kautilya"], "ans": 1}, {"q": "The Rowlatt Act was passed in which year?", "opts": ["1917", "1919", "1920", "1922"], "ans": 1}, {"q": "Who started the Self-Respect Movement in Tamil Nadu in 1925?", "opts": ["C.N. Annadurai", "Periyar E.V. Ramasamy", "K. Kamaraj", "C. Rajagopalachari"], "ans": 1}, {"q": "The Third Battle of Panipat was fought between the Marathas and whom?", "opts": ["Nadir Shah", "Ahmad Shah Abdali", "Babur", "Akbar"], "ans": 1}, {"q": "Which is the longest river in Peninsular India?", "opts": ["Krishna", "Kaveri", "Godavari", "Mahanadi"], "ans": 2}, {"q": "Which strait separates India and Sri Lanka?", "opts": ["Malacca Strait", "Palk Strait", "Hormuz Strait", "Bering Strait"], "ans": 1}, {"q": "Black soil (Regur) is most suitable for the cultivation of which crop?", "opts": ["Tea", "Cotton", "Jute", "Coffee"], "ans": 1}, {"q": "Which is the highest peak in South India?", "opts": ["Doddabetta", "Anamudi", "Mahendragiri", "Agasthyamalai"], "ans": 1}, {"q": "The Tropic of Cancer passes through how many Indian states?", "opts": ["6", "7", "8", "9"], "ans": 2}, {"q": "Which layer of the atmosphere contains the Ozone Layer?", "opts": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], "ans": 1}, {"q": "Loktak Lake, famous for floating islands (Phumdis), is located in which state?", "opts": ["Assam", "Manipur", "Meghalaya", "Tripura"], "ans": 1}, {"q": "Which river is known as the 'Sorrow of Bihar'?", "opts": ["Damodar", "Kosi", "Gandak", "Son"], "ans": 1}, {"q": "The Western Ghats and Eastern Ghats meet at which hills?", "opts": ["Cardamom Hills", "Anaimalai Hills", "Nilgiri Hills", "Palani Hills"], "ans": 2}, {"q": "Which planet in our solar system has the highest number of confirmed moons?", "opts": ["Jupiter", "Saturn", "Uranus", "Neptune"], "ans": 1}, {"q": "What is the standard meridian of India?", "opts": ["82°30' E", "80°30' E", "85°00' E", "75°30' E"], "ans": 0}, {"q": "Which Indian state has the longest coastline?", "opts": ["Tamil Nadu", "Andhra Pradesh", "Gujarat", "Maharashtra"], "ans": 2}, {"q": "Where is the headquarters of the Indian Meteorological Department (IMD) located?", "opts": ["Pune", "New Delhi", "Mumbai", "Kolkata"], "ans": 1}, {"q": "Which type of forest covers the largest area in India?", "opts": ["Tropical Evergreen", "Tropical Deciduous", "Mangrove", "Montane"], "ans": 1}, {"q": "The Narmada and Tapi rivers flow westward into which water body?", "opts": ["Bay of Bengal", "Arabian Sea", "Indian Ocean", "Gulf of Mannar"], "ans": 1}, {"q": "Which pass connects Srinagar and Leh?", "opts": ["Nathu La", "Zoji La", "Rohtang Pass", "Shipki La"], "ans": 1}, {"q": "El Nino is a warm ocean current that appears off the coast of which country?", "opts": ["Japan", "Peru", "Australia", "South Africa"], "ans": 1}, {"q": "Which is the largest freshwater lake in India?", "opts": ["Chilika Lake", "Wular Lake", "Pulicat Lake", "Sambhar Lake"], "ans": 1}, {"q": "Laterite soil is rich in which two minerals?", "opts": ["Nitrogen and Potash", "Iron and Aluminium", "Calcium and Magnesium", "Phosphorus and Humus"], "ans": 1}, {"q": "Which city is known as the 'Manchester of South India'?", "opts": ["Chennai", "Madurai", "Coimbatore", "Tiruppur"], "ans": 2}, {"q": "The Hirakud Dam is built across which river?", "opts": ["Krishna", "Mahanadi", "Sutlej", "Narmada"], "ans": 1}, {"q": "Which boundary line separates India and China?", "opts": ["Radcliffe Line", "Durand Line", "McMahon Line", "Maginot Line"], "ans": 2}, {"q": "In which state is the Silent Valley National Park situated?", "opts": ["Karnataka", "Tamil Nadu", "Kerala", "Odisha"], "ans": 2}, {"q": "Which rock type is marble?", "opts": ["Igneous", "Sedimentary", "Metamorphic", "Volcanic"], "ans": 2}, {"q": "The Kaveri river originates in which hills of Karnataka?", "opts": ["Baba Budan Hills", "Brahmagiri Hills", "Nandi Hills", "Biligiriranga Hills"], "ans": 1}, {"q": "Who is the ex-officio Chairperson of NITI Aayog?", "opts": ["President", "Finance Minister", "Prime Minister", "RBI Governor"], "ans": 2}, {"q": "In which year was the Reserve Bank of India (RBI) nationalized?", "opts": ["1935", "1947", "1949", "1955"], "ans": 2}, {"q": "Which tax was replaced by the Goods and Services Tax (GST) in India?", "opts": ["Income Tax", "Corporate Tax", "Excise Duty and VAT", "Customs Duty"], "ans": 2}, {"q": "What does 'Repo Rate' mean in monetary policy?", "opts": ["Rate at which RBI borrows from banks", "Rate at which RBI lends short-term funds to commercial banks", "Rate at which banks lend to customers", "Cash reserve ratio"], "ans": 1}, {"q": "The Green Revolution in India primarily focused on which crops?", "opts": ["Pulses and Oilseeds", "Wheat and Rice", "Cotton and Jute", "Tea and Coffee"], "ans": 1}, {"q": "Which Five-Year Plan in India was based on the Mahalanobis Model?", "opts": ["First Plan", "Second Plan", "Third Plan", "Fourth Plan"], "ans": 1}, {"q": "SEBI is the regulatory body for which sector in India?", "opts": ["Insurance", "Banking", "Capital and Securities Market", "Telecom"], "ans": 2}, {"q": "What is the base year currently used for calculating India's GDP?", "opts": ["2004-05", "2011-12", "2014-15", "2017-18"], "ans": 1}, {"q": "NABARD was established on the recommendation of which committee?", "opts": ["Narasimham Committee", "Sivaraman Committee", "Kelkar Committee", "Tendulkar Committee"], "ans": 1}, {"q": "Disguised unemployment is predominantly found in which sector of the Indian economy?", "opts": ["IT Sector", "Manufacturing", "Agriculture", "Banking"], "ans": 2}, {"q": "What is 'Stagflation'?", "opts": ["High growth with low inflation", "High inflation combined with stagnant growth and high unemployment", "Deflation with high employment", "Rapid currency appreciation"], "ans": 1}, {"q": "Which Constitutional Amendment introduced the Goods and Services Tax (GST)?", "opts": ["99th Amendment", "100th Amendment", "101st Amendment", "102nd Amendment"], "ans": 2}, {"q": "Who presents the Union Budget in the Parliament?", "opts": ["Prime Minister", "Finance Minister", "RBI Governor", "President"], "ans": 1}, {"q": "What does 'Fiscal Deficit' represent?", "opts": ["Total revenue minus total expenditure", "Total expenditure minus total receipts excluding borrowings", "Exports minus imports", "Tax revenue minus subsidies"], "ans": 1}, {"q": "The Headquarters of the World Trade Organization (WTO) is located in which city?", "opts": ["New York", "Washington D.C.", "Geneva", "Paris"], "ans": 2}, {"q": "Which scheme aims to provide financial inclusion and bank accounts to every household in India?", "opts": ["PM-KISAN", "Pradhan Mantri Jan Dhan Yojana", "Ayushman Bharat", "Ujjwala Yojana"], "ans": 1}, {"q": "A Lorenz Curve is used to measure what economic indicator?", "opts": ["Inflation", "Income Inequality", "Unemployment", "GDP Growth"], "ans": 1}, {"q": "Which sector contributes the largest share to India's GDP?", "opts": ["Primary Sector", "Secondary Sector", "Tertiary (Services) Sector", "Mining Sector"], "ans": 2}, {"q": "In which year were 14 major commercial banks nationalized in India?", "opts": ["1965", "1969", "1975", "1980"], "ans": 1}, {"q": "What is the full form of MSME?", "opts": ["Medium, Small and Macro Enterprises", "Micro, Small and Medium Enterprises", "Modern, Small and Medium Entities", "Micro, Service and Manufacturing Enterprises"], "ans": 1}, {"q": "Who determines the Minimum Support Price (MSP) for agricultural crops in India?", "opts": ["FCI", "NABARD", "CACP (Commission for Agricultural Costs and Prices)", "NITI Aayog"], "ans": 2}, {"q": "Which curve shows the inverse relationship between inflation and unemployment?", "opts": ["Laffer Curve", "Phillips Curve", "Kuznets Curve", "Engel Curve"], "ans": 1}, {"q": "Special Drawing Rights (SDR) are created by which international institution?", "opts": ["World Bank", "IMF", "ADB", "BIS"], "ans": 1}, {"q": "What is 'CRR' in Indian banking?", "opts": ["Credit Reserve Ratio", "Cash Reserve Ratio", "Capital Return Rate", "Current Repo Rate"], "ans": 1}, {"q": "The Human Development Index (HDI) is published annually by which organization?", "opts": ["World Bank", "UNDP", "UNESCO", "WHO"], "ans": 1}, {"q": "Which vitamin is synthesized in the human skin upon exposure to sunlight?", "opts": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], "ans": 3}, {"q": "What is the chemical name of Baking Soda?", "opts": ["Sodium Carbonate", "Sodium Bicarbonate", "Calcium Carbonate", "Sodium Hydroxide"], "ans": 1}, {"q": "Which organelle is known as the 'Powerhouse of the Cell'?", "opts": ["Ribosome", "Golgi Apparatus", "Mitochondria", "Lysosome"], "ans": 2}, {"q": "What is the SI unit of Electric Current?", "opts": ["Volt", "Ohm", "Ampere", "Watt"], "ans": 2}, {"q": "Which gas is primarily responsible for the Greenhouse Effect and global warming?", "opts": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Argon"], "ans": 2}, {"q": "Deficiency of Iodine causes which disease in humans?", "opts": ["Scurvy", "Rickets", "Goitre", "Beriberi"], "ans": 2}, {"q": "Which blood group is known as the 'Universal Donor'?", "opts": ["AB+", "AB-", "O+", "O-"], "ans": 3}, {"q": "What phenomenon causes the blue color of the sky?", "opts": ["Reflection of light", "Refraction of light", "Scattering of light", "Dispersion of light"], "ans": 2}, {"q": "Which acid is present in Vinegar?", "opts": ["Citric Acid", "Acetic Acid", "Lactic Acid", "Tartaric Acid"], "ans": 1}, {"q": "The 'Montreal Protocol' is an international treaty designed to protect what?", "opts": ["Wetlands", "Ozone Layer", "Endangered Species", "Tropical Rainforests"], "ans": 1}, {"q": "Which metal remains in a liquid state at room temperature?", "opts": ["Gallium", "Mercury", "Sodium", "Lead"], "ans": 1}, {"q": "What is the normal pH value of human blood?", "opts": ["6.4", "7.0", "7.4", "8.2"], "ans": 2}, {"q": "Which part of the human brain regulates body temperature and hunger?", "opts": ["Cerebellum", "Medulla Oblongata", "Hypothalamus", "Pons"], "ans": 2}, {"q": "Sound waves cannot travel through which medium?", "opts": ["Solids", "Liquids", "Gases", "Vacuum"], "ans": 3}, {"q": "Which element is used as a fuel in nuclear power reactors?", "opts": ["Thorium-232", "Uranium-235", "Carbon-14", "Cobalt-60"], "ans": 1}, {"q": "What is the scientific study of fungi called?", "opts": ["Phycology", "Mycology", "Bryology", "Ornithology"], "ans": 1}, {"q": "Which lens is used to correct Myopia (nearsightedness)?", "opts": ["Convex lens", "Concave lens", "Cylindrical lens", "Bifocal lens"], "ans": 1}, {"q": "In which part of a plant does photosynthesis primarily occur?", "opts": ["Roots", "Chloroplasts in leaves", "Xylem", "Phloem"], "ans": 1}, {"q": "What is the hardest naturally occurring substance on Earth?", "opts": ["Graphite", "Quartz", "Diamond", "Corundum"], "ans": 2}, {"q": "The 'Ramsar Convention' is associated with the conservation of what?", "opts": ["Coral Reefs", "Wetlands", "Mangroves", "Biosphere Reserves"], "ans": 1}, {"q": "Which instrument is used to measure atmospheric pressure?", "opts": ["Hygrometer", "Barometer", "Anemometer", "Thermometer"], "ans": 1}, {"q": "Brass is an alloy of which two metals?", "opts": ["Copper and Tin", "Copper and Zinc", "Iron and Carbon", "Lead and Tin"], "ans": 1}, {"q": "Which hormone is secreted by the pancreas to regulate blood sugar levels?", "opts": ["Thyroxine", "Adrenaline", "Insulin", "Estrogen"], "ans": 2}, {"q": "What is the speed of light in a vacuum?", "opts": ["3 × 10^6 m/s", "3 × 10^8 m/s", "3 × 10^10 m/s", "3 × 10^5 m/s"], "ans": 1}, {"q": "Project Tiger was launched by the Government of India in which year?", "opts": ["1971", "1973", "1975", "1980"], "ans": 1}, {"q": "If 15 workers can build a wall in 48 hours, how many workers are required to do the same work in 30 hours?", "opts": ["20", "22", "24", "25"], "ans": 2}, {"q": "Find the next number in the series: 2, 6, 12, 20, 30, ?", "opts": ["36", "40", "42", "44"], "ans": 2}, {"q": "A train 150 meters long passes a pole in 15 seconds. What is the speed of the train in km/hr?", "opts": ["30 km/hr", "36 km/hr", "40 km/hr", "45 km/hr"], "ans": 1}, {"q": "What is the Least Common Multiple (LCM) of 12, 18, and 24?", "opts": ["36", "48", "72", "96"], "ans": 2}, {"q": "If the cost price of 20 articles is equal to the selling price of 16 articles, what is the profit percentage?", "opts": ["20%", "25%", "30%", "15%"], "ans": 1}, {"q": "Find the simple interest on Rs. 5,000 at 8% per annum for 3 years.", "opts": ["Rs. 1,000", "Rs. 1,200", "Rs. 1,500", "Rs. 800"], "ans": 1}, {"q": "If 'EARTH' is coded as 'FCUXM', how is 'MOON' coded in the same pattern?", "opts": ["NQRR", "NPQR", "NQQS", "NPRS"], "ans": 0}, {"q": "The ratio of two numbers is 3:4 and their HCF is 5. What is their LCM?", "opts": ["45", "60", "75", "80"], "ans": 1}, {"q": "A man walks 5 km South, turns right and walks 3 km, then turns right again and walks 5 km. Which direction is he facing now?", "opts": ["East", "West", "North", "South"], "ans": 2}, {"q": "What is 25% of 40% of 800?", "opts": ["60", "80", "100", "120"], "ans": 1}, {"q": "Find the odd one out: 27, 64, 125, 144, 216", "opts": ["27", "64", "144", "216"], "ans": 2}, {"q": "The average of 5 consecutive odd numbers is 27. What is the largest of these numbers?", "opts": ["29", "31", "33", "35"], "ans": 1}, {"q": "If A : B = 2 : 3 and B : C = 4 : 5, what is A : B : C?", "opts": ["8 : 12 : 15", "6 : 12 : 15", "8 : 10 : 15", "2 : 4 : 5"], "ans": 0}, {"q": "In a class of 40 students, Ravi's rank is 14th from the top. What is his rank from the bottom?", "opts": ["26th", "27th", "28th", "25th"], "ans": 1}, {"q": "What is the area of a circle whose circumference is 44 cm? (Use π = 22/7)", "opts": ["144 sq.cm", "154 sq.cm", "164 sq.cm", "176 sq.cm"], "ans": 1}, {"q": "A can complete a piece of work in 10 days and B in 15 days. How many days will they take working together?", "opts": ["5 days", "6 days", "7 days", "8 days"], "ans": 1}, {"q": "Find the missing term: AZ, BY, CX, DW, ?", "opts": ["EU", "EV", "FU", "FV"], "ans": 1}, {"q": "What is the probability of getting a sum of 7 when throwing two fair dice simultaneously?", "opts": ["1/12", "1/6", "1/9", "5/36"], "ans": 1}, {"q": "If x + 1/x = 5, what is the value of x^2 + 1/x^2?", "opts": ["23", "25", "27", "21"], "ans": 0}, {"q": "Which Indian organization developed the Chandrayaan-3 lunar mission?", "opts": ["DRDO", "ISRO", "BARC", "HAL"], "ans": 1}, {"q": "Who authored the ancient Tamil classic 'Thirukkural'?", "opts": ["Ilango Adigal", "Thiruvalluvar", "Kambar", "Avvaiyar"], "ans": 1}, {"q": "National Science Day is celebrated in India every year on which date?", "opts": ["January 12", "February 28", "March 8", "April 22"], "ans": 1}, {"q": "Where is the headquarters of the International Court of Justice (ICJ) located?", "opts": ["Geneva", "The Hague", "Vienna", "Brussels"], "ans": 1}, {"q": "What is the cube root of 1728?", "opts": ["11", "12", "13", "14"], "ans": 1}, {"q": "If today is Monday, what day of the week will it be after 64 days?", "opts": ["Monday", "Tuesday", "Wednesday", "Thursday"], "ans": 1}];
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let examSubmitted = false;
+let timerInterval = null;
+let secondsLeft = 150 * 60;
+
+function startExam() {
+  const name = document.getElementById('studentName').value.trim();
+  if (!name) {
+    alert('Please enter your Full Name before starting the exam.');
+    document.getElementById('studentName').focus();
+    return;
+  }
+  document.getElementById('startSection').classList.add('hidden');
+  document.getElementById('paletteCard').classList.remove('hidden');
+  document.getElementById('questionsContainer').classList.remove('hidden');
+  document.getElementById('submitCard').classList.remove('hidden');
+  renderQuestions();
+  renderPalette();
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      alert('Time is up! Your exam is being submitted automatically.');
+      submitExam(true);
+      return;
+    }
+    secondsLeft--;
+    const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+    const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+    const s = String(secondsLeft % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${h}:${m}:${s}`;
+  }, 1000);
+}
+
+function renderPalette() {
+  const palette = document.getElementById('navPalette');
+  palette.innerHTML = '';
+  QUESTIONS.forEach((_, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'palette-btn' + (userAnswers[idx] !== null ? ' answered' : '');
+    btn.id = `pal-${idx}`;
+    btn.textContent = idx + 1;
+    btn.onclick = () => {
+      document.getElementById(`qcard-${idx}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    palette.appendChild(btn);
+  });
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  QUESTIONS.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = `qcard-${qIdx}`;
+
+    let optsHtml = '';
+    item.opts.forEach((optText, oIdx) => {
+      optsHtml += `
+        <label class="option-label" id="lbl-${qIdx}-${oIdx}">
+          <input type="radio" name="q_${qIdx}" value="${oIdx}" onchange="selectOption(${qIdx}, ${oIdx})">
+          <span><strong>(${letters[oIdx]})</strong> ${optText}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${qIdx + 1} of ${QUESTIONS.length}</span>
+        <button type="button" class="clear-opt" onclick="clearOption(${qIdx})">Clear Selection</button>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list">${optsHtml}</div>
+      <div id="feedback-${qIdx}" class="hidden" style="margin-top:10px; font-size:0.88rem; font-weight:600;"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  if (examSubmitted) return;
+  userAnswers[qIdx] = oIdx;
+  document.getElementById(`pal-${qIdx}`).classList.add('answered');
+  updateAnsweredCount();
+}
+
+function clearOption(qIdx) {
+  if (examSubmitted) return;
+  userAnswers[qIdx] = null;
+  const radios = document.getElementsByName(`q_${qIdx}`);
+  radios.forEach(r => r.checked = false);
+  document.getElementById(`pal-${qIdx}`).classList.remove('answered');
+  updateAnsweredCount();
+}
+
+function updateAnsweredCount() {
+  const count = userAnswers.filter(v => v !== null).length;
+  document.getElementById('answeredCount').textContent = `Answered: ${count} / ${QUESTIONS.length}`;
+}
+
+function submitExam(autoSubmit = false) {
+  if (examSubmitted) return;
+  if (!autoSubmit) {
+    const answered = userAnswers.filter(v => v !== null).length;
+    const confirmMsg = `You have answered ${answered} out of ${QUESTIONS.length} questions. Do you want to submit now?`;
+    if (!confirm(confirmMsg)) return;
+  }
+
+  examSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let wrong = 0;
+  let unanswered = 0;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  QUESTIONS.forEach((item, qIdx) => {
+    const chosen = userAnswers[qIdx];
+    const radios = document.getElementsByName(`q_${qIdx}`);
+    radios.forEach(r => r.disabled = true);
+
+    const correctLbl = document.getElementById(`lbl-${qIdx}-${item.ans}`);
+    correctLbl.classList.add('correct-ans');
+
+    const fb = document.getElementById(`feedback-${qIdx}`);
+    fb.classList.remove('hidden');
+
+    if (chosen === null) {
+      unanswered++;
+      fb.style.color = '#b45309';
+      fb.textContent = `Unanswered | Correct Answer: (${letters[item.ans]}) ${item.opts[item.ans]}`;
+    } else if (chosen === item.ans) {
+      correct++;
+      fb.style.color = '#15803d';
+      fb.textContent = `Correct! Your Answer: (${letters[chosen]})`;
+    } else {
+      wrong++;
+      const wrongLbl = document.getElementById(`lbl-${qIdx}-${chosen}`);
+      wrongLbl.classList.add('wrong-ans');
+      fb.style.color = '#b91c1c';
+      fb.textContent = `Wrong! Your Answer: (${letters[chosen]}) | Correct Answer: (${letters[item.ans]}) ${item.opts[item.ans]}`;
+    }
+  });
+
+  const name = document.getElementById('studentName').value.trim();
+  const roll = document.getElementById('studentRoll').value.trim() || 'N/A';
+  const summaryText = `Candidate: ${name} | Roll/ID: ${roll} | Date: ${new Date().toLocaleDateString()}`;
+
+  document.getElementById('candidateSummary').textContent = summaryText;
+  document.getElementById('printMeta').textContent = `${summaryText} | Score: ${correct}/${QUESTIONS.length} (Correct: ${correct}, Wrong: ${wrong}, Unanswered: ${unanswered})`;
+  document.getElementById('resScore').textContent = `${correct} / ${QUESTIONS.length}`;
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resUnanswered').textContent = unanswered;
+
+  document.getElementById('submitCard').classList.add('hidden');
+  document.getElementById('resultSection').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function shareWhatsApp() {
+  const name = document.getElementById('studentName').value.trim();
+  const roll = document.getElementById('studentRoll').value.trim() || 'N/A';
+  const phone = document.getElementById('teacherWa').value.replace(/[^0-9]/g, '');
+  const correct = document.getElementById('resCorrect').textContent;
+  const wrong = document.getElementById('resWrong').textContent;
+  const unanswered = document.getElementById('resUnanswered').textContent;
+
+  const msg = `*DAY 12 MOCK EXAM RESULT*\n` +
+              `Name: ${name}\n` +
+              `Roll/ID: ${roll}\n` +
+              `Total Questions: 150\n` +
+              `Correct: ${correct}\n` +
+              `Wrong: ${wrong}\n` +
+              `Unanswered: ${unanswered}\n` +
+              `Final Score: ${correct} / 150`;
+
+  const url = phone.length >= 10
+    ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+function downloadPDF() {
+  window.print();
+}
+</script>
+</body>
+</html>
