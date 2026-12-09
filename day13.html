@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 13 — Human & Economic Geography (India & AP Census) | APPSC Group 1 & 2</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --primary: #1e3a8a;
+    --secondary: #0f766e;
+    --accent: #d97706;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --highlight: #eff6ff;
+    --success-bg: #ecfdf5;
+    --success-text: #065f46;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container { max-width: 1050px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0f766e);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  header h1 { font-size: 1.8rem; margin-bottom: 6px; }
+  header p { opacity: 0.92; font-size: 0.98rem; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+  h2 {
+    color: var(--primary);
+    font-size: 1.35rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  h3 {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin: 16px 0 10px;
+  }
+  p { margin-bottom: 12px; }
+  ul { margin-left: 20px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  tr:nth-child(even) { background: #f8fafc; }
+
+  .callout {
+    background: var(--highlight);
+    border-left: 4px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 14px 0;
+  }
+  .callout-amber {
+    background: #fffbeb;
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 14px 0;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .slot-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: #f8fafc;
+  }
+  .slot-time { font-weight: 700; color: var(--secondary); font-size: 0.9rem; }
+  .slot-title { font-weight: 700; color: var(--primary); margin: 4px 0; }
+
+  .links-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .btn-link {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .btn-link.secondary { background: var(--secondary); }
+
+  /* Interactive Checklist */
+  .checklist label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .checklist label:hover { background: #f1f5f9; }
+  .checklist input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--secondary); }
+
+  /* Interactive Quiz */
+  .q-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fcfcfd;
+  }
+  .q-title { font-weight: 700; margin-bottom: 10px; }
+  .options button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 9px 14px;
+    margin: 6px 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.94rem;
+    transition: all 0.15s;
+  }
+  .options button:hover { background: #f1f5f9; }
+  .options button.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .options button.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .explanation {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge-row">
+      <span class="badge">Day 13 of 57</span>
+      <span class="badge">Date: 10-12-2026</span>
+      <span class="badge">Phase 1: Geography</span>
+      <span class="badge">Target: 10.5 Hours</span>
+    </div>
+    <h1>Human & Economic Geography (India & AP Census)</h1>
+    <p>2011 Census Demographics (Literacy, Sex Ratio, Density, STs), Transport Corridors & Data Interpretation Tables</p>
+    <div class="links-bar">
+      <a class="btn-link" href="https://www.clearias.com/geography/" target="_blank" rel="noopener">Primary Study: ClearIAS Geography</a>
+      <a class="btn-link secondary" href="https://www.indiabix.com/data-interpretation/table-charts/" target="_blank" rel="noopener">Practice: IndiaBIX DI Tables</a>
+    </div>
+  </header>
+
+  <!-- Daily Study Plan -->
+  <div class="card">
+    <h2>1. Daily Time-Block Blueprint (10.5 Hours)</h2>
+    <div class="schedule-grid">
+      <div class="slot-box">
+        <div class="slot-time">BLOCK 1 • 3.0 HOURS</div>
+        <div class="slot-title">India Census 2011 High-Yield Data</div>
+        <p>Population growth, decadal rate, density, sex ratio, child sex ratio, literacy rates, urbanization, and ST demographics.</p>
+      </div>
+      <div class="slot-box">
+        <div class="slot-time">BLOCK 2 • 3.0 HOURS</div>
+        <div class="slot-title">AP Census 2011 & Transport Corridors</div>
+        <p>Successor AP (13/26 districts) Census stats, PVTG & ST clusters, Golden Quadrilateral, NS-EW Corridors, Dedicated Freight Corridors, NHs & Ports in AP.</p>
+      </div>
+      <div class="slot-box">
+        <div class="slot-time">BLOCK 3 • 2.0 HOURS</div>
+        <div class="slot-title">Aptitude: Data Interpretation (Tables)</div>
+        <p>Percentage share, ratio comparisons, average growth calculations, and approximation drills from multi-column tables.</p>
+      </div>
+      <div class="slot-box">
+        <div class="slot-time">BLOCK 4 • 2.5 HOURS</div>
+        <div class="slot-title">Current Affairs & Geography MCQs</div>
+        <p>Daily Current Affairs notes + 60–75 PYQs on Census 2011, Tribes, and Indian Transport Networks.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: India Census 2011 -->
+  <div class="card">
+    <h2>2. Census of India 2011 — Must-Memorize Benchmarks</h2>
+    <div class="callout">
+      <strong>Exam Trivia:</strong> Census 2011 was the <strong>15th National Census</strong> since 1872 and the <strong>7th after Independence</strong>. Census Commissioner: <strong>C. Chandramouli</strong>. Motto: <em>"Our Census, Our Future"</em>. 2011 recorded the <strong>first-ever decadal decline</strong> in absolute rural population growth and a sharp drop in decadal growth rate from 21.54% (1991–2001) to <strong>17.7%</strong>.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Indicator</th>
+          <th>All-India Figure (2011)</th>
+          <th>Highest State / UT</th>
+          <th>Lowest State / UT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Total Population</strong></td>
+          <td>121.08 Crore (17.5% of world)</td>
+          <td>Uttar Pradesh (19.98 Cr) / Delhi (UT)</td>
+          <td>Sikkim (6.10 Lakh) / Lakshadweep (UT)</td>
+        </tr>
+        <tr>
+          <td><strong>Decadal Growth (2001–11)</strong></td>
+          <td>+17.7% (Rural: 12.3%, Urban: 31.8%)</td>
+          <td>Meghalaya (+27.9%) / D&amp;NH (+55.9%)</td>
+          <td>Nagaland (-0.6% negative growth)</td>
+        </tr>
+        <tr>
+          <td><strong>Population Density</strong></td>
+          <td>382 persons / sq. km</td>
+          <td>Bihar (1,106) / Delhi (11,320 UT)</td>
+          <td>Arunachal Pradesh (17) / A&amp;N Islands (46)</td>
+        </tr>
+        <tr>
+          <td><strong>Overall Sex Ratio</strong></td>
+          <td>943 females / 1,000 males</td>
+          <td>Kerala (1,084) / Puducherry (1,037 UT)</td>
+          <td>Haryana (879) / Daman &amp; Diu (618 UT)</td>
+        </tr>
+        <tr>
+          <td><strong>Child Sex Ratio (0–6 yrs)</strong></td>
+          <td>919 females / 1,000 males</td>
+          <td>Arunachal Pradesh (972) / Mizoram (970)</td>
+          <td>Haryana (834) / Punjab (846)</td>
+        </tr>
+        <tr>
+          <td><strong>Overall Literacy Rate</strong></td>
+          <td>74.04% (Male: 82.14%, Female: 65.46%)</td>
+          <td>Kerala (94.0%) / Lakshadweep (91.8%)</td>
+          <td>Bihar (61.8%) / Arunachal Pradesh (65.4%)</td>
+        </tr>
+        <tr>
+          <td><strong>Urbanization %</strong></td>
+          <td>31.16% Urban (68.84% Rural)</td>
+          <td>Goa (62.2%) / Delhi (97.5% UT)</td>
+          <td>Himachal Pradesh (10.0%)</td>
+        </tr>
+        <tr>
+          <td><strong>Scheduled Castes (SC)</strong></td>
+          <td>16.6% of total population</td>
+          <td>UP (Highest count) / Punjab (31.9% highest %)</td>
+          <td>Nagaland, Arunachal, Lakshadweep, A&amp;N (0%)</td>
+        </tr>
+        <tr>
+          <td><strong>Scheduled Tribes (ST)</strong></td>
+          <td>8.6% of total population</td>
+          <td>MP (Highest count) / Lakshadweep (94.8%), Mizoram (94.4%)</td>
+          <td>Punjab, Haryana, Delhi, Chandigarh, Puducherry (0%)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Major Scheduled Tribes of India (Match-the-Following Favorites)</h3>
+    <ul>
+      <li><strong>Bhil:</strong> Largest tribal group in India (MP, Gujarat, Rajasthan, Maharashtra).</li>
+      <li><strong>Gond:</strong> Second largest tribal group (MP, Chhattisgarh, Maharashtra, Odisha, Telangana, AP).</li>
+      <li><strong>Santhal:</strong> Jharkhand, West Bengal, Odisha, Bihar.</li>
+      <li><strong>Toda &amp; Kota:</strong> Nilgiri Hills (Tamil Nadu) — Pastoral buffalo herders (Toda).</li>
+      <li><strong>Jarawa, Onge, Sentinelese, Shompen:</strong> Andaman &amp; Nicobar Islands (PVTGs).</li>
+      <li><strong>Changpa:</strong> Ladakh (rears Pashmina goats). <strong>Lepcha &amp; Bhutia:</strong> Sikkim. <strong>Garo, Khasi, Jaintia:</strong> Meghalaya.</li>
+    </ul>
+  </div>
+
+  <!-- Section 3: Andhra Pradesh Census 2011 -->
+  <div class="card">
+    <h2>3. Andhra Pradesh Census 2011 & Tribal Profile (Successor State)</h2>
+    <p>APPSC Group 1 &amp; Group 2 frequently test figures for <strong>residuary Andhra Pradesh</strong> (post-2014 bifurcation) mapped across erstwhile 13 and reorganized 26 districts.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Andhra Pradesh (2011 Census)</th>
+          <th>Key District Highlights (Erstwhile 13 / Current 26 Context)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Total Population</strong></td>
+          <td>4.95 Crore (4,95,77,103) — 10th in India</td>
+          <td>Highest: East Godavari (erstwhile) / Lowest: Vizianagaram (erstwhile)</td>
+        </tr>
+        <tr>
+          <td><strong>Population Density</strong></td>
+          <td>304 persons / sq. km (Below National 382)</td>
+          <td>Highest: Krishna (518) / Lowest: YSR Kadapa (188)</td>
+        </tr>
+        <tr>
+          <td><strong>Sex Ratio</strong></td>
+          <td>997 females / 1,000 males (Above National 943)</td>
+          <td>Highest: Vizianagaram (1,019) / Lowest: Anantapur (977)</td>
+        </tr>
+        <tr>
+          <td><strong>Child Sex Ratio (0–6)</strong></td>
+          <td>943 females / 1,000 males</td>
+          <td>Highest: Vizianagaram (955) / Lowest: YSR Kadapa (918)</td>
+        </tr>
+        <tr>
+          <td><strong>Literacy Rate</strong></td>
+          <td>67.35% (Male: 74.77%, Female: 59.96%)</td>
+          <td>Highest: West Godavari (74.32%) / Lowest: Vizianagaram (58.89%)</td>
+        </tr>
+        <tr>
+          <td><strong>Urbanization</strong></td>
+          <td>29.47% Urban (70.53% Rural)</td>
+          <td>Most Urbanized: Visakhapatnam (47.5%) / Least: Srikakulam (16.2%)</td>
+        </tr>
+        <tr>
+          <td><strong>SC &amp; ST Share in AP</strong></td>
+          <td>SC: 17.08% | ST: 5.53% (~27.4 Lakh)</td>
+          <td>Highest ST %: Alluri Sitharama Raju &amp; Parvathipuram Manyam belts</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Key Tribes & PVTGs of Andhra Pradesh</h3>
+    <ul>
+      <li><strong>Major AP Tribes:</strong> Yanadi (largest in plains/Nellore-Chittoor), Sugali/Lambadi, Koya, Kondadora, Savara, Jatapu, Bagata, Valmiki, Yerukula.</li>
+      <li><strong>Particularly Vulnerable Tribal Groups (PVTGs) in AP:</strong> <strong>Chenchu</strong> (Nallamala forest — Kurnool, Nandyal, Prakasam, Palnadu), <strong>Konda Reddi</strong> (Papikondalu/Godavari gorge), <strong>Kolam</strong>, <strong>Kondh</strong>, <strong>Porja</strong>, <strong>Savara</strong>, <strong>Gadaba</strong>, <strong>Thoti</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- Section 4: Transport Corridors -->
+  <div class="card">
+    <h2>4. Transport Corridors of India & Andhra Pradesh</h2>
+    <h3>National Road & Highway Corridors</h3>
+    <ul>
+      <li><strong>Golden Quadrilateral (5,846 km):</strong> Connects Delhi – Mumbai – Chennai – Kolkata. Passes right along the <strong>entire Andhra Pradesh coast</strong> (Ichchapuram to Tada) as <strong>NH-16</strong> (formerly NH-5).</li>
+      <li><strong>North–South &amp; East–West Corridors (7,142 km):</strong> NS connects Srinagar to Kanyakumari (<strong>NH-44</strong>, passes through Anantapur &amp; Kurnool in AP); EW connects Silchar (Assam) to Porbandar (Gujarat) (<strong>NH-27</strong>). Both intersect at <strong>Jhansi (UP)</strong>.</li>
+      <li><strong>Bharatmala Pariyojana:</strong> Focuses on economic corridors, coastal/port connectivity roads, and expressways (e.g., Bengaluru–Vijayawada Expressway, Raipur–Visakhapatnam Economic Corridor).</li>
+    </ul>
+
+    <h3>Railways, Dedicated Freight Corridors & Waterways</h3>
+    <ul>
+      <li><strong>Dedicated Freight Corridors (DFCs):</strong>
+        <ul>
+          <li><em>Western DFC (1,506 km):</em> Dadri (UP) to JNPT (Mumbai).</li>
+          <li><em>Eastern DFC (1,875 km):</em> Sahnewal (Ludhiana, Punjab) to Dankuni (West Bengal).</li>
+          <li><em>Proposed East Coast DFC:</em> Kharagpur to Vijayawada (crucial for AP mineral &amp; port cargo).</li>
+        </ul>
+      </li>
+      <li><strong>South Coast Railway (SCoR) Zone:</strong> 18th Railway Zone of India headquartered at <strong>Visakhapatnam</strong>.</li>
+      <li><strong>National Waterways in AP:</strong> <strong>NW-4</strong> connects Kakinada – Puducherry canal system integrated with Godavari and Krishna rivers (total ~1,078 km).</li>
+      <li><strong>Major &amp; Non-Major Ports in AP:</strong> <strong>Visakhapatnam</strong> (only Major Port in AP; deepest landlocked natural port); key state/private ports include <strong>Krishnapatnam, Gangavaram, Kakinada, Machilipatnam, Ramayapatnam, Bhavanapadu (Mulapeta)</strong>.</li>
+      <li><strong>Industrial Corridors in AP:</strong> <strong>VCIC</strong> (Visakhapatnam–Chennai Industrial Corridor — India's first coastal corridor) and <strong>CBIC</strong> (Chennai–Bengaluru Industrial Corridor — Krishnapatnam node).</li>
+    </ul>
+  </div>
+
+  <!-- Section 5: Aptitude DI Tables -->
+  <div class="card">
+    <h2>5. Aptitude Drill: Data Interpretation (Table Charts)</h2>
+    <div class="callout-amber">
+      <strong>Speed Shortcuts for DI Tables:</strong>
+      <br>1. <strong>Percentage Change:</strong> <code>[(New - Old) / Old] × 100</code> — always verify the base year carefully!
+      <br>2. <strong>Fraction Equivalents:</strong> Memorize <code>1/6 = 16.67%</code>, <code>1/7 = 14.28%</code>, <code>1/8 = 12.5%</code>, <code>1/9 = 11.11%</code>, <code>1/11 = 9.09%</code>, <code>1/12 = 8.33%</code>.
+      <br>3. <strong>Approximation Rule:</strong> Look at the answer options first. If options differ by &gt;5%, round numbers to 2 significant digits to save 40 seconds per question.
+    </div>
+
+    <h3>Mini Practice Table (Solve Before Checking!)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>District / Zone</th>
+          <th>Total Population (Lakhs)</th>
+          <th>Literacy %</th>
+          <th>Urban Share %</th>
+          <th>ST Population %</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Zone A</td><td>42.0</td><td>72%</td><td>35%</td><td>4.5%</td></tr>
+        <tr><td>Zone B</td><td>36.0</td><td>65%</td><td>25%</td><td>12.0%</td></tr>
+        <tr><td>Zone C</td><td>50.0</td><td>78%</td><td>48%</td><td>2.0%</td></tr>
+        <tr><td>Zone D</td><td>28.0</td><td>60%</td><td>20%</td><td>18.0%</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Q1:</strong> What is the ratio of total Urban Population in Zone C to that in Zone B? <em>(Ans: 24.0 : 9.0 = <strong>8 : 3</strong>)</em></li>
+      <li><strong>Q2:</strong> By what percentage is the ST population of Zone D higher than that of Zone A? <em>(Zone D = 5.04L, Zone A = 1.89L → <code>(3.15 / 1.89) × 100</code> = <strong>166.67%</strong>)</em></li>
+      <li><strong>Q3:</strong> What is the approximate combined literacy rate of Zone A and Zone D together? <em>(Total literates = 30.24 + 16.80 = 47.04L out of 70L = <strong>67.2%</strong>)</em></li>
+    </ul>
+  </div>
+
+  <!-- Section 6: Interactive Self-Test -->
+  <div class="card">
+    <h2>6. Quick 5-Question Concept Check</h2>
+
+    <div class="q-item">
+      <div class="q-title">1. According to Census 2011, which Indian state recorded a negative decadal population growth rate between 2001 and 2011?</div>
+      <div class="options">
+        <button onclick="checkAns(this, false)">A. Manipur</button>
+        <button onclick="checkAns(this, true)">B. Nagaland</button>
+        <button onclick="checkAns(this, false)">C. Mizoram</button>
+        <button onclick="checkAns(this, false)">D. Goa</button>
+      </div>
+      <div class="explanation">Correct! Nagaland recorded a decadal growth rate of -0.6% during 2001–2011, the only Indian state to show negative population growth.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">2. What is the overall sex ratio of residuary Andhra Pradesh as per the 2011 Census?</div>
+      <div class="options">
+        <button onclick="checkAns(this, false)">A. 943</button>
+        <button onclick="checkAns(this, false)">B. 972</button>
+        <button onclick="checkAns(this, true)">C. 997</button>
+        <button onclick="checkAns(this, false)">D. 1019</button>
+      </div>
+      <div class="explanation">Correct! Residuary Andhra Pradesh has an overall sex ratio of 997 females per 1,000 males (well above the national average of 943). Vizianagaram had the highest at 1,019.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">3. Where do the North–South and East–West National Highway Corridors intersect?</div>
+      <div class="options">
+        <button onclick="checkAns(this, false)">A. Nagpur</button>
+        <button onclick="checkAns(this, true)">B. Jhansi</button>
+        <button onclick="checkAns(this, false)">C. Bhopal</button>
+        <button onclick="checkAns(this, false)">D. Kanpur</button>
+      </div>
+      <div class="explanation">Correct! The North–South Corridor (Srinagar–Kanyakumari) and East–West Corridor (Silchar–Porbandar) intersect at Jhansi in Uttar Pradesh.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">4. Which of the following tribes is classified as a Particularly Vulnerable Tribal Group (PVTG) primarily inhabiting the Nallamala forest region of Andhra Pradesh?</div>
+      <div class="options">
+        <button onclick="checkAns(this, false)">A. Sugali</button>
+        <button onclick="checkAns(this, true)">B. Chenchu</button>
+        <button onclick="checkAns(this, false)">C. Yerukula</button>
+        <button onclick="checkAns(this, false)">D. Jatapu</button>
+      </div>
+      <div class="explanation">Correct! The Chenchu tribe is a designated PVTG living predominantly in the Nallamala hill ranges across Nandyal, Kurnool, Prakasam, and Palnadu districts.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">5. National Waterway-4 (NW-4) in Andhra Pradesh links Kakinada to Puducherry along which major river basins?</div>
+      <div class="options">
+        <button onclick="checkAns(this, true)">A. Godavari and Krishna</button>
+        <button onclick="checkAns(this, false)">B. Krishna and Penna</button>
+        <button onclick="checkAns(this, false)">C. Godavari and Vamsadhara</button>
+        <button onclick="checkAns(this, false)">D. Mahanadi and Godavari</button>
+      </div>
+      <div class="explanation">Correct! NW-4 connects Kakinada and Puducherry via canals integrated with the Godavari and Krishna rivers.</div>
+    </div>
+  </div>
+
+  <!-- Section 7: Daily Tracker -->
+  <div class="card">
+    <h2>7. End-of-Day Completion Checklist</h2>
+    <div class="checklist">
+      <label><input type="checkbox"> Memorized All-India Census 2011 Top/Bottom 3 states for Literacy, Sex Ratio, Density, and ST %</label>
+      <label><input type="checkbox"> Revised AP 2011 Census stats (4.95 Cr pop, 304 density, 997 sex ratio, 67.35% literacy) &amp; AP PVTGs</label>
+      <label><input type="checkbox"> Mapped Golden Quadrilateral (NH-16), NS-EW Corridors, DFCs, NW-4, and AP Industrial Corridors</label>
+      <label><input type="checkbox"> Completed 2 Hours of Data Interpretation Table Charts practice on IndiaBIX</label>
+      <label><input type="checkbox"> Completed 2.5 Hours of Current Affairs + Geography PYQs (ready for Day 14 Weekly Revision &amp; Test 2!)</label>
+    </div>
+  </div>
+
+  <footer>
+    APPSC Group 1 &amp; Group 2 57-Day Study Plan • Day 13 Generated Study Module
+  </footer>
+
+</div>
+
+<script>
+  function checkAns(btn, isCorrect) {
+    const parent = btn.parentElement;
+    const buttons = parent.querySelectorAll('button');
+    buttons.forEach(b => b.disabled = true);
+    if (isCorrect) {
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+    }
+    const exp = parent.nextElementSibling;
+    if (exp) exp.style.display = 'block';
+  }
+</script>
+</body>
+</html>
