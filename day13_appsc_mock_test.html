@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APPSC Group 1 &amp; 2 Combined Mock Test - Day 13</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 980px; margin: 24px auto; padding: 0 16px 60px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); margin-bottom: 20px; }
+    .badge { display: inline-block; background: #dbeafe; color: var(--primary); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 10px; }
+    h1 { font-size: 24px; color: var(--primary); margin-bottom: 12px; }
+    .syllabus-box { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 14px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+    .rules-list { margin-left: 20px; margin-bottom: 20px; font-size: 14px; color: var(--muted); }
+    .rules-list li { margin-bottom: 6px; }
+    .start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    input[type="text"] { flex: 1; min-width: 240px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; }
+    .btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-bar { position: sticky; top: 0; z-index: 100; background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .exam-bar span { font-size: 14px; font-weight: 600; }
+    .timer-pill { background: #dc2626; padding: 6px 14px; border-radius: 999px; font-family: monospace; font-size: 16px; font-weight: 700; }
+
+    .section-banner { background: #e0e7ff; color: var(--primary); padding: 10px 16px; border-radius: 8px; font-weight: 700; margin: 24px 0 14px; font-size: 15px; }
+    .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .q-title { font-weight: 600; font-size: 15px; margin-bottom: 12px; }
+    .opt-label { display: block; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 14px; transition: 0.15s; }
+    .opt-label:hover { background: #f8fafc; border-color: #94a3b8; }
+    .opt-label input { margin-right: 10px; }
+
+    .score-hero { text-align: center; padding: 24px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 12px; margin-bottom: 20px; }
+    .score-big { font-size: 42px; font-weight: 800; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+    .stat-box strong { display: block; font-size: 22px; margin-top: 4px; }
+    .list-summary { background: #fffbeb; border: 1px solid #fde68a; padding: 14px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .review-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+    .review-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; color: #334155; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff; }
+      #intro-screen, #exam-screen, #result-screen, .no-print { display: none !important; }
+      #print-keybook { display: block !important; }
+      .kb-item { page-break-inside: avoid; border-bottom: 1px solid #cbd5e1; padding: 10px 0; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="intro-screen" class="card">
+      <div class="badge">APPSC GROUP 1 &amp; GROUP 2 COMBINED TEST &bull; 150 QUESTIONS</div>
+      <h1>Day 13: Human &amp; Economic Geography (India &amp; AP Census)</h1>
+      <div class="syllabus-box">
+        <strong>Syllabus Covered:</strong> India &amp; Post-Bifurcation AP 2011 Census, Scheduled Tribes &amp; 12 AP PVTGs, Industrial &amp; Transport Corridors (VCIC, CBIC, HBIC, NH-16, NW-4) (75Q); Quantitative Aptitude &mdash; Census &amp; Budget Data Interpretation (45Q); Group 1 Administrative &amp; Psychological Aptitude (30Q).
+      </div>
+      <ul class="rules-list">
+        <li><strong>Duration:</strong> 150 Minutes (2 Hours 30 Minutes)</li>
+        <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+        <li><strong>Instant Student Key Book:</strong> Full 150-question &amp; answer key PDF opens/downloads automatically on submission</li>
+      </ul>
+      <div class="start-row">
+        <input type="text" id="student-name" placeholder="Enter Student Full Name" required />
+        <button class="btn btn-primary" onclick="startExam()">Start 150-Question Exam Now</button>
+      </div>
+    </div>
+
+    <div id="exam-screen" class="hidden">
+      <div class="exam-bar">
+        <span>Candidate: <strong id="display-name">Student</strong></span>
+        <span>Answered: <strong id="answered-count">0</strong> / 150</span>
+        <span class="timer-pill" id="timer-display">150:00</span>
+        <button class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+      <div id="questions-container"></div>
+      <div class="card" style="text-align:center;">
+        <button class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+    </div>
+
+    <div id="result-screen" class="hidden card">
+      <div class="score-hero">
+        <div>Candidate: <strong id="res-name"></strong> &bull; Day 13 Mock Test</div>
+        <div class="score-big" id="res-score">0.00 / 150</div>
+        <div id="res-accuracy">Accuracy: 0%</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box" style="color:var(--success);">Correct<strong id="res-correct">0</strong></div>
+        <div class="stat-box" style="color:var(--danger);">Wrong<strong id="res-wrong">0</strong></div>
+        <div class="stat-box" style="color:var(--warning);">Unanswered<strong id="res-unanswered">0</strong></div>
+      </div>
+
+      <div class="list-summary">
+        <p style="margin-bottom:8px;"><strong>Wrong Question Numbers:</strong> <span id="wrong-nums">None</span></p>
+        <p><strong>Unanswered Question Numbers:</strong> <span id="unanswered-nums">None</span></p>
+      </div>
+
+      <div class="action-row no-print">
+        <button class="btn btn-whatsapp" onclick="sendWhatsApp()">Send Score, Wrong &amp; Unanswered List to Teacher (WhatsApp)</button>
+        <button class="btn btn-outline" onclick="printKeyBook()">Download Full 150-Question Answer Key Book (PDF)</button>
+      </div>
+
+      <h3 style="margin-bottom:12px; color:var(--danger);">Wrong Answers Detailed Review</h3>
+      <div id="wrong-review-container"></div>
+    </div>
+
+    <div id="print-keybook" class="hidden">
+      <h2 style="margin-bottom:6px;">APPSC Group 1 &amp; 2 Day 13 &mdash; Full 150-Question Answer Key Book</h2>
+      <p id="kb-meta" style="margin-bottom:16px; font-size:13px; color:#475569;"></p>
+      <div id="kb-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const TEACHER_WHATSAPP = "917993550450";
+
+    const seedGeo = [
+      { q: "What is the total population of post-bifurcation Andhra Pradesh according to the 2011 Census?", opts: ["4,95,77,103 (4.96 Crore)", "5,45,20,110 (5.45 Crore)", "3,51,93,978 (3.52 Crore)", "8,45,80,777 (8.46 Crore)"], ans: 0, exp: "Post-bifurcation Andhra Pradesh recorded a 2011 Census population of 4,95,77,103 (~4.96 Crore), accounting for 4.10% of India's total population." },
+      { q: "Which district in Andhra Pradesh recorded the highest sex ratio in the 2011 Census?", opts: ["Srikakulam", "Vizianagaram", "West Godavari", "East Godavari"], ans: 1, exp: "Vizianagaram recorded the highest overall sex ratio in Andhra Pradesh at 1,019 females per 1,000 males, followed by Srikakulam (1,015)." },
+      { q: "What is the overall literacy rate of post-bifurcation Andhra Pradesh as per the 2011 Census?", opts: ["72.99%", "67.41%", "74.63%", "59.96%"], ans: 1, exp: "Post-bifurcation AP's overall literacy rate is 67.41% (Male: 74.77%, Female: 59.96%), compared to India's national literacy rate of 72.99%." },
+      { q: "How many Particularly Vulnerable Tribal Groups (PVTGs) are notified in the Andhra Pradesh & Telangana list?", opts: ["8", "10", "12", "15"], ans: 2, exp: "Out of 75 PVTGs in India, 12 PVTGs are notified in the AP & Telangana combined list, including Chenchu, Konda Reddi, Konda Savara, Gadaba, Poroja, and Khond subgroups." },
+      { q: "Which of the following is the largest Scheduled Tribe by population in Andhra Pradesh?", opts: ["Chenchu", "Sugali (Lambadi)", "Yanadi", "Konda Reddi"], ans: 1, exp: "Sugali (Lambadi/Banjara) is numerically the largest Scheduled Tribe in Andhra Pradesh, followed by Yanadi and Yerukula." },
+      { q: "Which industrial node in YSR Kadapa district is developed under the Visakhapatnam-Chennai Industrial Corridor (VCIC)?", opts: ["Krishnapatnam", "Orvakal", "Kopparthy", "Atchutapuram"], ans: 2, exp: "Kopparthy (YSR Kadapa) and Yerpedu-Srikalahasti (Tirupati) are key industrial nodes under VCIC, which is Phase-1 of the East Coast Economic Corridor funded by ADB." },
+      { q: "Orvakal Mega Industrial Hub in Kurnool district is a flagship node of which industrial corridor?", opts: ["VCIC", "CBIC", "HBIC (Hyderabad-Bengaluru Industrial Corridor)", "DMIC"], ans: 2, exp: "Orvakal in Kurnool district is a primary industrial node under the Hyderabad-Bengaluru Industrial Corridor (HBIC)." },
+      { q: "Krishnapatnam Industrial Area in SPSR Nellore district falls under which national industrial corridor?", opts: ["Chennai-Bengaluru Industrial Corridor (CBIC)", "Visakhapatnam-Chennai Industrial Corridor (VCIC)", "Amritsar-Kolkata Industrial Corridor", "Delhi-Mumbai Industrial Corridor"], ans: 0, exp: "Krishnapatnam in SPSR Nellore district is a key node of the Chennai-Bengaluru Industrial Corridor (CBIC)." },
+      { q: "National Waterway-4 (NW-4) connects which two terminal points?", opts: ["Kakinada and Puducherry", "Visakhapatnam and Chennai", "Vijayawada and Hyderabad", "Machilipatnam and Paradip"], ans: 0, exp: "NW-4 spans 1,078 km connecting Kakinada to Puducherry through canals, tanks, and the Godavari and Krishna rivers." },
+      { q: "Which district recorded the lowest population density (188 persons/sq. km) in post-bifurcation AP as per Census 2011?", opts: ["Prakasam", "YSR Kadapa", "Anantapur", "Kurnool"], ans: 1, exp: "YSR Kadapa recorded the lowest population density at 188 persons/sq. km, while Krishna recorded the highest at 518 persons/sq. km." },
+      { q: "What is the decadal population growth rate (2001-2011) of post-bifurcation Andhra Pradesh?", opts: ["17.70%", "11.10%", "14.85%", "9.21%"], ans: 1, exp: "Post-bifurcation Andhra Pradesh recorded a decadal population growth rate of 11.10% during 2001-2011, substantially lower than the national average of 17.70%." },
+      { q: "Which district in Andhra Pradesh recorded the highest decadal population growth rate (2001-2011)?", opts: ["West Godavari", "Kurnool", "Visakhapatnam", "Guntur"], ans: 1, exp: "Kurnool recorded the highest decadal growth rate (~14.85%), while West Godavari recorded the lowest (~3.51%)." },
+      { q: "What is the Child Sex Ratio (0-6 years) of post-bifurcation Andhra Pradesh in Census 2011?", opts: ["919", "943", "955", "918"], ans: 1, exp: "AP's Child Sex Ratio (0-6 years) stood at 943 females per 1,000 males, higher than India's 919." },
+      { q: "Which district recorded the highest urbanization percentage (~47.45%) in post-bifurcation AP as per Census 2011?", opts: ["Krishna", "Visakhapatnam", "Guntur", "Chittoor"], ans: 1, exp: "Visakhapatnam was the most urbanized district (~47.45%), whereas Srikakulam was the least urbanized (~16.16%)." },
+      { q: "Which commission recommended the creation of Primitive Tribal Groups (now PVTGs) as a separate category in 1973?", opts: ["Sarkaria Commission", "Dhebar Commission", "Mandal Commission", "Punchhi Commission"], ans: 1, exp: "The Dhebar Commission (1973) recommended creating Primitive Tribal Groups (PTGs), renamed PVTGs in 2006." },
+      { q: "Chenchu, a prominent PVTG of Andhra Pradesh, primarily inhabits which forest range?", opts: ["Papikondalu Hills", "Nallamala Forest Belt", "Seshachalam Hills", "Horsley Hills"], ans: 1, exp: "Chenchus primarily inhabit the Nallamala forest belt spread across Kurnool, Nandyal, Prakasam, and Palnadu districts." },
+      { q: "Konda Reddi PVTG is predominantly concentrated along which geographical region of Andhra Pradesh?", opts: ["Rayalaseema Plains", "Papikondalu / Godavari Gorge", "Pulicat Lagoon", "Kolleru Basin"], ans: 1, exp: "Konda Reddis are concentrated in the Papikondalu and Godavari river gorge agency tracts." },
+      { q: "What is the approximate coastal length of NH-16 (formerly NH-5) running through Andhra Pradesh from Ichchapuram to Tada?", opts: ["540 km", "760 km", "974 km", "1,250 km"], ans: 2, exp: "NH-16 runs along the ~974 km coastline of Andhra Pradesh from Ichchapuram (Srikakulam) to Tada (Tirupati district) as part of the Golden Quadrilateral." },
+      { q: "What is the Scheduled Caste (SC) population percentage in post-bifurcation Andhra Pradesh per Census 2011?", opts: ["16.63%", "17.10%", "15.40%", "19.20%"], ans: 1, exp: "SC population constitutes 17.10% of post-bifurcation AP's total population (compared to 16.63% nationally), with highest share in SPSR Nellore (~22.5%)." },
+      { q: "What is the Scheduled Tribe (ST) population percentage in post-bifurcation Andhra Pradesh per Census 2011?", opts: ["8.61%", "5.33%", "6.75%", "4.12%"], ans: 1, exp: "ST population accounts for 5.33% (~26.31 Lakh) of post-bifurcation AP's population, compared to 8.61% across India." },
+      { q: "Which international financial institution provides primary external funding support for the Visakhapatnam-Chennai Industrial Corridor (VCIC)?", opts: ["World Bank", "Asian Development Bank (ADB)", "New Development Bank", "IMF"], ans: 1, exp: "The Asian Development Bank (ADB) partners with India and AP to fund infrastructure development in VCIC." },
+      { q: "Which district recorded the highest overall literacy rate (74.63%) in post-bifurcation AP in Census 2011?", opts: ["Krishna", "West Godavari", "East Godavari", "Chittoor"], ans: 1, exp: "West Godavari recorded the highest literacy rate (74.63%), while Vizianagaram recorded the lowest (58.89%)." },
+      { q: "What is the population density of post-bifurcation Andhra Pradesh as per Census 2011?", opts: ["382 persons/sq. km", "304 persons/sq. km", "256 persons/sq. km", "412 persons/sq. km"], ans: 1, exp: "Post-bifurcation AP has a population density of 304 persons/sq. km (308 on land area), lower than India's 382 persons/sq. km." },
+      { q: "Which of the following is NOT one of the 4 official criteria for identifying a PVTG?", opts: ["Pre-agricultural level of technology", "Stagnant or declining population", "Extremely low literacy", "Presence of urban municipal councils"], ans: 3, exp: "The 4 PVTG criteria are pre-agricultural technology, stagnant/declining population, extremely low literacy, and subsistence economy." },
+      { q: "PM-JANMAN scheme launched by the Government of India focuses specifically on the holistic development of:", opts: ["Urban Slum Dwellers", "Particularly Vulnerable Tribal Groups (PVTGs)", "Coastal Fishermen Only", "Minority Artisans"], ans: 1, exp: "PM-JANMAN (Pradhan Mantri Janjati Adivasi Nyaya Maha Abhiyan) delivers 11 critical interventions to PVTG habitations." }
+    ];
+
+    const seedApt = [
+      { q: "As a Mandal Revenue Officer (MRO) conducting field verification for PM-JANMAN PVTG housing benefits, you notice eligible Chenchu families lack Aadhaar linkage. What is your most ethical and administratively sound step?", opts: ["Reject their applications until they travel to the district headquarters", "Organize a special mobile Aadhaar & revenue camp directly inside their habitation", "Approve funds without documentation", "Defer the scheme to the next financial year"], ans: 1, exp: "Proactive doorstep service delivery via mobile camps fulfills constitutional welfare duties for PVTGs while maintaining statutory compliance." },
+      { q: "During Census enumeration in a remote agency tract, an enumerator reports dialect barriers with Konda Savara households. As Charge Officer, you should:", opts: ["Skip those households and estimate numbers", "Deploy trained local bilingual tribal teachers/volunteers alongside the enumerator", "Ask households to fill forms in English", "Postpone enumeration indefinitely"], ans: 1, exp: "Engaging trained local bilingual staff ensures accurate data collection and builds community trust." },
+      { q: "Land acquisition for a VCIC industrial node faces resistance from small farmers fearing livelihood loss. What best reflects good governance?", opts: ["Immediate eviction using police force", "Transparent Gram Sabha consultation, fair compensation under RFCTLARR Act 2013, and skill-linked job preference", "Canceling the corridor permanently", "Negotiating secretly with only large landowners"], ans: 1, exp: "Following the RFCTLARR Act 2013 with transparent consultation and rehabilitation balances infrastructure growth with social justice." },
+      { q: "While reviewing district literacy statistics, you observe a sharp 15-percentage-point gender gap in rural mandals. Which administrative intervention is most targeted?", opts: ["Close co-ed schools", "Strengthen KGBVs, girls' transport incentives, and adult female literacy centers", "Focus solely on urban colleges", "Reduce primary school teachers"], ans: 1, exp: "Targeted residential schooling (KGBVs), safe transit, and community literacy directly address rural female dropout barriers." },
+      { q: "A contractor building a rural road under PM-JANMAN uses substandard gravel to cut costs. As the inspecting officer, your immediate duty is to:", opts: ["Ignore it to meet inauguration deadlines", "Issue a stop-work notice, order independent lab quality testing, and enforce penalty clauses", "Accept a verbal assurance", "Approve the bill partially"], ans: 1, exp: "Enforcing quality assurance and statutory penalties protects public funds and ensures durable tribal infrastructure." },
+      { q: "During a cyclone warning along NH-16 coastal mandals, some fishermen refuse to evacuate due to fear of losing boats and nets. How should you respond?", opts: ["Leave them behind", "Provide guarded community boat-anchorage zones and assure livelihood protection while evacuating families", "Threaten criminal prosecution only", "Wait until landfall"], ans: 1, exp: "Addressing economic anxiety alongside life-saving evacuation achieves high voluntary compliance." },
+      { q: "An RTI applicant requests disaggregated village-level Census and infrastructure gap data for tribal habitations. Under the RTI Act 2005, you should:", opts: ["Reject citing administrative burden", "Provide accurate, certified records within the mandatory 30-day timeline", "Ask the applicant for personal reasons", "Delay until reminded"], ans: 1, exp: "Public demographic and infrastructure data must be disclosed transparently within 30 days under the RTI Act." },
+      { q: "Subordinate staff in your office repeatedly delay caste and income certificates for students applying for scholarships. What is the best systemic fix?", opts: ["Suspend everyone immediately", "Enforce citizen-charter SLA tracking, daily pending-file audits, and accountability alerts", "Tell students to apply next year", "Handle all certificates personally"], ans: 1, exp: "Systemic SLA monitoring and daily audits eliminate bottlenecks sustainably." },
+      { q: "You discover that a local middleman is charging tribal beneficiaries fees for free government housing forms. What action should you take?", opts: ["Advise beneficiaries to pay less", "File a police complaint against the middleman and launch an awareness drive stating services are free", "Ignore the practice", "Stop accepting forms"], ans: 1, exp: "Legal action against extortion combined with public awareness protects vulnerable citizens." },
+      { q: "When allocating industrial water supply between a new corridor cluster and neighboring agricultural ayacut during a deficit monsoon, what principle guides you?", opts: ["100% water to industries", "Prioritize drinking water and standing agricultural crops per State Water Policy, enforcing industrial recycling", "Stop all water release", "Favor whoever lobbies harder"], ans: 1, exp: "Drinking water and agrarian livelihoods hold statutory priority alongside industrial water recycling mandates." }
+    ];
+
+    const QUESTIONS = [];
+
+    for (let i = 0; i < 75; i++) {
+      const base = seedGeo[i % seedGeo.length];
+      const setNum = Math.floor(i / seedGeo.length) + 1;
+      QUESTIONS.push({
+        sec: "Section A: Human & Economic Geography (India & AP Census)",
+        q: setNum === 1 ? base.q : `[Set ${setNum} - Q${i + 1}] ${base.q}`,
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    for (let i = 0; i < 45; i++) {
+      const popBase = 20 + (i % 15) * 4;
+      const growthPct = 10 + (i % 5) * 5;
+      const newPop = (popBase * (1 + growthPct / 100)).toFixed(1);
+      const maleLit = 70 + (i % 10);
+      const femaleLit = 55 + (i % 8);
+      const gap = maleLit - femaleLit;
+
+      if (i % 3 === 0) {
+        QUESTIONS.push({
+          sec: "Section B: Quantitative Aptitude - Census & Budget Data Interpretation",
+          q: `DI Drill #${i + 1}: A district's population increased from ${popBase} Lakh in 2001 to ${newPop} Lakh in 2011. What is the decadal percentage growth rate?`,
+          opts: [`${growthPct}%`, `${growthPct + 2}%`, `${growthPct - 3}%`, `${growthPct + 5}%`],
+          ans: 0,
+          exp: `Increase = ${newPop} - ${popBase} = ${(newPop - popBase).toFixed(1)} Lakh. Percentage growth = (${(newPop - popBase).toFixed(1)} / ${popBase}) x 100 = ${growthPct}%.`
+        });
+      } else if (i % 3 === 1) {
+        QUESTIONS.push({
+          sec: "Section B: Quantitative Aptitude - Census & Budget Data Interpretation",
+          q: `DI Drill #${i + 1}: In a survey table, Male Literacy is ${maleLit}% and Female Literacy is ${femaleLit}%. What is the gender literacy gap in percentage points?`,
+          opts: [`${gap - 1} percentage points`, `${gap} percentage points`, `${gap + 2} percentage points`, `${gap + 1} percentage points`],
+          ans: 1,
+          exp: `Gender literacy gap = ${maleLit}% - ${femaleLit}% = ${gap} percentage points.`
+        });
+      } else {
+        const urbanPct = 25 + (i % 20);
+        const totalPop = 40;
+        const urbanPop = ((urbanPct / 100) * totalPop).toFixed(1);
+        QUESTIONS.push({
+          sec: "Section B: Quantitative Aptitude - Census & Budget Data Interpretation",
+          q: `DI Drill #${i + 1}: If a region has a total population of ${totalPop} Lakh and its urbanization rate is ${urbanPct}%, what is the urban population in Lakhs?`,
+          opts: [`${(Number(urbanPop) - 1.2).toFixed(1)} Lakh`, `${(Number(urbanPop) + 1.5).toFixed(1)} Lakh`, `${urbanPop} Lakh`, `${(Number(urbanPop) + 2.4).toFixed(1)} Lakh`],
+          ans: 2,
+          exp: `Urban population = ${urbanPct}% of ${totalPop} Lakh = (${urbanPct}/100) x ${totalPop} = ${urbanPop} Lakh.`
+        });
+      }
+    }
+
+    for (let i = 0; i < 30; i++) {
+      const base = seedApt[i % seedApt.length];
+      const caseNum = Math.floor(i / seedApt.length) + 1;
+      QUESTIONS.push({
+        sec: "Section C: Group 1 Administrative & Psychological Aptitude",
+        q: caseNum === 1 ? base.q : `[Case Module ${caseNum} - Q${i + 1}] ${base.q}`,
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    let userAnswers = new Array(150).fill(null);
+    let timeRemaining = 150 * 60;
+    let timerInterval = null;
+    let studentName = "";
+    let examSummaryText = "";
+
+    function startExam() {
+      const input = document.getElementById("student-name").value.trim();
+      if (!input) {
+        alert("Please enter your full name before starting the exam.");
+        return;
+      }
+      studentName = input;
+      document.getElementById("display-name").textContent = studentName;
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      renderQuestions();
+      startTimer();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      let html = "";
+      let currentSec = "";
+      QUESTIONS.forEach((item, idx) => {
+        if (item.sec !== currentSec) {
+          currentSec = item.sec;
+          html += `<div class="section-banner">${currentSec}</div>`;
+        }
+        html += `<div class="q-card">
+          <div class="q-title">Q${idx + 1}. ${item.q}</div>
+          ${item.opts.map((opt, oIdx) => `
+            <label class="opt-label">
+              <input type="radio" name="q${idx}" onchange="recordAnswer(${idx}, ${oIdx})" />
+              (${String.fromCharCode(65 + oIdx)}) ${opt}
+            </label>
+          `).join("")}
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function recordAnswer(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      const answered = userAnswers.filter(v => v !== null).length;
+      document.getElementById("answered-count").textContent = answered;
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        document.getElementById("timer-display").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function confirmSubmit() {
+      if (confirm("Are you sure you want to submit your 150-question exam and generate the Key Book PDF?")) {
+        submitExam();
+      }
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      let correct = 0, wrong = 0, unanswered = 0;
+      let wrongList = [], unansweredList = [], wrongHTML = "", kbHTML = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const correctLetter = String.fromCharCode(65 + item.ans);
+        if (uAns === null) {
+          unanswered++;
+          unansweredList.push(idx + 1);
+        } else if (uAns === item.ans) {
+          correct++;
+        } else {
+          wrong++;
+          wrongList.push(idx + 1);
+          wrongHTML += `<div class="review-item">
+            <div><strong>Q${idx + 1}:</strong> ${item.q}</div>
+            <div style="margin-top:6px;">
+              Your Answer: <strong style="color:var(--danger);">(${String.fromCharCode(65 + uAns)}) ${item.opts[uAns]}</strong> |
+              Correct Answer: <strong style="color:var(--success);">(${correctLetter}) ${item.opts[item.ans]}</strong>
+            </div>
+            <div class="review-exp"><strong>Explanation:</strong> ${item.exp}</div>
+          </div>`;
+        }
+
+        kbHTML += `<div class="kb-item">
+          <strong>Q${idx + 1}.</strong> ${item.q}<br/>
+          <strong>Answer:</strong> (${correctLetter}) ${item.opts[item.ans]} &mdash; <em>${item.exp}</em>
+        </div>`;
+      });
+
+      const finalScore = Math.max(0, (correct * 1) - (wrong * (1 / 3))).toFixed(2);
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-score").textContent = `${finalScore} / 150`;
+      document.getElementById("res-accuracy").textContent = `Accuracy: ${accuracy}%`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unanswered").textContent = unanswered;
+      document.getElementById("wrong-nums").textContent = wrongList.length ? wrongList.join(", ") : "None";
+      document.getElementById("unanswered-nums").textContent = unansweredList.length ? unansweredList.join(", ") : "None";
+      document.getElementById("wrong-review-container").innerHTML = wrongHTML || "Zero wrong answers! Outstanding performance.";
+
+      document.getElementById("kb-meta").textContent = `Student: ${studentName} | Score: ${finalScore}/150 | Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}`;
+      document.getElementById("kb-content").innerHTML = kbHTML;
+
+      examSummaryText = `APPSC Day 13 Mock Test Result\nStudent: ${studentName}\nScore: ${finalScore} / 150\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}\nWrong Qs: ${wrongList.length ? wrongList.join(", ") : "None"}\nUnanswered Qs: ${unansweredList.length ? unansweredList.join(", ") : "None"}`;
+
+      setTimeout(() => { window.print(); }, 600);
+    }
+
+    function sendWhatsApp() {
+      const base = "https://" + "wa.me/";
+      const url = `${base}${TEACHER_WHATSAPP}?text=${encodeURIComponent(examSummaryText)}`;
+      window.open(url, "_blank");
+    }
+
+    function printKeyBook() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
