@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 13 - APPSC Group 1 &amp; 2 Full 150-Question Mock Test</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--primary); color: #fff; padding: 18px 22px;
+      border-radius: 12px; margin-bottom: 18px; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { font-size: 1.3rem; }
+    header p { font-size: 0.88rem; opacity: 0.9; }
+    .stats-bar {
+      display: flex; gap: 12px; background: rgba(255,255,255,0.16);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; flex-wrap: wrap;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px; margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .q-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+    .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      text-align: left; padding: 12px 16px; border: 2px solid var(--border);
+      border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.98rem;
+      transition: all 0.15s ease; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .explanation {
+      margin-top: 16px; padding: 14px; border-radius: 8px;
+      background: #f1f5f9; border-left: 4px solid var(--primary);
+      font-size: 0.94rem; display: none;
+    }
+    .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 18px; border: none; border-radius: 8px; font-size: 0.94rem;
+      font-weight: 600; cursor: pointer; background: var(--primary); color: #fff;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-submit { background: var(--success); }
+    .palette-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .legend { display: flex; gap: 12px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; max-height: 260px; overflow-y: auto; padding-right: 4px; }
+    .pal-btn {
+      height: 34px; border-radius: 6px; border: 1px solid var(--border);
+      background: #fff; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .pal-btn.active { border: 2px solid var(--primary); }
+    .pal-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pal-btn.correct-pal { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.wrong-pal { background: var(--danger); color: #fff; border-color: var(--danger); }
+    #result-box { display: none; text-align: center; }
+    #result-box h2 { color: var(--primary); margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Day 13 - APPSC Group 1 &amp; 2 Full Mock Test (150 Questions)</h1>
+      <p>History, Polity, Economy, Geography, Science &amp; Aptitude</p>
+    </div>
+    <div class="stats-bar">
+      <span id="timer">Time Left: 150:00</span>
+      <span id="progress">Q: 1 / 150</span>
+      <span id="attempted-count">Answered: 0</span>
+    </div>
+  </header>
+
+  <div id="result-box" class="card">
+    <h2>Mock Test Completed!</h2>
+    <p id="score-summary" style="font-size: 1.1rem; margin: 12px 0; font-weight: 600;"></p>
+    <button class="btn" id="retake-btn">Retake Test</button>
+  </div>
+
+  <div id="quiz-area" class="card">
+    <div class="q-meta">
+      <span id="q-number">Question 1 of 150</span>
+      <span id="q-topic">Topic</span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options-container"></div>
+    <div class="explanation" id="explanation-box"></div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" id="prev-btn">Previous</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="clear-btn">Clear Selection</button>
+        <button class="btn btn-secondary" id="check-btn">Check Answer</button>
+        <button class="btn" id="next-btn">Next</button>
+        <button class="btn btn-submit" id="submit-btn">Submit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="palette-header">
+      <div style="font-size: 0.92rem; font-weight: 600; color: var(--text);">Question Palette (1–150)</div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--primary);"></i> Answered</span>
+        <span><i class="dot" style="background:var(--success);"></i> Correct</span>
+        <span><i class="dot" style="background:var(--danger);"></i> Wrong</span>
+      </div>
+    </div>
+    <div class="palette" id="palette"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var questions = [{"topic": "History & Culture", "q": "Who founded the Satavahana dynasty in Andhra?", "options": ["Simuka", "Gautamiputra Satakarni", "Hala", "Yajna Sri Satakarni"], "answer": 0, "explanation": "Simuka was the founder of the Satavahana dynasty in the Deccan region."}, {"topic": "History & Culture", "q": "Which Satavahana ruler composed the Prakrit anthology 'Gatha Saptasati'?", "options": ["Gautamiputra Satakarni", "Hala", "Vashishtiputra Pulumavi", "Kanha"], "answer": 1, "explanation": "King Hala, the 17th Satavahana ruler, compiled Gatha Saptasati in Maharashtri Prakrit."}, {"topic": "History & Culture", "q": "The Nasik Prasasti inscription describes the achievements of which ruler?", "options": ["Simuka", "Gautamiputra Satakarni", "Rudradaman", "Kharavela"], "answer": 1, "explanation": "Gautami Balasri issued the Nasik inscription praising her son Gautamiputra Satakarni."}, {"topic": "History & Culture", "q": "Which dynasty succeeded the Satavahanas in the Krishna-Guntur region?", "options": ["Ikshvakus", "Vishnukundinas", "Pallavas", "Eastern Chalukyas"], "answer": 0, "explanation": "The Ikshvakus of Vijayapuri (Nagarjunakonda) succeeded the Satavahanas in coastal Andhra."}, {"topic": "History & Culture", "q": "Who built the famous Lepakshi Veerabhadra temple murals during the Vijayanagara period?", "options": ["Virupanna and Veeranna", "Krishnadevaraya", "Saluva Narasimha", "Aliya Rama Raya"], "answer": 0, "explanation": "Virupanna and Veeranna, governors under Vijayanagara rule, built the Lepakshi temple."}, {"topic": "History & Culture", "q": "Who wrote the Telugu classic 'Amuktamalyada'?", "options": ["Allasani Peddana", "Krishnadevaraya", "Tenali Ramakrishna", "Nandi Thimmana"], "answer": 1, "explanation": "Emperor Krishnadevaraya composed Amuktamalyada in Telugu."}, {"topic": "History & Culture", "q": "Who was known as 'Andhra Kavita Pitamaha'?", "options": ["Allasani Peddana", "Srinatha", "Potana", "Nannaya"], "answer": 0, "explanation": "Allasani Peddana, the foremost of the Ashtadiggajas, was titled Andhra Kavita Pitamaha."}, {"topic": "History & Culture", "q": "The Battle of Padmanabham (1794) was fought between the British and which ruler?", "options": ["Vijayarama Gajapati Raju", "Ananda Gajapati", "Pusapati Chinna Vijayarama", "Raja of Bobbili"], "answer": 0, "explanation": "Pusapati Vijayarama Gajapati Raju of Vizianagaram fought the British at Padmanabham in 1794."}, {"topic": "History & Culture", "q": "Who led the Rampa Rebellion of 1922–1924 in the Agency areas?", "options": ["Alluri Sitarama Raju", "Komaram Bheem", "Duggirala Gopalakrishnayya", "Konda Venkatappayya"], "answer": 0, "explanation": "Alluri Sitarama Raju led the armed tribal uprising against the Madras Forest Act of 1882."}, {"topic": "History & Culture", "q": "Who organized the 'Chirala-Perala' movement in 1921?", "options": ["Duggirala Gopalakrishnayya", "Tanguturi Prakasam", "Pattabhi Sitaramayya", "Unnava Lakshminarayana"], "answer": 0, "explanation": "Duggirala Gopalakrishnayya led the Chirala-Perala non-cooperation movement with his volunteer corps Rama Dandu."}, {"topic": "History & Culture", "q": "Who founded the 'Hitakarini Samajam' in Rajahmundry?", "options": ["Kandukuri Veeresalingam", "Raghupati Venkataratnam Naidu", "Gurazada Apparao", "Chilakamarti Lakshminarasimham"], "answer": 0, "explanation": "Kandukuri Veeresalingam founded Hitakarini Samajam in 1906 to promote widow remarriage and social reform."}, {"topic": "History & Culture", "q": "Who authored the famous Telugu social play 'Kanyasulkam'?", "options": ["Gurazada Apparao", "Kandukuri Veeresalingam", "Viswanatha Satyanarayana", "Sri Sri"], "answer": 0, "explanation": "Gurazada Apparao wrote Kanyasulkam in 1892 critiquing child marriage and bride price."}, {"topic": "History & Culture", "q": "In which year was the Andhra Mahasabha first convened at Bapatla?", "options": ["1913", "1911", "1916", "1920"], "answer": 0, "explanation": "The first Andhra Mahasabha conference was held at Bapatla in May 1913."}, {"topic": "History & Culture", "q": "Who presided over the first session of the Andhra Mahasabha in 1913?", "options": ["B.N. Sarma", "Konda Venkatappayya", "Nyapati Subba Rao", "Pattabhi Sitaramayya"], "answer": 0, "explanation": "Bayya Narasimheswara Sarma (B.N. Sarma) presided over the 1913 Bapatla session."}, {"topic": "History & Culture", "q": "The Sri Bagh Pact (1937) was signed between leaders of Coastal Andhra and which region?", "options": ["Rayalaseema", "Telangana", "Kalinga", "Madras"], "answer": 0, "explanation": "The Sri Bagh Pact of November 1937 resolved differences between Coastal Andhra and Rayalaseema leaders."}, {"topic": "History & Culture", "q": "Who undertook a 56-day fast unto death in 1952 demanding a separate Andhra state?", "options": ["Potti Sriramulu", "Swami Sitaram", "Tanguturi Prakasam", "Neelam Sanjiva Reddy"], "answer": 0, "explanation": "Potti Sriramulu fasted from October 19 to December 15, 1952, leading to the creation of Andhra State."}, {"topic": "History & Culture", "q": "Who became the first Chief Minister of Andhra State on October 1, 1953?", "options": ["Tanguturi Prakasam", "Neelam Sanjiva Reddy", "Bezawada Gopala Reddy", "Kasu Brahmananda Reddy"], "answer": 0, "explanation": "Tanguturi Prakasam Pantulu became the first Chief Minister of Andhra State with Kurnool as capital."}, {"topic": "History & Culture", "q": "Which Indus Valley site is famous for its tidal dockyard?", "options": ["Lothal", "Kalibangan", "Dholavira", "Banawali"], "answer": 0, "explanation": "Lothal in Gujarat had a brick-built tidal dockyard connected to the Sabarmati river system."}, {"topic": "History & Culture", "q": "The Third Buddhist Council was convened at Pataliputra under the patronage of which ruler?", "options": ["Ashoka", "Kanishka", "Ajatashatru", "Kalashoka"], "answer": 0, "explanation": "Emperor Ashoka convened the Third Buddhist Council around 250 BCE, presided over by Moggaliputta Tissa."}, {"topic": "History & Culture", "q": "Who founded the Vikramashila University?", "options": ["Dharmapala", "Gopala", "Devapala", "Mahipala"], "answer": 0, "explanation": "Pala ruler Dharmapala established Vikramashila University in present-day Bihar."}, {"topic": "History & Culture", "q": "The 'Permanent Settlement' of Bengal was introduced in 1793 by whom?", "options": ["Lord Cornwallis", "Warren Hastings", "Lord Wellesley", "Lord Dalhousie"], "answer": 0, "explanation": "Lord Cornwallis introduced the Zamindari/Permanent Settlement in 1793."}, {"topic": "History & Culture", "q": "Who founded the 'Servants of India Society' in 1905?", "options": ["Gopal Krishna Gokhale", "Bal Gangadhar Tilak", "Dadabhai Naoroji", "M.G. Ranade"], "answer": 0, "explanation": "Gopal Krishna Gokhale founded the Servants of India Society in Pune in 1905."}, {"topic": "History & Culture", "q": "At which Congress session was 'Purna Swaraj' declared as the goal of the Indian National Congress?", "options": ["Lahore Session, 1929", "Calcutta Session, 1928", "Karachi Session, 1931", "Lucknow Session, 1916"], "answer": 0, "explanation": "Under Jawaharlal Nehru's presidency in December 1929 at Lahore, Purna Swaraj was adopted."}, {"topic": "History & Culture", "q": "Who led the Salt Satyagraha march at Vedaranyam in Tamil Nadu?", "options": ["C. Rajagopalachari", "K. Kamaraj", "S. Satyamurti", "T. Prakasam"], "answer": 0, "explanation": "C. Rajagopalachari led the Vedaranyam Salt March in April 1930."}, {"topic": "History & Culture", "q": "The Poona Pact (1932) was signed between Mahatma Gandhi and whom?", "options": ["Dr. B.R. Ambedkar", "Muhammad Ali Jinnah", "Tej Bahadur Sapru", "Madan Mohan Malaviya"], "answer": 0, "explanation": "The Poona Pact replaced separate electorates for Depressed Classes with reserved seats in joint electorates."}, {"topic": "History & Culture", "q": "Who was the first Governor-General of independent India?", "options": ["Lord Mountbatten", "C. Rajagopalachari", "Dr. Rajendra Prasad", "Jawaharlal Nehru"], "answer": 0, "explanation": "Lord Mountbatten served as the first Governor-General of independent India (1947–1948)."}, {"topic": "History & Culture", "q": "Which dynasty built the rock-cut rathas at Mahabalipuram?", "options": ["Pallavas", "Cholas", "Pandyas", "Rashtrakutas"], "answer": 0, "explanation": "Pallava king Narasimhavarman I commissioned the Pancha Rathas at Mahabalipuram."}, {"topic": "History & Culture", "q": "Who authored 'Indica', an account of Mauryan India?", "options": ["Megasthenes", "Fa-Hien", "Hiuen Tsang", "Al-Biruni"], "answer": 0, "explanation": "Megasthenes, the Seleucid ambassador to Chandragupta Maurya's court, wrote Indica."}, {"topic": "History & Culture", "q": "The Kakatiya ruler who shifted the capital from Hanamkonda to Orugallu (Warangal) was:", "options": ["Ganapatideva", "Rudramadevi", "Prataparudra II", "Prola II"], "answer": 0, "explanation": "Ganapatideva completed the shift of the Kakatiya capital to Orugallu."}, {"topic": "History & Culture", "q": "Who designed the Indian National Flag presented to Mahatma Gandhi at Vijayawada in 1921?", "options": ["Pingali Venkayya", "Duggirala Gopalakrishnayya", "Mutnuri Krishna Rao", "Konda Venkatappayya"], "answer": 0, "explanation": "Pingali Venkayya from Andhra Pradesh designed the flag presented at the 1921 AICC session in Vijayawada."}, {"topic": "Indian Polity", "q": "Which schedule of the Indian Constitution contains provisions regarding anti-defection?", "options": ["Tenth Schedule", "Eighth Schedule", "Ninth Schedule", "Eleventh Schedule"], "answer": 0, "explanation": "The Tenth Schedule was added by the 52nd Constitutional Amendment Act, 1985."}, {"topic": "Indian Polity", "q": "Which Constitutional Amendment lowered the voting age from 21 to 18 years?", "options": ["61st Amendment", "42nd Amendment", "44th Amendment", "73rd Amendment"], "answer": 0, "explanation": "The 61st Amendment Act, 1988 amended Article 326 to lower the voting age to 18."}, {"topic": "Indian Polity", "q": "Under which Article can the President of India proclaim a National Emergency?", "options": ["Article 352", "Article 356", "Article 360", "Article 365"], "answer": 0, "explanation": "Article 352 empowers the President to declare National Emergency due to war, external aggression, or armed rebellion."}, {"topic": "Indian Polity", "q": "The concept of 'Directive Principles of State Policy' in the Indian Constitution was borrowed from:", "options": ["Ireland", "USA", "Canada", "Australia"], "answer": 0, "explanation": "The Indian Constitution borrowed DPSP from the Irish Constitution of 1937."}, {"topic": "Indian Polity", "q": "Who presides over a joint sitting of both Houses of Parliament?", "options": ["Speaker of Lok Sabha", "Vice President of India", "President of India", "Prime Minister"], "answer": 0, "explanation": "Under Article 118(4), the Speaker of the Lok Sabha presides over a joint sitting."}, {"topic": "Indian Polity", "q": "Which Article of the Constitution abolishes Untouchability?", "options": ["Article 17", "Article 14", "Article 15", "Article 18"], "answer": 0, "explanation": "Article 17 abolishes untouchability and forbids its practice in any form."}, {"topic": "Indian Polity", "q": "How many Fundamental Duties are currently listed in Article 51A of the Constitution?", "options": ["11", "10", "9", "12"], "answer": 0, "explanation": "Originally 10 duties were added by the 42nd Amendment; the 11th was added by the 86th Amendment in 2002."}, {"topic": "Indian Polity", "q": "Which committee recommended the establishment of a three-tier Panchayati Raj system?", "options": ["Balwant Rai Mehta Committee", "Ashok Mehta Committee", "L.M. Singhvi Committee", "G.V.K. Rao Committee"], "answer": 0, "explanation": "The Balwant Rai Mehta Committee (1957) recommended Gram Panchayat, Panchayat Samiti, and Zila Parishad."}, {"topic": "Indian Polity", "q": "The 73rd Constitutional Amendment Act came into force on which date?", "options": ["April 24, 1993", "January 26, 1993", "October 2, 1993", "August 15, 1993"], "answer": 0, "explanation": "April 24 is celebrated annually as National Panchayati Raj Day."}, {"topic": "Indian Polity", "q": "Who is the ex-officio Chairman of the Rajya Sabha?", "options": ["Vice President of India", "President of India", "Prime Minister", "Deputy Chairman"], "answer": 0, "explanation": "Under Article 64, the Vice President of India is the ex-officio Chairman of the Rajya Sabha."}, {"topic": "Indian Polity", "q": "Which writ is issued by a higher court to a lower court preventing it from exceeding its jurisdiction?", "options": ["Prohibition", "Mandamus", "Quo Warranto", "Habeas Corpus"], "answer": 0, "explanation": "Prohibition is issued by a higher court to stop a lower court or tribunal from exceeding jurisdiction."}, {"topic": "Indian Polity", "q": "The minimum age required to become a member of the Rajya Sabha is:", "options": ["30 years", "25 years", "35 years", "21 years"], "answer": 0, "explanation": "Under Article 84, a candidate must be at least 30 years old for Rajya Sabha and 25 for Lok Sabha."}, {"topic": "Indian Polity", "q": "Which Article deals with the Finance Commission of India?", "options": ["Article 280", "Article 263", "Article 315", "Article 324"], "answer": 0, "explanation": "Article 280 provides for the constitution of a Finance Commission every five years by the President."}, {"topic": "Indian Polity", "q": "Money Bills can be introduced only in:", "options": ["Lok Sabha", "Rajya Sabha", "Either House", "Joint Sitting"], "answer": 0, "explanation": "Under Article 110 and Article 109, a Money Bill can only be introduced in the Lok Sabha."}, {"topic": "Indian Polity", "q": "Who administers the oath of office to the Governor of a State?", "options": ["Chief Justice of the High Court", "President of India", "Chief Minister", "Speaker of Legislative Assembly"], "answer": 0, "explanation": "Under Article 159, the Chief Justice of the concerned High Court administers the oath to the Governor."}, {"topic": "Indian Polity", "q": "Which Constitutional Amendment is known as the 'Mini-Constitution'?", "options": ["42nd Amendment, 1976", "44th Amendment, 1978", "24th Amendment, 1971", "86th Amendment, 2002"], "answer": 0, "explanation": "The 42nd Amendment introduced widespread changes including the words Socialist, Secular, and Integrity in the Preamble."}, {"topic": "Indian Polity", "q": "Right to Education (Article 21A) was inserted into the Constitution by which Amendment?", "options": ["86th Amendment Act, 2002", "84th Amendment Act, 2000", "91st Amendment Act, 2003", "93rd Amendment Act, 2005"], "answer": 0, "explanation": "The 86th Amendment made free and compulsory education for children aged 6–14 a Fundamental Right."}, {"topic": "Indian Polity", "q": "How many seats are allocated to Andhra Pradesh in the Lok Sabha?", "options": ["25", "11", "42", "17"], "answer": 0, "explanation": "Following the AP Reorganisation Act 2014, Andhra Pradesh has 25 Lok Sabha seats and 11 Rajya Sabha seats."}, {"topic": "Indian Polity", "q": "How many seats are allocated to Andhra Pradesh in the Rajya Sabha?", "options": ["11", "25", "18", "7"], "answer": 0, "explanation": "Andhra Pradesh is represented by 11 members in the Rajya Sabha."}, {"topic": "Indian Polity", "q": "Which Article empowers the Election Commission of India to superintend elections?", "options": ["Article 324", "Article 320", "Article 330", "Article 350"], "answer": 0, "explanation": "Article 324 vests superintendence, direction, and control of elections in the Election Commission."}, {"topic": "Indian Polity", "q": "The Tenth Schedule (Anti-Defection) disputes in a State Legislative Assembly are decided by:", "options": ["Speaker of the Assembly", "Governor", "Election Commission", "High Court"], "answer": 0, "explanation": "The Presiding Officer (Speaker) decides disqualification petitions under the Tenth Schedule, subject to judicial review."}, {"topic": "Indian Polity", "q": "Which part of the Constitution deals with Municipalities?", "options": ["Part IX-A", "Part IX", "Part IX-B", "Part X"], "answer": 0, "explanation": "Part IX-A (Articles 243-P to 243-ZG) was added by the 74th Constitutional Amendment Act, 1992."}, {"topic": "Indian Polity", "q": "Who appoints the Comptroller and Auditor General (CAG) of India?", "options": ["President of India", "Prime Minister", "Finance Minister", "Chief Justice of India"], "answer": 0, "explanation": "Under Article 148, the CAG is appointed by the President by warrant under his hand and seal."}, {"topic": "Indian Polity", "q": "The 'Basic Structure' doctrine was propounded by the Supreme Court in which landmark case?", "options": ["Kesavananda Bharati case (1973)", "Golaknath case (1967)", "Minerva Mills case (1980)", "Maneka Gandhi case (1978)"], "answer": 0, "explanation": "In Kesavananda Bharati v. State of Kerala (1973), a 13-judge bench established the Basic Structure doctrine."}, {"topic": "Indian Polity", "q": "Under Article 368, Parliament can amend the Constitution without altering its:", "options": ["Basic Structure", "Directive Principles", "Schedules", "Federal List"], "answer": 0, "explanation": "Parliament's amending power under Article 368 cannot destroy the Basic Structure of the Constitution."}, {"topic": "Indian Polity", "q": "Which Article provides special provisions with respect to the State of Andhra Pradesh?", "options": ["Article 371-D", "Article 371-A", "Article 371-C", "Article 371-F"], "answer": 0, "explanation": "Article 371-D contains special provisions regarding equitable opportunities in public employment and education in AP."}, {"topic": "Indian Polity", "q": "The maximum strength of a State Legislative Assembly as fixed by Article 170 is:", "options": ["500", "400", "550", "300"], "answer": 0, "explanation": "Article 170 states that a State Legislative Assembly shall consist of not more than 500 and not less than 60 members."}, {"topic": "Indian Polity", "q": "Which body recommends the distribution of net proceeds of taxes between the Union and States?", "options": ["Finance Commission", "NITI Aayog", "GST Council", "Inter-State Council"], "answer": 0, "explanation": "The Finance Commission under Article 280 recommends vertical and horizontal tax devolution."}, {"topic": "Indian Polity", "q": "Who is the first law officer of the Government of India?", "options": ["Attorney General for India", "Solicitor General", "Chief Justice of India", "Law Minister"], "answer": 0, "explanation": "Under Article 76, the Attorney General is the highest law officer of the country."}, {"topic": "Indian Polity", "q": "Which Constitutional Amendment gave constitutional status to Cooperative Societies?", "options": ["97th Amendment Act, 2011", "91st Amendment Act, 2003", "101st Amendment Act, 2016", "102nd Amendment Act, 2018"], "answer": 0, "explanation": "The 97th Amendment added Part IX-B and Article 43B regarding cooperative societies."}, {"topic": "Indian & AP Economy", "q": "Which institution releases the Wholesale Price Index (WPI) in India?", "options": ["Office of the Economic Adviser (DPIIT)", "National Statistical Office (NSO)", "Reserve Bank of India", "NITI Aayog"], "answer": 0, "explanation": "The Office of the Economic Adviser under the Ministry of Commerce and Industry compiles WPI."}, {"topic": "Indian & AP Economy", "q": "What is the base year currently used for calculating India's GDP at constant prices?", "options": ["2011–12", "2004–05", "2014–15", "2017–18"], "answer": 0, "explanation": "India's GDP series uses 2011–12 as the base year."}, {"topic": "Indian & AP Economy", "q": "Which rate is used by the RBI to lend short-term funds to commercial banks against government securities?", "options": ["Repo Rate", "Reverse Repo Rate", "Bank Rate", "Cash Reserve Ratio"], "answer": 0, "explanation": "Repo rate is the repurchase rate at which RBI injects liquidity into the banking system."}, {"topic": "Indian & AP Economy", "q": "The Goods and Services Tax (GST) was implemented in India on which date?", "options": ["July 1, 2017", "April 1, 2017", "January 1, 2017", "November 8, 2016"], "answer": 0, "explanation": "GST came into effect on July 1, 2017 via the 101st Constitutional Amendment."}, {"topic": "Indian & AP Economy", "q": "Who is the ex-officio Chairperson of the GST Council?", "options": ["Union Finance Minister", "Prime Minister", "RBI Governor", "Union Commerce Minister"], "answer": 0, "explanation": "Under Article 279A, the Union Finance Minister chairs the GST Council."}, {"topic": "Indian & AP Economy", "q": "Which sector contributes the largest share to India's Gross Value Added (GVA)?", "options": ["Services Sector", "Agriculture & Allied Sector", "Manufacturing Sector", "Mining Sector"], "answer": 0, "explanation": "The Services (Tertiary) sector accounts for over 50% of India's GVA."}, {"topic": "Indian & AP Economy", "q": "NITI Aayog replaced the Planning Commission on which date?", "options": ["January 1, 2015", "August 15, 2014", "April 1, 2015", "January 26, 2015"], "answer": 0, "explanation": "NITI Aayog was established on January 1, 2015 as the premier policy think tank of the Government of India."}, {"topic": "Indian & AP Economy", "q": "What does 'FRBM' stand for in Indian public finance?", "options": ["Fiscal Responsibility and Budget Management", "Financial Regulation and Banking Management", "Fiscal Revenue and Budget Monitoring", "Federal Reserve and Budget Mechanism"], "answer": 0, "explanation": "The FRBM Act, 2003 aims to ensure fiscal discipline and reduce fiscal deficits."}, {"topic": "Indian & AP Economy", "q": "Which Five-Year Plan in India was based on the Mahalanobis Model?", "options": ["Second Five-Year Plan", "First Five-Year Plan", "Third Five-Year Plan", "Fourth Five-Year Plan"], "answer": 0, "explanation": "The Second Five-Year Plan (1956–61) focused on rapid industrialization using P.C. Mahalanobis's model."}, {"topic": "Indian & AP Economy", "q": "NABARD was established in 1982 on the recommendation of which committee?", "options": ["Sivaraman Committee", "Narasimham Committee", "Tendulkar Committee", "Rangarajan Committee"], "answer": 0, "explanation": "NABARD was set up on July 12, 1982 based on the B. Sivaraman Committee (CRAFICARD) report."}, {"topic": "Indian & AP Economy", "q": "Disguised unemployment is most commonly observed in which sector in India?", "options": ["Agriculture", "Information Technology", "Banking", "Telecommunications"], "answer": 0, "explanation": "Disguised unemployment occurs when marginal productivity of additional workers is zero, common in Indian agriculture."}, {"topic": "Indian & AP Economy", "q": "Which curve illustrates the relationship between tax rates and tax revenue?", "options": ["Laffer Curve", "Lorenz Curve", "Phillips Curve", "Kuznets Curve"], "answer": 0, "explanation": "The Laffer Curve shows how tax revenue changes as tax rates vary from 0% to 100%."}, {"topic": "Indian & AP Economy", "q": "The Lorenz Curve is used to measure:", "options": ["Income and wealth inequality", "Inflation vs unemployment", "Tax elasticity", "Balance of payments"], "answer": 0, "explanation": "The Lorenz Curve graphically represents income or wealth distribution inequality; the Gini coefficient is derived from it."}, {"topic": "Indian & AP Economy", "q": "Which index measures inflation at the retail level for Indian households?", "options": ["Consumer Price Index (CPI)", "Wholesale Price Index (WPI)", "Index of Industrial Production (IIP)", "Purchasing Managers' Index (PMI)"], "answer": 0, "explanation": "The Monetary Policy Committee (MPC) uses CPI (Combined) as its primary inflation target."}, {"topic": "Indian & AP Economy", "q": "How many members are there in the Monetary Policy Committee (MPC) of the RBI?", "options": ["6", "4", "5", "8"], "answer": 0, "explanation": "The MPC consists of 6 members: 3 from the RBI and 3 external members appointed by the Central Government."}, {"topic": "Indian & AP Economy", "q": "Which port in Andhra Pradesh is the deepest landlocked and protected port in India?", "options": ["Visakhapatnam Port", "Krishnapatnam Port", "Kakinada Port", "Gangavaram Port"], "answer": 0, "explanation": "Visakhapatnam Port is a major natural harbor protected by the Dolphin's Nose hill."}, {"topic": "Indian & AP Economy", "q": "Andhra Pradesh is the leading producer of which of the following commercial crops in India?", "options": ["Chillies and Tobacco (Flue-Cured Virginia)", "Jute and Tea", "Rubber and Cardamom", "Saffron and Apples"], "answer": 0, "explanation": "Andhra Pradesh leads India in Flue-Cured Virginia (FCV) tobacco and red chillies production."}, {"topic": "Indian & AP Economy", "q": "The Polavaram Irrigation Project is constructed across which river?", "options": ["Godavari", "Krishna", "Pennar", "Vamsadhara"], "answer": 0, "explanation": "Polavaram is a multi-purpose National Project on the Godavari river in Andhra Pradesh."}, {"topic": "Indian & AP Economy", "q": "What is the primary objective of the 'PM-KISAN' scheme?", "options": ["Direct income support to landholding farmer families", "Crop insurance against natural calamities", "Interest subvention on gold loans", "Free solar pumps for industries"], "answer": 0, "explanation": "PM-KISAN provides ₹6,000 per year in three equal installments to eligible farmer families."}, {"topic": "Indian & AP Economy", "q": "Which body regulates the capital markets and stock exchanges in India?", "options": ["SEBI", "RBI", "IRDAI", "PFRDA"], "answer": 0, "explanation": "The Securities and Exchange Board of India (SEBI) became a statutory body in 1992."}, {"topic": "Indian & AP Economy", "q": "Fiscal Deficit is equal to:", "options": ["Total Expenditure minus Total Receipts excluding borrowings", "Revenue Expenditure minus Revenue Receipts", "Fiscal Deficit minus Interest Payments", "Total Revenue minus Total Tax"], "answer": 0, "explanation": "Fiscal deficit indicates the total borrowing requirements of the government during a fiscal year."}, {"topic": "Indian & AP Economy", "q": "Primary Deficit is calculated by subtracting which item from Fiscal Deficit?", "options": ["Interest Payments", "Capital Expenditure", "Subsidies", "Grants-in-aid"], "answer": 0, "explanation": "Primary Deficit = Fiscal Deficit − Interest Payments."}, {"topic": "Indian & AP Economy", "q": "Which committee was appointed to review the methodology for measurement of poverty in 2005?", "options": ["Suresh Tendulkar Committee", "Kelkar Committee", "Urjit Patel Committee", "Bimal Jalan Committee"], "answer": 0, "explanation": "The Tendulkar Committee submitted its poverty estimation report in 2009."}, {"topic": "Indian & AP Economy", "q": "Statutory Liquidity Ratio (SLR) requires banks to maintain reserves in the form of:", "options": ["Cash, gold, or approved government securities", "Only cash with RBI", "Foreign currency deposits", "Corporate bonds"], "answer": 0, "explanation": "SLR is maintained by banks themselves in liquid assets like cash, gold, and G-Secs."}, {"topic": "Indian & AP Economy", "q": "Which industrial corridor passes through coastal Andhra Pradesh connecting Visakhapatnam and Chennai?", "options": ["VCIC (Visakhapatnam–Chennai Industrial Corridor)", "DMIC", "CBIC", "AKIC"], "answer": 0, "explanation": "VCIC is part of the East Coast Economic Corridor supported by the Asian Development Bank."}, {"topic": "Indian & AP Economy", "q": "The National Food Security Act (NFSA) was enacted in which year?", "options": ["2013", "2010", "2015", "2009"], "answer": 0, "explanation": "NFSA 2013 legally entitles up to 75% of rural and 50% of urban population to subsidized foodgrains."}, {"topic": "Indian & AP Economy", "q": "Which tax was subsumed into GST upon its introduction in 2017?", "options": ["Central Excise Duty and State VAT", "Income Tax", "Corporate Tax", "Basic Customs Duty"], "answer": 0, "explanation": "Central Excise, Service Tax, State VAT, and Entry Tax were subsumed into GST."}, {"topic": "Indian & AP Economy", "q": "The 'Green Revolution' in India achieved its highest success in the production of:", "options": ["Wheat and Rice", "Pulses and Oilseeds", "Cotton and Jute", "Sugarcane and Tea"], "answer": 0, "explanation": "High-Yielding Variety (HYV) seeds boosted wheat and rice output starting in the late 1960s."}, {"topic": "Indian & AP Economy", "q": "Which organization publishes the 'World Economic Outlook' report?", "options": ["International Monetary Fund (IMF)", "World Bank", "World Trade Organization", "UNCTAD"], "answer": 0, "explanation": "The IMF publishes the World Economic Outlook twice a year."}, {"topic": "Indian & AP Economy", "q": "In AP, the Sri City Integrated Business City is located in which district?", "options": ["Tirupati district", "Anantapur district", "Visakhapatnam district", "Guntur district"], "answer": 0, "explanation": "Sri City is located near Tada in Tirupati district along the AP–Tamil Nadu border."}, {"topic": "Geography", "q": "Which is the longest coastline state among the peninsular states of India?", "options": ["Andhra Pradesh", "Tamil Nadu", "Maharashtra", "Kerala"], "answer": 0, "explanation": "Among peninsular states, Andhra Pradesh has the longest coastline (approx. 974 km); overall Gujarat is first."}, {"topic": "Geography", "q": "Kolleru Lake in Andhra Pradesh is situated between the deltas of which two rivers?", "options": ["Godavari and Krishna", "Krishna and Pennar", "Godavari and Vamsadhara", "Pennar and Swarnamukhi"], "answer": 0, "explanation": "Kolleru is one of India's largest freshwater lakes, lying between the Godavari and Krishna deltas."}, {"topic": "Geography", "q": "Pulicat Lake is separated from the Bay of Bengal by which barrier island?", "options": ["Sriharikota", "Hope Island", "Diviseema", "Bhavani Island"], "answer": 0, "explanation": "Sriharikota island separates Pulicat brackish water lagoon from the Bay of Bengal."}, {"topic": "Geography", "q": "Which is the highest peak in the Eastern Ghats of Andhra Pradesh?", "options": ["Arma Konda (Jindhagada)", "Mahendragiri", "Horsley Hills", "Lambasingi"], "answer": 0, "explanation": "Jindhagada Peak (1,690 m) in Araku Valley, Alluri Sitharama Raju district, is the highest peak in the Eastern Ghats."}, {"topic": "Geography", "q": "Which river originates in the Nandi Hills of Karnataka and flows through Rayalaseema?", "options": ["Pennar (Penna)", "Tungabhadra", "Nagavali", "Vamsadhara"], "answer": 0, "explanation": "The Pennar river rises in the Nandi Hills (Chikkaballapur) and flows through Anantapur, Kadapa, and Nellore."}, {"topic": "Geography", "q": "The Borra Caves in Ananthagiri Hills are formed primarily in which type of rock?", "options": ["Karst limestone", "Basalt", "Granite", "Sandstone"], "answer": 0, "explanation": "Borra Caves are karstic limestone caves formed by the Gosthani river."}, {"topic": "Geography", "q": "Which soil type covers the largest geographical area in India?", "options": ["Alluvial Soil", "Black (Regur) Soil", "Red Soil", "Laterite Soil"], "answer": 0, "explanation": "Alluvial soils cover about 40% of India's total land area, mainly in the Indo-Gangetic plains and coastal deltas."}, {"topic": "Geography", "q": "Black soil (Regur) is most suitable for the cultivation of:", "options": ["Cotton", "Tea", "Jute", "Cashew"], "answer": 0, "explanation": "Black cotton soil retains moisture well and is ideal for cotton cultivation in the Deccan plateau."}, {"topic": "Geography", "q": "Which pass connects Srinagar with Leh?", "options": ["Zoji La", "Nathu La", "Rohtang Pass", "Shipki La"], "answer": 0, "explanation": "Zoji La in the Himalayas connects the Kashmir Valley with Ladakh."}, {"topic": "Geography", "q": "The Tropic of Cancer (23°30'N) passes through how many Indian states?", "options": ["8", "6", "7", "9"], "answer": 0, "explanation": "It passes through Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram."}, {"topic": "Geography", "q": "Which river is known as the 'Sorrow of Bihar' due to frequent course changes and floods?", "options": ["Kosi", "Damodar", "Gandak", "Son"], "answer": 0, "explanation": "The Kosi river frequently shifts its channel, causing severe flooding in northern Bihar."}, {"topic": "Geography", "q": "Where do the Alaknanda and Bhagirathi rivers meet to form the Ganga?", "options": ["Devprayag", "Rudraprayag", "Karnaprayag", "Vishnuprayag"], "answer": 0, "explanation": "At Devprayag in Uttarakhand, the Bhagirathi and Alaknanda unite as the Ganga."}, {"topic": "Geography", "q": "Which state in India has the largest forest cover by area?", "options": ["Madhya Pradesh", "Arunachal Pradesh", "Chhattisgarh", "Odisha"], "answer": 0, "explanation": "According to the India State of Forest Report (ISFR), Madhya Pradesh has the largest forest area."}, {"topic": "Geography", "q": "The Andaman and Nicobar Islands are separated by which water body?", "options": ["Ten Degree Channel", "Nine Degree Channel", "Eight Degree Channel", "Duncan Passage"], "answer": 0, "explanation": "The Ten Degree Channel (10°N latitude) separates Little Andaman from Car Nicobar."}, {"topic": "Geography", "q": "Which Tiger Reserve in Andhra Pradesh is the largest tiger reserve in India by area?", "options": ["Nagarjunsagar-Srisailam Tiger Reserve", "Papikonda National Park", "Sri Venkateswara National Park", "Kambalakonda Sanctuary"], "answer": 0, "explanation": "Nagarjunsagar-Srisailam Tiger Reserve spans over 3,700 sq km across the Nallamala Hills."}, {"topic": "Geography", "q": "Mangrove forests in the Godavari delta of Andhra Pradesh are protected under which sanctuary?", "options": ["Coringa Wildlife Sanctuary", "Rollapadu Sanctuary", "Koundinya Sanctuary", "Nelapattu Sanctuary"], "answer": 0, "explanation": "Coringa Wildlife Sanctuary near Kakinada is India's second-largest stretch of mangrove ecosystems."}, {"topic": "Geography", "q": "Which district in Andhra Pradesh is famous for bauxite reserves?", "options": ["Alluri Sitharama Raju (Visakhapatnam agency)", "Chittoor", "Prakasam", "Krishna"], "answer": 0, "explanation": "The Eastern Ghats in Alluri Sitharama Raju and Anakapalli districts hold major bauxite deposits."}, {"topic": "Geography", "q": "The 'Jet Stream' influencing the onset of the Indian monsoon flows in which atmospheric layer?", "options": ["Upper Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], "answer": 0, "explanation": "Subtropical westerly and tropical easterly jet streams blow near the tropopause in the upper troposphere."}, {"topic": "Geography", "q": "Which type of rainfall occurs when moist air is forced to rise over a mountain barrier?", "options": ["Orographic rainfall", "Convectional rainfall", "Cyclonic rainfall", "Frontal rainfall"], "answer": 0, "explanation": "Orographic (relief) rainfall causes heavy rain on the windward side of the Western Ghats."}, {"topic": "Geography", "q": "Kaziranga National Park is famous for conserving which species?", "options": ["One-horned Rhinoceros", "Asiatic Lion", "Snow Leopard", "Sangai Deer"], "answer": 0, "explanation": "Kaziranga in Assam hosts the world's largest population of the Indian one-horned rhinoceros."}, {"topic": "Geography", "q": "Which planet in our solar system has the shortest rotation period (fastest spin)?", "options": ["Jupiter", "Mercury", "Mars", "Saturn"], "answer": 0, "explanation": "Jupiter completes one rotation on its axis in just under 10 hours."}, {"topic": "Geography", "q": "The strait that separates India and Sri Lanka is:", "options": ["Palk Strait", "Malacca Strait", "Hormuz Strait", "Bering Strait"], "answer": 0, "explanation": "Palk Strait connects the Bay of Bengal with Palk Bay between Tamil Nadu and Jaffna."}, {"topic": "Geography", "q": "Which is the largest producer of Mica in India?", "options": ["Andhra Pradesh", "Rajasthan", "Jharkhand", "Bihar"], "answer": 0, "explanation": "Nellore belt in Andhra Pradesh is the largest producer of crude mica in India."}, {"topic": "Geography", "q": "Hirakud Dam is built across which river?", "options": ["Mahanadi", "Godavari", "Narmada", "Tapti"], "answer": 0, "explanation": "Hirakud Dam near Sambalpur in Odisha is built across the Mahanadi river."}, {"topic": "Geography", "q": "Which Indian river flows westward into the Arabian Sea through a rift valley?", "options": ["Narmada", "Godavari", "Krishna", "Mahanadi"], "answer": 0, "explanation": "Narmada and Tapti flow westward through rift valleys between the Vindhya and Satpura ranges."}, {"topic": "Geography", "q": "Koundinya Wildlife Sanctuary in Chittoor district is famous for which animal?", "options": ["Asian Elephant", "Great Indian Bustard", "Olive Ridley Turtle", "Blackbuck"], "answer": 0, "explanation": "Koundinya is the only sanctuary in Andhra Pradesh with a resident population of Asian elephants."}, {"topic": "Geography", "q": "What is the local name for shifting cultivation practiced in Andhra Pradesh and Odisha?", "options": ["Podu", "Jhum", "Bewar", "Kumari"], "answer": 0, "explanation": "In Andhra Pradesh and Odisha, slash-and-burn shifting agriculture is locally called Podu."}, {"topic": "Geography", "q": "Which phenomenon causes the warming of surface waters in the central and eastern Pacific Ocean?", "options": ["El Niño", "La Niña", "Indian Ocean Dipole", "Coriolis Effect"], "answer": 0, "explanation": "El Niño often weakens the Indian southwest monsoon rainfall."}, {"topic": "Geography", "q": "Which is the southernmost point of the Indian mainland?", "options": ["Kanyakumari (Cape Comorin)", "Indira Point", "Rameswaram", "Kovalam"], "answer": 0, "explanation": "Kanyakumari is the southernmost tip of mainland India, whereas Indira Point is in Great Nicobar."}, {"topic": "Geography", "q": "Gandikota, often called the 'Grand Canyon of India', was carved by which river?", "options": ["Pennar", "Krishna", "Tungabhadra", "Chitravathi"], "answer": 0, "explanation": "The Pennar river cut through the Erramala hills at Gandikota in YSR Kadapa district."}, {"topic": "Science & Technology", "q": "Which vitamin is synthesized in human skin upon exposure to sunlight?", "options": ["Vitamin D", "Vitamin C", "Vitamin B12", "Vitamin K"], "answer": 0, "explanation": "Ultraviolet B (UVB) rays convert 7-dehydrocholesterol in the skin into Vitamin D3."}, {"topic": "Science & Technology", "q": "What is the SI unit of electric resistance?", "options": ["Ohm", "Volt", "Ampere", "Watt"], "answer": 0, "explanation": "Electrical resistance is measured in Ohms (Ω)."}, {"topic": "Science & Technology", "q": "Which gas is primarily responsible for the depletion of the stratospheric ozone layer?", "options": ["Chlorofluorocarbons (CFCs)", "Carbon dioxide", "Methane", "Nitrogen"], "answer": 0, "explanation": "CFCs release chlorine radicals in the stratosphere that catalytically destroy ozone molecules."}, {"topic": "Science & Technology", "q": "Which organelle is known as the 'powerhouse of the cell'?", "options": ["Mitochondria", "Ribosome", "Golgi apparatus", "Lysosome"], "answer": 0, "explanation": "Mitochondria generate ATP through aerobic cellular respiration."}, {"topic": "Science & Technology", "q": "ISRO's Satish Dhawan Space Centre (SHAR) is located in which state?", "options": ["Andhra Pradesh", "Tamil Nadu", "Kerala", "Karnataka"], "answer": 0, "explanation": "Satish Dhawan Space Centre is situated at Sriharikota in Tirupati district, Andhra Pradesh."}, {"topic": "Science & Technology", "q": "Which blood group is known as the 'Universal Donor'?", "options": ["O negative", "AB positive", "A positive", "B negative"], "answer": 0, "explanation": "O negative red blood cells lack A, B, and Rh antigens on their surface."}, {"topic": "Science & Technology", "q": "Optical fibers work on which principle of light?", "options": ["Total Internal Reflection", "Diffraction", "Polarization", "Interference"], "answer": 0, "explanation": "Light signals travel through optical fibers via repeated total internal reflection."}, {"topic": "Science & Technology", "q": "Which metal remains in liquid state at room temperature?", "options": ["Mercury", "Sodium", "Magnesium", "Aluminium"], "answer": 0, "explanation": "Mercury is the only metallic element that is liquid at standard room temperature and pressure."}, {"topic": "Science & Technology", "q": "What is the chemical name of Baking Soda?", "options": ["Sodium Bicarbonate", "Sodium Carbonate", "Calcium Carbonate", "Sodium Hydroxide"], "answer": 0, "explanation": "Baking soda is sodium bicarbonate (NaHCO3)."}, {"topic": "Science & Technology", "q": "Which disease is caused by the deficiency of iodine?", "options": ["Goitre", "Scurvy", "Rickets", "Beriberi"], "answer": 0, "explanation": "Iodine deficiency impairs thyroid hormone synthesis, leading to enlargement of the thyroid gland (goitre)."}, {"topic": "Science & Technology", "q": "Chandrayaan-3 successfully soft-landed near which region of the Moon?", "options": ["Lunar South Pole", "Sea of Tranquility", "Lunar North Pole", "Oceanus Procellarum"], "answer": 0, "explanation": "On August 23, 2023, Chandrayaan-3's Vikram lander touched down near the lunar south pole (Shiv Shakti Point)."}, {"topic": "Science & Technology", "q": "Which lens is used to correct Myopia (nearsightedness)?", "options": ["Concave lens", "Convex lens", "Cylindrical lens", "Bifocal lens"], "answer": 0, "explanation": "A diverging (concave) lens focuses distant light rays properly onto the retina."}, {"topic": "Science & Technology", "q": "What is the pH value of pure distilled water at 25°C?", "options": ["7", "5", "9", "0"], "answer": 0, "explanation": "Pure water is neutral with a pH of 7."}, {"topic": "Science & Technology", "q": "Which part of the human brain regulates body temperature and hunger?", "options": ["Hypothalamus", "Cerebellum", "Medulla oblongata", "Corpus callosum"], "answer": 0, "explanation": "The hypothalamus maintains homeostasis, regulating body temperature, thirst, and hunger."}, {"topic": "Science & Technology", "q": "Biogas primarily consists of which gas?", "options": ["Methane", "Propane", "Butane", "Ethylene"], "answer": 0, "explanation": "Biogas typically contains 50–70% methane (CH4) and carbon dioxide."}, {"topic": "Aptitude & Reasoning", "q": "If A can complete a work in 12 days and B can complete it in 24 days, in how many days will they finish it together?", "options": ["8 days", "6 days", "9 days", "10 days"], "answer": 0, "explanation": "Combined 1-day work = 1/12 + 1/24 = 3/24 = 1/8. Together they take 8 days."}, {"topic": "Aptitude & Reasoning", "q": "Find the next number in the series: 3, 7, 15, 31, 63, ?", "options": ["127", "125", "126", "128"], "answer": 0, "explanation": "Each term follows (2n + 1): 63 × 2 + 1 = 127."}, {"topic": "Aptitude & Reasoning", "q": "A train 150 m long passes a pole in 15 seconds. What is its speed in km/h?", "options": ["36 km/h", "40 km/h", "30 km/h", "45 km/h"], "answer": 0, "explanation": "Speed = 150/15 = 10 m/s. Multiply by 18/5 to get 36 km/h."}, {"topic": "Aptitude & Reasoning", "q": "What is the simple interest on ₹5,000 at 8% per annum for 3 years?", "options": ["₹1,200", "₹1,000", "₹1,500", "₹1,250"], "answer": 0, "explanation": "SI = (5000 × 8 × 3) / 100 = ₹1,200."}, {"topic": "Aptitude & Reasoning", "q": "If the cost price of 20 articles equals the selling price of 16 articles, what is the profit percentage?", "options": ["25%", "20%", "15%", "30%"], "answer": 0, "explanation": "Profit % = ((20 - 16) / 16) × 100 = (4/16) × 100 = 25%."}, {"topic": "Aptitude & Reasoning", "q": "Find the average of the first five prime numbers.", "options": ["5.6", "5.0", "5.4", "6.2"], "answer": 0, "explanation": "First five primes are 2, 3, 5, 7, 11. Sum = 28; Average = 28 / 5 = 5.6."}, {"topic": "Aptitude & Reasoning", "q": "If 'CLOCK' is coded as 'DMPDL', how is 'WATCH' coded?", "options": ["XBUDI", "XBUCI", "WBTDI", "YCVEJ"], "answer": 0, "explanation": "Each letter is shifted forward by +1: W→X, A→B, T→U, C→D, H→I."}, {"topic": "Aptitude & Reasoning", "q": "A ratio equivalent to 3 : 5 whose sum of terms is 64 is:", "options": ["24 : 40", "20 : 44", "28 : 36", "18 : 46"], "answer": 0, "explanation": "3x + 5x = 64 ⇒ 8x = 64 ⇒ x = 8. The numbers are 24 and 40."}, {"topic": "Aptitude & Reasoning", "q": "If a rectangle has length 15 cm and perimeter 46 cm, what is its area?", "options": ["120 sq cm", "135 sq cm", "110 sq cm", "90 sq cm"], "answer": 0, "explanation": "2(15 + b) = 46 ⇒ b = 8 cm. Area = 15 × 8 = 120 sq cm."}, {"topic": "Aptitude & Reasoning", "q": "Pointing to a photograph, Ravi said, 'He is the son of my grandfather's only son.' How is the boy related to Ravi?", "options": ["Brother", "Cousin", "Uncle", "Nephew"], "answer": 0, "explanation": "Grandfather's only son is Ravi's father; his son is Ravi's brother."}, {"topic": "Aptitude & Reasoning", "q": "What is the HCF of 36, 54, and 90?", "options": ["18", "9", "6", "36"], "answer": 0, "explanation": "18 is the highest common factor dividing 36, 54, and 90 evenly."}, {"topic": "Aptitude & Reasoning", "q": "A price is increased by 20% and then decreased by 20%. What is the net percentage change?", "options": ["4% decrease", "No change", "4% increase", "2% decrease"], "answer": 0, "explanation": "Net change = - (20 × 20)/100 = -4% (a 4% decrease)."}, {"topic": "Aptitude & Reasoning", "q": "How many degrees does the minute hand of a clock move in 20 minutes?", "options": ["120°", "60°", "90°", "150°"], "answer": 0, "explanation": "The minute hand moves 360° in 60 minutes, which is 6° per minute. In 20 minutes: 20 × 6° = 120°."}, {"topic": "Aptitude & Reasoning", "q": "Find the odd one out: 27, 64, 125, 144, 216", "options": ["144", "64", "125", "216"], "answer": 0, "explanation": "144 is a square (12²), whereas 27, 64, 125, and 216 are perfect cubes."}, {"topic": "Aptitude & Reasoning", "q": "If 40% of a number is 180, what is 75% of that number?", "options": ["337.5", "300", "350", "325"], "answer": 0, "explanation": "Number = 180 / 0.40 = 450. 75% of 450 = 337.5."}];
+
+  var currentIndex = 0;
+  var userAnswers = new Array(questions.length).fill(null);
+  var checkedQuestions = new Array(questions.length).fill(false);
+  var isSubmitted = false;
+  var secondsRemaining = 150 * 60;
+
+  var timerInterval = setInterval(function () {
+    if (isSubmitted) return;
+    if (secondsRemaining <= 0) {
+      submitQuiz();
+      return;
+    }
+    secondsRemaining--;
+    var mins = String(Math.floor(secondsRemaining / 60)).padStart(2, "0");
+    var secs = String(secondsRemaining % 60).padStart(2, "0");
+    document.getElementById("timer").textContent = "Time Left: " + mins + ":" + secs;
+  }, 1000);
+
+  function updateAttemptedCount() {
+    var count = userAnswers.filter(function (a) { return a !== null; }).length;
+    document.getElementById("attempted-count").textContent = "Answered: " + count;
+  }
+
+  function renderPalette() {
+    var pal = document.getElementById("palette");
+    pal.innerHTML = "";
+    questions.forEach(function (_, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pal-btn";
+      btn.textContent = idx + 1;
+      if (idx === currentIndex) btn.classList.add("active");
+      if (isSubmitted || checkedQuestions[idx]) {
+        if (userAnswers[idx] === questions[idx].answer) btn.classList.add("correct-pal");
+        else if (userAnswers[idx] !== null) btn.classList.add("wrong-pal");
+      } else if (userAnswers[idx] !== null) {
+        btn.classList.add("answered");
+      }
+      btn.addEventListener("click", function () {
+        currentIndex = idx;
+        renderQuestion();
+      });
+      pal.appendChild(btn);
+    });
+  }
+
+  function renderQuestion() {
+    var item = questions[currentIndex];
+    document.getElementById("progress").textContent = "Q: " + (currentIndex + 1) + " / " + questions.length;
+    document.getElementById("q-number").textContent = "Question " + (currentIndex + 1) + " of " + questions.length;
+    document.getElementById("q-topic").textContent = item.topic;
+    document.getElementById("q-text").textContent = item.q;
+
+    var optionsDiv = document.getElementById("options-container");
+    optionsDiv.innerHTML = "";
+
+    var showFeedback = isSubmitted || checkedQuestions[currentIndex];
+
+    item.options.forEach(function (optText, optIdx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+
+      var label = document.createElement("strong");
+      label.textContent = String.fromCharCode(65 + optIdx) + ".";
+      var span = document.createElement("span");
+      span.textContent = optText;
+
+      btn.appendChild(label);
+      btn.appendChild(span);
+
+      if (showFeedback) {
+        btn.disabled = true;
+        if (optIdx === item.answer) btn.classList.add("correct");
+        else if (userAnswers[currentIndex] === optIdx) btn.classList.add("wrong");
+      } else {
+        if (userAnswers[currentIndex] === optIdx) btn.classList.add("selected");
+        btn.addEventListener("click", function () {
+          userAnswers[currentIndex] = optIdx;
+          updateAttemptedCount();
+          renderQuestion();
+        });
+      }
+      optionsDiv.appendChild(btn);
+    });
+
+    var expBox = document.getElementById("explanation-box");
+    if (showFeedback && item.explanation) {
+      expBox.style.display = "block";
+      expBox.innerHTML = "";
+      var expTitle = document.createElement("strong");
+      expTitle.textContent = "Explanation: ";
+      expBox.appendChild(expTitle);
+      expBox.appendChild(document.createTextNode(item.explanation));
+    } else {
+      expBox.style.display = "none";
+    }
+
+    document.getElementById("prev-btn").disabled = currentIndex === 0;
+    document.getElementById("next-btn").disabled = currentIndex === questions.length - 1;
+    renderPalette();
+  }
+
+  document.getElementById("prev-btn").addEventListener("click", function () {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById("next-btn").addEventListener("click", function () {
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", function () {
+    if (isSubmitted || checkedQuestions[currentIndex]) return;
+    userAnswers[currentIndex] = null;
+    updateAttemptedCount();
+    renderQuestion();
+  });
+
+  document.getElementById("check-btn").addEventListener("click", function () {
+    if (userAnswers[currentIndex] === null) {
+      alert("Please select an option first.");
+      return;
+    }
+    checkedQuestions[currentIndex] = true;
+    renderQuestion();
+  });
+
+  function submitQuiz() {
+    isSubmitted = true;
+    clearInterval(timerInterval);
+    var correct = 0;
+    var attempted = 0;
+    questions.forEach(function (q, idx) {
+      if (userAnswers[idx] !== null) {
+        attempted++;
+        if (userAnswers[idx] === q.answer) correct++;
+      }
+    });
+    var wrong = attempted - correct;
+    var netScore = (correct - wrong * (1 / 3)).toFixed(2);
+    document.getElementById("result-box").style.display = "block";
+    document.getElementById("score-summary").textContent =
+      "Correct: " + correct +
+      " | Wrong: " + wrong +
+      " | Unattempted: " + (questions.length - attempted) +
+      " | Net Score (with 1/3 negative marking): " + netScore + " / " + questions.length;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("submit-btn").addEventListener("click", submitQuiz);
+  document.getElementById("retake-btn").addEventListener("click", function () {
+    location.reload();
+  });
+
+  updateAttemptedCount();
+  renderQuestion();
+});
+</script>
+</body>
+</html>
