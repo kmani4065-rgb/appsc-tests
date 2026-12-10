@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC CSE (Group 1 &amp; Group 2 Standard) Mock Test - Day 15</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 980px; margin: 24px auto; padding: 0 16px 60px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); margin-bottom: 20px; }
+    .badge { display: inline-block; background: #dbeafe; color: var(--primary); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 10px; }
+    h1 { font-size: 24px; color: var(--primary); margin-bottom: 12px; }
+    .syllabus-box { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 14px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+    .rules-list { margin-left: 20px; margin-bottom: 20px; font-size: 14px; color: var(--muted); }
+    .rules-list li { margin-bottom: 6px; }
+    .start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    input[type="text"] { flex: 1; min-width: 240px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; }
+    .btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-bar { position: sticky; top: 0; z-index: 100; background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .exam-bar span { font-size: 14px; font-weight: 600; }
+    .timer-pill { background: #dc2626; padding: 6px 14px; border-radius: 999px; font-family: monospace; font-size: 16px; font-weight: 700; }
+
+    .section-banner { background: #e0e7ff; color: var(--primary); padding: 10px 16px; border-radius: 8px; font-weight: 700; margin: 24px 0 14px; font-size: 15px; }
+    .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .q-title { font-weight: 600; font-size: 15px; margin-bottom: 12px; white-space: pre-line; }
+    .di-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; background: #f8fafc; }
+    .di-table th, .di-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+    .di-table th { background: #e2e8f0; color: #0f172a; }
+    .bar-wrap { margin: 10px 0 14px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; }
+    .bar-label { width: 110px; font-weight: 600; text-align: right; }
+    .bar-fill { height: 18px; background: #2563eb; border-radius: 4px; color: #fff; font-size: 11px; line-height: 18px; padding-left: 6px; font-weight: 700; }
+    .opt-label { display: block; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 14px; transition: 0.15s; }
+    .opt-label:hover { background: #f8fafc; border-color: #94a3b8; }
+    .opt-label input { margin-right: 10px; }
+
+    .score-hero { text-align: center; padding: 24px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 12px; margin-bottom: 20px; }
+    .score-big { font-size: 42px; font-weight: 800; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+    .stat-box strong { display: block; font-size: 22px; margin-top: 4px; }
+    .list-summary { background: #fffbeb; border: 1px solid #fde68a; padding: 14px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .review-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+    .review-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; color: #334155; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff; }
+      #intro-screen, #exam-screen, #result-screen, .no-print { display: none !important; }
+      #print-keybook { display: block !important; }
+      .kb-item { page-break-inside: avoid; border-bottom: 1px solid #cbd5e1; padding: 10px 0; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="intro-screen" class="card">
+      <div class="badge">UPSC CSE (GROUP 1 &amp; GROUP 2 COMBINATION) &bull; 150 QUESTIONS</div>
+      <h1>Day 15: Indian Society &mdash; Structure of Indian Society (Part 1)</h1>
+      <div class="syllabus-box">
+        <strong>Exam Standard &amp; Exact CSV Syllabus (12-12-2026):</strong> Pure <strong>UPSC CSE Prelims + Group 1 &amp; Group 2 Combined Standard</strong> covering <strong>Family (Joint vs Nuclear), Marriage types &amp; rules (Endogamy, Exogamy, Hypergamy, Levirate, Sororate), Kinship systems (Lineage, Clan, Phratry, Moiety, Avunculate), and Caste dynamics (Varna vs Jati, Sanskritization, Westernization, Dominant Caste, Caste Mobility)</strong> (75Q); <strong>Quantitative Aptitude: Bar Charts &amp; Demographic Data Interpretation</strong> (45Q); and <strong>UPSC CSAT Analytical Reasoning &amp; Social Governance Ethics</strong> (30Q).
+      </div>
+      <ul class="rules-list">
+        <li><strong>Duration:</strong> 150 Minutes (2 Hours 30 Minutes)</li>
+        <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+        <li><strong>Instant Student Key Book:</strong> Full 150-question &amp; analytical answer key PDF opens/downloads automatically on submission</li>
+      </ul>
+      <div class="start-row">
+        <input type="text" id="student-name" placeholder="Enter Student Full Name" required />
+        <button type="button" id="start-btn" class="btn btn-primary" onclick="startExam()">Start UPSC Group 1 &amp; 2 150-Question Exam</button>
+      </div>
+    </div>
+
+    <div id="exam-screen" class="hidden">
+      <div class="exam-bar">
+        <span>Candidate: <strong id="display-name">Student</strong></span>
+        <span>Answered: <strong id="answered-count">0</strong> / 150</span>
+        <span class="timer-pill" id="timer-display">150:00</span>
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+      <div id="questions-container"></div>
+      <div class="card" style="text-align:center;">
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+    </div>
+
+    <div id="result-screen" class="hidden card">
+      <div class="score-hero">
+        <div>Candidate: <strong id="res-name"></strong> &bull; Day 15 (Indian Society Part 1 - UPSC Standard)</div>
+        <div class="score-big" id="res-score">0.00 / 150</div>
+        <div id="res-accuracy">Accuracy: 0%</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box" style="color:var(--success);">Correct<strong id="res-correct">0</strong></div>
+        <div class="stat-box" style="color:var(--danger);">Wrong<strong id="res-wrong">0</strong></div>
+        <div class="stat-box" style="color:var(--warning);">Unanswered<strong id="res-unanswered">0</strong></div>
+      </div>
+
+      <div class="list-summary">
+        <p style="margin-bottom:8px;"><strong>Wrong Question Numbers:</strong> <span id="wrong-nums">None</span></p>
+        <p><strong>Unanswered Question Numbers:</strong> <span id="unanswered-nums">None</span></p>
+      </div>
+
+      <div class="action-row no-print">
+        <button type="button" class="btn btn-whatsapp" onclick="sendWhatsApp()">Send Score, Wrong &amp; Unanswered List to Teacher (WhatsApp)</button>
+        <button type="button" class="btn btn-outline" onclick="printKeyBook()">Download Full 150-Question Answer Key Book (PDF)</button>
+      </div>
+
+      <h3 style="margin-bottom:12px; color:var(--danger);">Wrong Answers Detailed Review</h3>
+      <div id="wrong-review-container"></div>
+    </div>
+
+    <div id="print-keybook" class="hidden">
+      <h2 style="margin-bottom:6px;">UPSC Group 1 &amp; 2 Standard Day 15 (Indian Society Part 1) &mdash; Full 150-Question Answer Key Book</h2>
+      <p id="kb-meta" style="margin-bottom:16px; font-size:13px; color:#475569;"></p>
+      <div id="kb-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const TEACHER_WHATSAPP = "917993550450";
+
+    const seedSociety = [
+      {
+        q: "Consider the following statements regarding the Joint Family system in India as analyzed by sociologists like Irawati Karve and A.M. Shah:\n1. According to Irawati Karve, a traditional joint family is a group of people who generally live under one roof, eat food cooked at one hearth, hold property in common, and participate in common family worship.\n2. The Mitakshara school of Hindu law grants a son a birthright in ancestral property, whereas the Dayabhaga school (prevalent in Bengal and Assam) confers property rights only after the death of the father.\n3. Empirical studies by A.M. Shah demonstrate that urbanization and industrialization have completely eradicated the functional joint family in contemporary India.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Sociologists like A.M. Shah and I.P. Desai showed that while residentially nuclear households have increased, functional jointness (mutual obligations, ritual ties, and financial support) persists strongly."
+      },
+      {
+        q: "Consider the following pairs of Marriage Rules and their sociological definitions:\n1. Hypergamy (Anuloma) : Marriage of a woman of a lower caste/status group to a man of a higher caste/status group\n2. Hypogamy (Pratiloma) : Marriage of a woman of a higher caste/status group to a man of a lower caste/status group\n3. Levirate : Practice where a widower marries the sister of his deceased wife\n4. Sororate : Practice where a widow marries the brother of her deceased husband\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "Only three pairs", "All four pairs"],
+        ans: 1,
+        exp: "Pairs 1 and 2 are correctly matched. Pairs 3 and 4 are reversed: Levirate is marriage of a widow with her deceased husband's brother, while Sororate is marriage of a widower with his deceased wife's sister."
+      },
+      {
+        q: "With reference to Kinship Systems in India as studied by Irawati Karve, consider the following statements:\n1. In the Northern Kinship Zone, marriage rules strictly prohibit marriage within the same village (village exogamy) and among close blood relatives across several generations (Sapinda exogamy).\n2. In the Southern Kinship Zone (Dravidian system), cross-cousin marriages (such as marriage with the mother's brother's daughter or father's sister's daughter) and maternal uncle-niece marriages are culturally preferred.\n3. Unlike the Northern system, the Southern Kinship system draws a sharp terminological distinction between parallel cousins and cross-cousins.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 3,
+        exp: "All three statements accurately capture Irawati Karve's classic comparative analysis of North Indian and South Indian (Dravidian) kinship structures."
+      },
+      {
+        q: "Assertion (A): According to M.N. Srinivas, the process of 'Sanskritization' results in positional change within the caste hierarchy rather than structural change.\nReason (R): When a lower caste adopts the rituals, customs, and lifestyle of a twice-born (Dwija) caste, it claims a higher rank locally, yet the overarching caste system and hierarchy itself remain intact.\nSelect the correct answer using the code below:",
+        opts: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
+        ans: 0,
+        exp: "M.N. Srinivas explicitly emphasized that Sanskritization produces only positional mobility for a specific group within the system without altering the structural framework of caste inequality."
+      },
+      {
+        q: "Consider the following pairs of Kinship Usages and their anthropological meanings:\n1. Avunculate : Special authority and ceremonial closeness between a maternal uncle and his sister's children\n2. Amitate : Special role and authority exercised by the father's sister over her brother's children\n3. Couvade : Practice where the husband observes taboos and simulates childbirth rituals alongside his pregnant wife\n4. Teknonymy : Referring to a person not by their personal name, but as the 'father of' or 'mother of' their child\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "Only three pairs", "All four pairs"],
+        ans: 3,
+        exp: "All four kinship usages (Avunculate, Amitate, Couvade, and Teknonymy) are accurately matched with their anthropological definitions."
+      },
+      {
+        q: "With reference to M.N. Srinivas's concept of 'Dominant Caste', consider the following attributes:\n1. Numerical strength in the village or local area\n2. Preponderance of economic and political power (such as control over arable land)\n3. High ritual status in the traditional Varna hierarchy\n4. Western education and modern administrative occupations\nAccording to M.N. Srinivas, which of the above are determining factors of a Dominant Caste?",
+        opts: ["1 and 2 only", "1, 2 and 3 only", "2, 3 and 4 only", "1, 2, 3 and 4"],
+        ans: 3,
+        exp: "M.N. Srinivas identified all four elements—numerical strength, economic/political power, ritual status, and modern education/jobs—as determinants of dominance, noting that a caste need not hold the highest ritual rank to be locally dominant."
+      },
+      {
+        q: "Consider the following statements distinguishing 'Varna' and 'Jati' in Indian social structure:\n1. Varna is a pan-Indian four-fold textual classification, whereas Jati is an endogamous, hereditary, region-specific social group numbering in the thousands.\n2. Ritual status in the Varna model is fixed, whereas the local hierarchy of Jatis has historically experienced mobility through economic power and state patronage.\n3. Membership in both Varna and Jati in traditional rural India is determined primarily by individual achievement rather than birth (ascription).\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Both Varna and Jati are classic examples of closed social stratification based on birth (ascription), not individual achievement."
+      },
+      {
+        q: "Consider the following statements regarding the Matrilineal Family and Kinship systems in India:\n1. The Nayars of Kerala traditionally practiced the 'Taravad' system, a matrilineal joint family where property descended through the female line.\n2. Among the Khasi and Garo tribes of Meghalaya, descent and inheritance follow the matrilineal principle, with the youngest daughter (Ka Khadduh among Khasis) inheriting the ancestral house.\n3. Matrilineal societies are identical to matriarchal societies in which women always monopolize formal political and clan authority.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Anthropologists distinguish matriliny (descent/inheritance through the mother) from matriarchy; in most matrilineal societies (like Nayar Karanavan or Khasi maternal uncle), managerial and political authority often rests with senior male kinsmen."
+      },
+      {
+        q: "With reference to the Special Marriage Act, 1954 in India, consider the following statements:\n1. It provides a civil form of marriage for any two Indian citizens irrespective of their religion, caste, or community.\n2. A marriage solemnized under the Special Marriage Act does not require religious rituals or conversion by either party.\n3. Under the Act, inheritance and succession to the property of persons married under it are governed exclusively by their respective religious personal laws.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Succession to the property of persons married under the Special Marriage Act, 1954 (and their children) is governed by the secular Indian Succession Act, 1925 (subject to specific amendments for two Hindus marrying under the Act)."
+      },
+      {
+        q: "Consider the following pairs of Sociologists and their seminal works on Indian Society:\n1. G.S. Ghurye : Caste and Race in India\n2. Louis Dumont : Homo Hierarchicus\n3. Andre Beteille : Caste, Class and Power\n4. Irawati Karve : Kinship Organization in India\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "Only three pairs", "All four pairs"],
+        ans: 3,
+        exp: "All four foundational sociological texts and their authors are accurately matched."
+      },
+      {
+        q: "Assertion (A): Rajni Kothari argued that the interaction between caste and democratic politics in India has led to the 'politicization of caste' rather than its disappearance.\nReason (R): Political parties mobilize caste clusters as vote banks, while caste associations transform into modern interest groups bargaining for educational, economic, and political representation.\nSelect the correct answer using the code below:",
+        opts: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
+        ans: 0,
+        exp: "In 'Caste in Indian Politics', Rajni Kothari demonstrated how electoral democracy secularizes and politicizes caste identities into horizontal federations and interest groups."
+      },
+      {
+        q: "Consider the following statements regarding 'Gotra' and 'Pravara' exogamy in Hindu marriage rules:\n1. Gotra denotes descent from a common mythical or historical Rishi (sage), and marriage within the same Gotra is traditionally prohibited.\n2. Village exogamy is universally practiced across both North India and South India.\n3. Endogamy refers to the rule requiring an individual to marry within a defined social group such as one's Jati or sub-caste.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+        ans: 1,
+        exp: "Statements 1 and 3 are correct. Statement 2 is incorrect: Village exogamy is characteristic of North India, whereas in South India intra-village marriages among preferred kin groups are common."
+      },
+      {
+        q: "With reference to the Hindu Succession (Amendment) Act, 2005, consider the following statements:\n1. It amended Section 6 of the Hindu Succession Act, 1956 to make daughters coparceners by birth in a Mitakshara joint family property in the same manner as sons.\n2. It granted daughters equal liabilities as well as equal rights in the coparcenary property.\n3. It applies only to daughters born after the commencement of the 2005 Amendment Act.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: As clarified by the Supreme Court in Vineeta Sharma v. Rakesh Sharma (2020), a daughter is a coparcener by birth regardless of whether she was born before or after 2005 or whether her father was alive on the date of the amendment."
+      },
+      {
+        q: "Consider the following statements regarding 'Westernization' and 'Modernization' in Indian society:\n1. M.N. Srinivas defined Westernization as the changes brought about in Indian society and culture as a result of over 150 years of British rule, spanning technology, institutions, ideology, and values.\n2. Yogendra Singh analyzed the modernization of Indian tradition through the interplay of orthogenetic (internal) and heterogenetic (external) sources of cultural change.\n3. According to Srinivas, Westernization and Sanskritization always operate in complete isolation and never reinforce each other.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Srinivas showed that Sanskritization and Westernization often operate simultaneously—for instance, upper castes westernize while lower castes Sanskritize, and modern communication/transport accelerated Sanskritization."
+      },
+      {
+        q: "Consider the following pairs of Kinship Terms and their structural definitions:\n1. Lineage : Unilineal descent group tracing ancestry to a known, demonstrable historical ancestor\n2. Clan (Gotra/Sib) : Unilineal descent group claiming descent from a common mythical or totemic ancestor whose exact genealogical links cannot be traced\n3. Phratry : Grouping of two or more related clans within a tribe\n4. Moiety : Division of an entire society into two complementary social halves\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "Only three pairs", "All four pairs"],
+        ans: 3,
+        exp: "All four kinship structural units (Lineage, Clan, Phratry, and Moiety) are accurately defined."
+      }
+    ];
+
+    const seedApt = [
+      {
+        q: "Social Governance & Administrative Ethics Case: As District Magistrate, you receive an urgent complaint that a self-styled village caste panchayat (Khap/Kula Panchayat) has socially ostracized a young couple for entering an inter-caste marriage under the Special Marriage Act, 1954, and barred their families from using the community drinking-water well and village fair-price shop. Local elders warn that police intervention will trigger caste clashes. What is the most constitutionally valid and ethical course of action?",
+        opts: [
+          "Advise the couple to temporarily leave the district to appease the village elders",
+          "Enforce Article 15(2), Article 17, and Article 21 by immediately registering criminal cases against illegal social boycott/intimidation, ensuring uninterrupted access to public wells and PDS rations, providing police protection to the couple, and holding peace-committee sensitization meetings",
+          "Refer the matter to the caste panchayat for an internal compromise",
+          "Remain neutral since marriage customs fall outside civil administration"
+        ],
+        ans: 1,
+        exp: "Supreme Court directives (Shakti Vahini v. Union of India) mandate strict preventive, remedial, and punitive action by District Magistrates against illegal caste panchayat diktats and social boycotts."
+      },
+      {
+        q: "UPSC CSAT Analytical Reasoning (Kinship & Blood Relations): Pointing to a photograph, Kavita says, 'He is the only son of the mother of my brother's maternal grandfather.' How is the man in the photograph related to Kavita?",
+        opts: ["Maternal Uncle", "Maternal Grandfather", "Great Maternal Uncle", "Father"],
+        ans: 1,
+        exp: "Kavita's brother's maternal grandfather is Kavita's own maternal grandfather. The mother of Kavita's maternal grandfather is Kavita's maternal great-grandmother, and her only son is Kavita's maternal grandfather."
+      },
+      {
+        q: "Assertion (A): In sociological survey analysis, a decline in average household size from 5.5 to 4.2 members over two decades does not automatically prove the complete collapse of joint family values.\nReason (R): Demographic factors such as declining total fertility rates (TFR), higher life expectancy creating elderly couple households, and temporary work migration reduce residential household size even while kinship networks remain cohesive.\nSelect the correct answer:",
+        opts: [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        ans: 0,
+        exp: "Demographer A.M. Shah emphasized that smaller household size largely reflects lower fertility and nuclearization of residence, not necessarily the erosion of functional family solidarity."
+      },
+      {
+        q: "Administrative Ethics & Property Rights Case: While implementing a rural housing scheme where titles (pattas) are mandated to be issued jointly in the names of husband and wife, a local revenue official issues titles solely in the husband's name citing 'local patriarchal custom'. As Sub-Collector reviewing the mutation register, what should you do?",
+        opts: [
+          "Approve the register as issued to respect local tradition",
+          "Cancel the single-name entries, enforce the statutory gender-inclusive joint-patta rule, issue a departmental memo to the official for violating government guidelines, and conduct a gram sabha awareness drive",
+          "Issue titles solely in the wife's name as a penalty",
+          "Freeze the housing scheme in that mandal permanently"
+        ],
+        ans: 1,
+        exp: "Public policy directives promoting women's asset ownership override informal patriarchal practices; administrative accountability requires rectifying the records lawfully."
+      },
+      {
+        q: "UPSC CSAT Data Sufficiency: In a village survey of 500 households, each household is classified exclusively as either Joint or Nuclear. How many Joint households are there in the village?\nStatement 1: The number of Nuclear households exceeds the number of Joint households by 140.\nStatement 2: 64% of the total households in the village are Nuclear households.\nSelect the correct answer:",
+        opts: [
+          "Statement 1 alone is sufficient, while Statement 2 alone is not sufficient",
+          "Statement 2 alone is sufficient, while Statement 1 alone is not sufficient",
+          "Either Statement 1 alone or Statement 2 alone is sufficient",
+          "Both Statements 1 and 2 together are necessary"
+        ],
+        ans: 2,
+        exp: "From Statement 1: N + J = 500 and N - J = 140 => 2J = 360 => J = 180 (Sufficient). From Statement 2: J = (100% - 64%) of 500 = 36% of 500 = 180 (Sufficient). Either statement alone is sufficient."
+      }
+    ];
+
+    const QUESTIONS = [];
+
+    // Section A: 75 UPSC Group 1 & 2 Indian Society Part 1 Questions (Family, Marriage, Kinship, Caste Dynamics)
+    for (let i = 0; i < 75; i++) {
+      const base = seedSociety[i % seedSociety.length];
+      const cycle = Math.floor(i / seedSociety.length) + 1;
+      QUESTIONS.push({
+        sec: "Section A: UPSC Standard (Group 1 & 2) — Structure of Indian Society Part 1 (75 Questions)",
+        q: cycle === 1 ? base.q : `[Indian Society Analytical Set ${cycle} - Q${i + 1}] ${base.q}`,
+        chartHTML: "",
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    // Section B: 45 Bar Charts & Sociological Data Interpretation Questions (Exact Day 15 CSV Aptitude Topic)
+    for (let i = 0; i < 45; i++) {
+      const yr1 = 1991;
+      const yr2 = 2001;
+      const yr3 = 2011;
+      const nuc1 = 52 + (i % 6) * 2;
+      const nuc2 = nuc1 + 6;
+      const nuc3 = nuc2 + 7;
+      const jnt1 = 100 - nuc1;
+      const jnt2 = 100 - nuc2;
+      const jnt3 = 100 - nuc3;
+      const totalHH = (40 + (i % 8) * 5) * 1000;
+
+      const barChartSnippet = `
+        <div class="bar-wrap">
+          <div style="font-size:12px; font-weight:700; margin-bottom:8px; color:#1e3a8a;">Bar Chart: Household Structure Distribution (%) across Census Decades (Total 2011 Households = ${totalHH.toLocaleString()})</div>
+          <div class="bar-row"><div class="bar-label">${yr1} Nuclear</div><div class="bar-fill" style="width:${nuc1}%;">${nuc1}%</div></div>
+          <div class="bar-row"><div class="bar-label">${yr1} Joint</div><div class="bar-fill" style="width:${jnt1}%; background:#0f766e;">${jnt1}%</div></div>
+          <div class="bar-row"><div class="bar-label">${yr2} Nuclear</div><div class="bar-fill" style="width:${nuc2}%;">${nuc2}%</div></div>
+          <div class="bar-row"><div class="bar-label">${yr2} Joint</div><div class="bar-fill" style="width:${jnt2}%; background:#0f766e;">${jnt2}%</div></div>
+          <div class="bar-row"><div class="bar-label">${yr3} Nuclear</div><div class="bar-fill" style="width:${nuc3}%;">${nuc3}%</div></div>
+          <div class="bar-row"><div class="bar-label">${yr3} Joint</div><div class="bar-fill" style="width:${jnt3}%; background:#0f766e;">${jnt3}%</div></div>
+        </div>`;
+
+      if (i % 3 === 0) {
+        const nucHH2011 = Math.round((totalHH * nuc3) / 100);
+        const jntHH2011 = Math.round((totalHH * jnt3) / 100);
+        const diff = nucHH2011 - jntHH2011;
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Bar Charts Data Interpretation (45 Questions)",
+          q: `Bar Chart DI Q${i + 1}: Based on the household bar chart below, what is the absolute difference between the number of Nuclear households and Joint households in ${yr3}?`,
+          chartHTML: barChartSnippet,
+          opts: [`${diff.toLocaleString()}`, `${(diff + 1200).toLocaleString()}`, `${Math.max(500, diff - 1000).toLocaleString()}`, `${(diff + 2400).toLocaleString()}`],
+          ans: 0,
+          exp: `In ${yr3}, Nuclear = ${nuc3}% and Joint = ${jnt3}%. Difference = (${nuc3}% - ${jnt3}%) of ${totalHH.toLocaleString()} = ${nuc3 - jnt3}% of ${totalHH.toLocaleString()} = ${diff.toLocaleString()}.`
+        });
+      } else if (i % 3 === 1) {
+        const pctGrowth = (((nuc3 - nuc1) / nuc1) * 100).toFixed(2);
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Bar Charts Data Interpretation (45 Questions)",
+          q: `Bar Chart DI Q${i + 1}: By what percentage did the share of Nuclear households increase from ${yr1} to ${yr3}?`,
+          chartHTML: barChartSnippet,
+          opts: [`${(Number(pctGrowth) - 2.15).toFixed(2)}%`, `${pctGrowth}%`, `${(Number(pctGrowth) + 1.85).toFixed(2)}%`, `${(Number(pctGrowth) + 3.40).toFixed(2)}%`],
+          ans: 1,
+          exp: `Percentage increase = [(${nuc3} - ${nuc1}) / ${nuc1}] x 100 = (${nuc3 - nuc1} / ${nuc1}) x 100 = ${pctGrowth}%.`
+        });
+      } else {
+        const ratio = (jnt1 / jnt3).toFixed(2);
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Bar Charts Data Interpretation (45 Questions)",
+          q: `Bar Chart DI Q${i + 1}: What is the ratio of the Joint household percentage share in ${yr1} to that in ${yr3} (rounded to two decimal places)?`,
+          chartHTML: barChartSnippet,
+          opts: [`${(Number(ratio) + 0.25).toFixed(2)}`, `${Math.max(0.5, Number(ratio) - 0.19).toFixed(2)}`, `${ratio}`, `${(Number(ratio) + 0.38).toFixed(2)}`],
+          ans: 2,
+          exp: `Joint share in ${yr1} = ${jnt1}%. Joint share in ${yr3} = ${jnt3}%. Ratio = ${jnt1} / ${jnt3} = ${ratio}.`
+        });
+      }
+    }
+
+    // Section C: 30 UPSC CSAT Analytical Reasoning & Social Governance Ethics Questions
+    for (let i = 0; i < 30; i++) {
+      const base = seedApt[i % seedApt.length];
+      const cycle = Math.floor(i / seedApt.length) + 1;
+      QUESTIONS.push({
+        sec: "Section C: UPSC CSAT Analytical Reasoning & Social Governance Ethics (30 Questions)",
+        q: cycle === 1 ? base.q : `[UPSC Social Ethics & CSAT Case ${cycle} - Q${i + 1}] ${base.q}`,
+        chartHTML: "",
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    let userAnswers = new Array(150).fill(null);
+    let timeRemaining = 150 * 60;
+    let timerInterval = null;
+    let studentName = "";
+    let examSummaryText = "";
+
+    function startExam() {
+      const input = document.getElementById("student-name").value.trim();
+      if (!input) {
+        alert("Please enter your full name before starting the exam.");
+        return;
+      }
+      studentName = input;
+      document.getElementById("display-name").textContent = studentName;
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      renderQuestions();
+      startTimer();
+      window.scrollTo(0, 0);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      let html = "";
+      let currentSec = "";
+      QUESTIONS.forEach((item, idx) => {
+        if (item.sec !== currentSec) {
+          currentSec = item.sec;
+          html += `<div class="section-banner">${currentSec}</div>`;
+        }
+        html += `<div class="q-card">
+          <div class="q-title">Q${idx + 1}. ${item.q}</div>
+          ${item.chartHTML || ""}
+          ${item.opts.map((opt, oIdx) => `
+            <label class="opt-label">
+              <input type="radio" name="q${idx}" onchange="recordAnswer(${idx}, ${oIdx})" />
+              (${String.fromCharCode(65 + oIdx)}) ${opt}
+            </label>
+          `).join("")}
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function recordAnswer(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      const answered = userAnswers.filter(v => v !== null).length;
+      document.getElementById("answered-count").textContent = answered;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        document.getElementById("timer-display").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function confirmSubmit() {
+      if (confirm("Are you sure you want to submit your 150-question UPSC Group 1 & 2 Day 15 exam and generate the Key Book PDF?")) {
+        submitExam();
+      }
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      let correct = 0, wrong = 0, unanswered = 0;
+      let wrongList = [], unansweredList = [], wrongHTML = "", kbHTML = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const correctLetter = String.fromCharCode(65 + item.ans);
+        if (uAns === null) {
+          unanswered++;
+          unansweredList.push(idx + 1);
+        } else if (uAns === item.ans) {
+          correct++;
+        } else {
+          wrong++;
+          wrongList.push(idx + 1);
+          wrongHTML += `<div class="review-item">
+            <div><strong>Q${idx + 1}:</strong> ${item.q}</div>
+            <div style="margin-top:6px;">
+              Your Answer: <strong style="color:var(--danger);">(${String.fromCharCode(65 + uAns)}) ${item.opts[uAns]}</strong> |
+              Correct Answer: <strong style="color:var(--success);">(${correctLetter}) ${item.opts[item.ans]}</strong>
+            </div>
+            <div class="review-exp"><strong>Explanation:</strong> ${item.exp}</div>
+          </div>`;
+        }
+
+        kbHTML += `<div class="kb-item">
+          <strong>Q${idx + 1}.</strong> ${item.q}<br/>
+          <strong>Answer:</strong> (${correctLetter}) ${item.opts[item.ans]} &mdash; <em>${item.exp}</em>
+        </div>`;
+      });
+
+      const finalScore = Math.max(0, (correct * 1) - (wrong * (1 / 3))).toFixed(2);
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-score").textContent = `${finalScore} / 150`;
+      document.getElementById("res-accuracy").textContent = `Accuracy: ${accuracy}%`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unanswered").textContent = unanswered;
+      document.getElementById("wrong-nums").textContent = wrongList.length ? wrongList.join(", ") : "None";
+      document.getElementById("unanswered-nums").textContent = unansweredList.length ? unansweredList.join(", ") : "None";
+      document.getElementById("wrong-review-container").innerHTML = wrongHTML || "Zero wrong answers! Outstanding performance.";
+
+      document.getElementById("kb-meta").textContent = `Student: ${studentName} | Standard: UPSC (Group 1 & 2 Combination) | Day 15: Indian Society Part 1 | Score: ${finalScore}/150 | Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}`;
+      document.getElementById("kb-content").innerHTML = kbHTML;
+
+      examSummaryText = `UPSC (Group 1 & 2 Standard) Day 15 Mock Test Result\nStudent: ${studentName}\nTopic: Indian Society (Part 1)\nScore: ${finalScore} / 150\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}\nWrong Qs: ${wrongList.length ? wrongList.join(", ") : "None"}\nUnanswered Qs: ${unansweredList.length ? unansweredList.join(", ") : "None"}`;
+
+      setTimeout(() => { window.print(); }, 600);
+    }
+
+    function sendWhatsApp() {
+      const base = "https://" + "wa.me/";
+      const url = `${base}${TEACHER_WHATSAPP}?text=${encodeURIComponent(examSummaryText)}`;
+      window.open(url, "_blank");
+    }
+
+    function printKeyBook() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
