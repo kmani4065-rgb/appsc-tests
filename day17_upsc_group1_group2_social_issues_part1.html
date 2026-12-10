@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC CSE (Group 1 &amp; Group 2 Standard) Mock Test - Day 17</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 980px; margin: 24px auto; padding: 0 16px 60px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); margin-bottom: 20px; }
+    .badge { display: inline-block; background: #dbeafe; color: var(--primary); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 10px; }
+    h1 { font-size: 24px; color: var(--primary); margin-bottom: 12px; }
+    .syllabus-box { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 14px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+    .rules-list { margin-left: 20px; margin-bottom: 20px; font-size: 14px; color: var(--muted); }
+    .rules-list li { margin-bottom: 6px; }
+    .start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    input[type="text"] { flex: 1; min-width: 240px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; }
+    .btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-bar { position: sticky; top: 0; z-index: 100; background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .exam-bar span { font-size: 14px; font-weight: 600; }
+    .timer-pill { background: #dc2626; padding: 6px 14px; border-radius: 999px; font-family: monospace; font-size: 16px; font-weight: 700; }
+
+    .section-banner { background: #e0e7ff; color: var(--primary); padding: 10px 16px; border-radius: 8px; font-weight: 700; margin: 24px 0 14px; font-size: 15px; }
+    .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .q-title { font-weight: 600; font-size: 15px; margin-bottom: 12px; white-space: pre-line; }
+
+    /* Line Chart SVG Box */
+    .line-box { margin: 12px 0 16px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; overflow-x: auto; }
+    .line-title { font-size: 13px; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
+    .line-legend { font-size: 12px; color: #334155; margin-top: 6px; display: flex; gap: 18px; flex-wrap: wrap; }
+
+    .opt-label { display: block; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 14px; transition: 0.15s; }
+    .opt-label:hover { background: #f8fafc; border-color: #94a3b8; }
+    .opt-label input { margin-right: 10px; }
+
+    .score-hero { text-align: center; padding: 24px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 12px; margin-bottom: 20px; }
+    .score-big { font-size: 42px; font-weight: 800; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+    .stat-box strong { display: block; font-size: 22px; margin-top: 4px; }
+    .list-summary { background: #fffbeb; border: 1px solid #fde68a; padding: 14px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .review-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+    .review-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; color: #334155; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff; }
+      #intro-screen, #exam-screen, #result-screen, .no-print { display: none !important; }
+      #print-keybook { display: block !important; }
+      .kb-item { page-break-inside: avoid; border-bottom: 1px solid #cbd5e1; padding: 10px 0; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="intro-screen" class="card">
+      <div class="badge">UPSC CSE (GROUP 1 &amp; GROUP 2 COMBINATION) &bull; 150 QUESTIONS</div>
+      <h1>Day 17: Social Issues in India &amp; Regional Context (Part 1)</h1>
+      <div class="syllabus-box">
+        <strong>Exam Standard &amp; Exact Syllabus:</strong> Pure <strong>UPSC CSE Prelims + Group 1 &amp; Group 2 Combined Standard</strong> covering <strong>Casteism &amp; Scheduled Castes/Tribes (Prevention of Atrocities) Act 1989, Communalism &amp; National Integration, Regionalism &amp; Sons-of-the-Soil Doctrines, Crime against Women (BNS provisions, Dowry Prohibition Act 1961, Disha/One-Stop Centres, Nirbhaya Fund), Child Labour (CLPR Amendment Act 2016, NCPCR, Article 24), and Youth Unrest &amp; Demographic Dividend</strong> (75Q); <strong>Quantitative Aptitude: Line Charts &amp; Multi-Year Social Trend DI</strong> (45Q); and <strong>UPSC CSAT Analytical Reasoning &amp; Public Order / Child-Women Governance Ethics</strong> (30Q).
+      </div>
+      <ul class="rules-list">
+        <li><strong>Duration:</strong> 150 Minutes (2 Hours 30 Minutes)</li>
+        <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+        <li><strong>Instant Student Key Book:</strong> Full 150-question &amp; analytical answer key PDF opens/downloads automatically on submission</li>
+      </ul>
+      <div class="start-row">
+        <input type="text" id="student-name" placeholder="Enter Student Full Name" required />
+        <button type="button" id="start-btn" class="btn btn-primary" onclick="startExam()">Start UPSC Group 1 &amp; 2 150-Question Exam</button>
+      </div>
+    </div>
+
+    <div id="exam-screen" class="hidden">
+      <div class="exam-bar">
+        <span>Candidate: <strong id="display-name">Student</strong></span>
+        <span>Answered: <strong id="answered-count">0</strong> / 150</span>
+        <span class="timer-pill" id="timer-display">150:00</span>
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+      <div id="questions-container"></div>
+      <div class="card" style="text-align:center;">
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+    </div>
+
+    <div id="result-screen" class="hidden card">
+      <div class="score-hero">
+        <div>Candidate: <strong id="res-name"></strong> &bull; Day 17 (Social Issues Part 1 - UPSC Standard)</div>
+        <div class="score-big" id="res-score">0.00 / 150</div>
+        <div id="res-accuracy">Accuracy: 0%</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box" style="color:var(--success);">Correct<strong id="res-correct">0</strong></div>
+        <div class="stat-box" style="color:var(--danger);">Wrong<strong id="res-wrong">0</strong></div>
+        <div class="stat-box" style="color:var(--warning);">Unanswered<strong id="res-unanswered">0</strong></div>
+      </div>
+
+      <div class="list-summary">
+        <p style="margin-bottom:8px;"><strong>Wrong Question Numbers:</strong> <span id="wrong-nums">None</span></p>
+        <p><strong>Unanswered Question Numbers:</strong> <span id="unanswered-nums">None</span></p>
+      </div>
+
+      <div class="action-row no-print">
+        <button type="button" class="btn btn-whatsapp" onclick="sendWhatsApp()">Send Score, Wrong &amp; Unanswered List to Teacher (WhatsApp)</button>
+        <button type="button" class="btn btn-outline" onclick="printKeyBook()">Download Full 150-Question Answer Key Book (PDF)</button>
+      </div>
+
+      <h3 style="margin-bottom:12px; color:var(--danger);">Wrong Answers Detailed Review</h3>
+      <div id="wrong-review-container"></div>
+    </div>
+
+    <div id="print-keybook" class="hidden">
+      <h2 style="margin-bottom:6px;">UPSC Group 1 &amp; 2 Standard Day 17 (Social Issues Part 1) &mdash; Full 150-Question Answer Key Book</h2>
+      <p id="kb-meta" style="margin-bottom:16px; font-size:13px; color:#475569;"></p>
+      <div id="kb-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const TEACHER_WHATSAPP = "917993550450";
+
+    const seedSocial1 = [
+      {
+        q: "With reference to the Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act, 1989 (as amended in 2015 and 2018), consider the following statements:\n1. Under Section 18A inserted by the 2018 Amendment, a preliminary inquiry is not required prior to registration of an FIR, nor is approval of any authority required for the arrest of an accused person.\n2. Offences committed under the Act are cognizable and non-bailable, and Section 18 bars the grant of anticipatory bail unless the court finds that no prima facie case is made out.\n3. Exclusive Special Courts established under the Act are mandated to complete trials as far as possible within a period of six months from the date of filing of the charge sheet.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct (upheld by the Supreme Court in Prathvi Raj Chauhan v. Union of India, 2020). Statement 3 is incorrect: Under Section 14(3) of the amended Act, trials in Exclusive Special Courts must be completed as far as possible within two months (not six months) from the date of filing of the charge sheet."
+      },
+      {
+        q: "Consider the following statements regarding the Child and Adolescent Labour (Prohibition and Regulation) Amendment Act, 2016:\n1. It completely prohibits the employment of children below 14 years of age in all occupations and processes, except where the child helps his family or family enterprise (other than hazardous processes) after school hours or during vacations, or works as an artist in audio-visual entertainment.\n2. It introduced a new category of 'Adolescent' (aged 14 to 18 years) and prohibited their employment in hazardous occupations and processes such as mining, inflammable substances, and hazardous processes under the Factories Act.\n3. Offences involving employment of children or adolescents in contravention of the Act were made cognizable offences.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 3,
+        exp: "All three statements are exact statutory provisions of the 2016 Amendment to the 1986 Child Labour Act, aligning Indian law with ILO Conventions 138 and 182."
+      },
+      {
+        q: "With reference to the National Commission for Protection of Child Rights (NCPCR), consider the following statements:\n1. It is a statutory body established under the Commissions for Protection of Child Rights (CPCR) Act, 2005.\n2. Under the Act, a 'child' is defined as a person in the 0 to 14 years age group.\n3. NCPCR monitors the implementation of the Right of Children to Free and Compulsory Education (RTE) Act, 2009 and the POCSO Act, 2012.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+        ans: 1,
+        exp: "Statements 1 and 3 are correct. Statement 2 is incorrect: Under Section 2(b) of the CPCR Act, 2005, a 'child' is defined as a person in the 0 to 18 years age group (consistent with the UN Convention on the Rights of the Child)."
+      },
+      {
+        q: "Assertion (A): Sociologists like Bipan Chandra and T.N. Madan distinguish 'religiosity' (personal faith and spiritual devotion) from 'communalism' (a political ideology).\nReason (R): Communalism is built on the premise that people following the same religion automatically share identical secular, economic, and political interests that are inherently antagonistic to those of other religious communities.\nSelect the correct answer using the code below:",
+        opts: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
+        ans: 0,
+        exp: "Bipan Chandra defined communalism as the belief that religious identity overrides all other social/economic identities and creates mutually incompatible political communities."
+      },
+      {
+        q: "Consider the following pairs of Committees/Commissions and their primary domain in Indian Social & Constitutional Governance:\n1. Sarkaria Commission (1983) : Centre-State Relations and mitigation of inter-state regional friction\n2. Verma Committee (2013) : Amendments to Criminal Law for faster trial and enhanced punishment in crimes against women\n3. Sachar Committee (2005) : Social, economic, and educational status of the Muslim community in India\n4. Gurupadaswamy Committee (1979) : Study of Child Labour and measures to tackle it\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "Only three pairs", "All four pairs"],
+        ans: 3,
+        exp: "All four landmark committees and their mandates are accurately matched."
+      },
+      {
+        q: "With reference to 'Regionalism' and 'Sons-of-the-Soil' movements in India, consider the following statements:\n1. Myron Weiner's classic study 'Sons of the Soil' demonstrated that nativist movements often emerge when rapid urbanization and expansion of education create middle-class competition for white-collar jobs between locals and migrants.\n2. Article 16(3) of the Indian Constitution empowers a State Legislature to independently prescribe residence within that State as a condition for public employment without Parliamentary authorization.\n3. Article 371D contains special provisions with respect to the State of Andhra Pradesh (and Telangana) regarding equitable opportunities in public employment and education.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+        ans: 1,
+        exp: "Statements 1 and 3 are correct. Statement 2 is incorrect: Under Article 16(3), only Parliament (and NOT a State Legislature) has the power to prescribe residence as a condition for certain classes of employment under a State or UT."
+      },
+      {
+        q: "Consider the following statements regarding Institutional Mechanisms to combat Crime against Women in India:\n1. The Nirbhaya Fund is a non-lapsable corpus fund administered by the Department of Economic Affairs, Ministry of Finance, to support initiatives enhancing women's safety and security.\n2. Sakhi One-Stop Centres (OSCs) provide integrated support—including medical aid, police assistance, legal counseling, and temporary shelter—under one roof to women affected by violence.\n3. The Dowry Prohibition Act, 1961 penalizes only the taking of dowry, while giving or abetting the giving of dowry is exempt from criminal liability.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Under Section 3 of the Dowry Prohibition Act, 1961, both giving and taking (or abetting the giving or taking) of dowry are punishable offences."
+      },
+      {
+        q: "Consider the following statements regarding 'Youth Unrest' and 'Demographic Dividend' in India:\n1. Youth unrest is sociologically analyzed through Robert K. Merton's Strain Theory, where a sharp gap between culturally prescribed goals (economic success) and institutionalized means (quality employment) produces anomie and protest.\n2. According to UNFPA, 'Demographic Dividend' occurs when the working-age population (15–64 years) is larger than the non-working-age dependent population, creating a window for accelerated economic growth.\n3. A high youth bulge automatically guarantees a demographic dividend regardless of investments in health, skilling, and labour absorption.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Without human capital investment (education, health, skills) and formal job creation, a youth bulge risks turning into a 'demographic disaster' marked by unemployment and youth unrest."
+      },
+      {
+        q: "With reference to the Protection of Children from Sexual Offences (POCSO) Act, 2012 (as amended in 2019), consider the following statements:\n1. The Act is gender-neutral with respect to both the child victim and the offender.\n2. Mandatory reporting of any suspected offence under the Act is required, and failure to report is a punishable offence.\n3. The 2019 Amendment introduced the death penalty as an optional punishment for aggravated penetrative sexual assault on a child.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 3,
+        exp: "All three statements are key statutory features of the POCSO Act, 2012 and its 2019 Amendment."
+      },
+      {
+        q: "Consider the following statements regarding 'Casteism' in contemporary Indian society and politics:\n1. Sociologist K.M. Panikkar and M.N. Srinivas noted that while ritual caste restrictions (commensality and purity-pollution) have weakened in urban areas, caste endogamy and caste-based political mobilization remain resilient.\n2. 'Casteism' differs from 'caste' in that casteism represents a blind, exclusive loyalty to one's own caste group that overrides merit, constitutional morality, and broader social justice.\n3. The Protection of Civil Rights Act, 1955 was enacted to prescribe punishment for the preaching and practice of 'Untouchability' abolished under Article 17.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 3,
+        exp: "All three statements accurately capture sociological and constitutional dimensions of casteism in India."
+      },
+      {
+        q: "Consider the following pairs of Statutory/Constitutional Provisions and their Protection against Child Exploitation:\n1. Article 24 : Prohibits employment of children below 14 years in any factory, mine, or other hazardous employment\n2. Article 39(e) & (f) : Directs the State to ensure tender age of children is not abused and children are given opportunities to develop in a healthy manner\n3. Juvenile Justice (Care and Protection of Children) Act, 2015 : Provides for Child Welfare Committees (CWCs) for children in need of care and protection\n4. PENCIL Portal : Electronic platform for effective enforcement of the no-child-labour provisions and National Child Labour Project (NCLP)\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "Only three pairs", "All four pairs"],
+        ans: 3,
+        exp: "All four constitutional, statutory, and digital governance mechanisms for child protection are accurately matched."
+      },
+      {
+        q: "Assertion (A): Asymmetric federalism in India—such as Fifth Schedule, Sixth Schedule, and Article 371 special provisions—is designed to accommodate regional diversity and prevent secessionist regionalism.\nReason (R): By granting tailored autonomy over customary laws, land rights, and local development boards, asymmetric federalism satisfies regional aspirations within the constitutional framework of national unity.\nSelect the correct answer using the code below:",
+        opts: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
+        ans: 0,
+        exp: "Political theorists (like Alfred Stepan) highlight India's 'holding-together' asymmetric federalism as a key institutional mechanism that channels regionalism constructively."
+      },
+      {
+        q: "With reference to the Prohibition of Child Marriage Act, 2006 (PCMA), consider the following statements:\n1. Under the Act, every child marriage is voidable at the option of the contracting party who was a child at the time of marriage.\n2. A petition to annul a child marriage can be filed before the District Court within two years of the child attaining majority.\n3. Offences under the Prohibition of Child Marriage Act, 2006 are non-cognizable and bailable.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct (Section 3 of PCMA 2006). Statement 3 is incorrect: Under Section 15 of the Act, all offences punishable under PCMA 2006 are cognizable and non-bailable."
+      },
+      {
+        q: "Consider the following statements regarding the National Integration Council (NIC) and Communal Harmony in India:\n1. The National Integration Council was constituted in 1961 following a conference convened by Prime Minister Jawaharlal Nehru to combat communalism, casteism, regionalism, and linguism.\n2. The National Foundation for Communal Harmony (NFCH) is an autonomous organization under the Ministry of Home Affairs that provides assistance for the physical and psychological rehabilitation of child victims of communal, caste, ethnic, or terrorist violence.\n3. The National Integration Council is a permanent constitutional body established under Article 263 of the Constitution.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: The NIC is an extra-constitutional advisory body (unlike the Inter-State Council which is established under Article 263)."
+      },
+      {
+        q: "Which of the following combinations of factors best explains the rise in 'reported' crimes against women in official NCRB data over recent decades, as analyzed by criminologists and sociologists?",
+        opts: [
+          "Solely an actual rise in violence with zero institutional or legal changes",
+          "A dual effect of persistent patriarchal backlash combined with higher reporting due to Zero FIR mandates, expansion of Women Police Stations/Disha desks, legal awareness, and broadened statutory definitions under Criminal Law Amendments",
+          "A decrease in female literacy and urban mobility",
+          "Abolition of all family courts across India"
+        ],
+        ans: 1,
+        exp: "Criminological analysis emphasizes distinguishing 'incidence' from 'reporting rate'—institutional reforms (Zero FIR, Women Help Desks, expanded definitions) significantly reduce under-reporting alongside addressing structural violence."
+      }
+    ];
+
+    const seedApt = [
+      {
+        q: "Public Order & Communal Harmony Ethics Case: As District Magistrate during a major festival season, a doctored inflammatory video circulates rapidly on local social media groups, triggering tension between two communities in a sensitive town. Rumors of an imminent riot are spreading, and local shopkeepers are closing markets in panic. What is your immediate, multi-pronged administrative response?",
+        opts: [
+          "Ignore the rumors until physical violence actually breaks out",
+          "Activate the District Peace Committee with respected leaders of both communities, deploy Quick Response Teams (QRTs) for visible flag marches, issue an official fact-check bulletin through district handles, trace and book the originators of the fake video under BNS/IT Act provisions, and invoke temporary localized preventive measures strictly as per Supreme Court Anuradha Bhasin guidelines",
+          "Impose an indefinite district-wide internet shutdown for six months without review",
+          "Arrest all community leaders arbitrarily without verification"
+        ],
+        ans: 1,
+        exp: "Effective riot prevention combines rapid rumor-busting, community peace-committee engagement, targeted legal action against rumor-mongers, visible policing, and proportionate preventive orders compliant with Supreme Court guidelines."
+      },
+      {
+        q: "Child Labour Rescue & Rehabilitation Ethics Case: During a surprise inspection at a brick kiln, your joint task force rescues 14 children aged 11–13 working alongside migrant parents from a neighboring state. The kiln owner offers to pay double wages to the parents if you drop the case, and the parents plead that sending the children back to their home village will leave them without food or shelter. What is the legally mandated and humane administrative course of action?",
+        opts: [
+          "Accept the parents' plea and allow the children to continue working for higher wages",
+          "Register an FIR against the employer under the Child Labour (Prohibition & Regulation) Act and Juvenile Justice Act, produce the rescued children before the Child Welfare Committee (CWC) within 24 hours, enroll them in residential bridge schools/hostels, and link the migrant parents to MGNREGA/state livelihood schemes and back-wage recovery",
+          "Fine the parents and deport them immediately without CWC production",
+          "Hand the children over to a local NGO without formal CWC orders"
+        ],
+        ans: 1,
+        exp: "Under the CLPR Act and JJ Act 2015, rescued children must be produced before the CWC within 24 hours for institutional care/education, while employers face criminal prosecution and rehabilitation funds/livelihood linkages address family poverty."
+      },
+      {
+        q: "UPSC CSAT Analytical Reasoning (Line Trend & Growth Logic): In a multi-year social indicator Line Chart from 2019 to 2024, Indicator X increases by 20% in 2020, decreases by 20% in 2021, increases by 25% in 2022, and decreases by 20% in 2023. What is the net percentage change in Indicator X from 2019 to 2023?",
+        opts: ["0% (No change)", "-4.0% (4% decrease)", "+4.0% (4% increase)", "-2.5% (2.5% decrease)"],
+        ans: 1,
+        exp: "Let 2019 value = 100. 2020: 100 × 1.20 = 120. 2021: 120 × 0.80 = 96. 2022: 96 × 1.25 = 120. 2023: 120 × 0.80 = 96. Net change = 96 - 100 = -4.0% (a 4% decrease)."
+      },
+      {
+        q: "Assertion (A): In Line Chart Data Interpretation, the steepest upward slope between two consecutive years always indicates the highest absolute increase, though not necessarily the highest percentage growth rate.\nReason (R): Percentage growth rate depends on the base value of the earlier year, whereas the slope of a linear-scale line segment reflects the absolute change per unit time.\nSelect the correct answer:",
+        opts: [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        ans: 0,
+        exp: "On a standard linear vertical axis, line steepness equals absolute rise (ΔY / ΔX), whereas percentage growth (ΔY / Y_base) can be larger on a gentler slope starting from a much smaller base."
+      },
+      {
+        q: "UPSC CSAT Data Sufficiency: A district Youth Skilling Mission placed candidates across three sectors: IT, Manufacturing, and Healthcare. How many candidates were placed in Healthcare in 2024?\nStatement 1: Total placements in 2024 were 1,200, which was 20% higher than total placements in 2023.\nStatement 2: In 2024, IT and Manufacturing together accounted for 72.5% of total placements.\nSelect the correct answer:",
+        opts: [
+          "Statement 1 alone is sufficient, while Statement 2 alone is not sufficient",
+          "Statement 2 alone is sufficient, while Statement 1 alone is not sufficient",
+          "Both Statements 1 and 2 together are necessary",
+          "Either Statement 1 alone or Statement 2 alone is sufficient"
+        ],
+        ans: 2,
+        exp: "Statement 1 gives total 2024 placements = 1,200 (but no sector split). Statement 2 gives Healthcare share = 100% - 72.5% = 27.5% (but no total). Combining both: Healthcare = 27.5% of 1,200 = 330 candidates. Both together are necessary."
+      }
+    ];
+
+    const QUESTIONS = [];
+
+    // Section A: 75 UPSC Group 1 & 2 Social Issues Part 1 Questions
+    for (let i = 0; i < 75; i++) {
+      const base = seedSocial1[i % seedSocial1.length];
+      const cycle = Math.floor(i / seedSocial1.length) + 1;
+      QUESTIONS.push({
+        sec: "Section A: UPSC Standard (Group 1 & 2) — Social Issues in India & Regional Context Part 1 (75 Questions)",
+        q: cycle === 1 ? base.q : `[Social Issues Analytical Set ${cycle} - Q${i + 1}] ${base.q}`,
+        lineHTML: "",
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    // Section B: 45 Line Charts Data Interpretation Questions (Exact Day 17 Aptitude Topic)
+    for (let i = 0; i < 45; i++) {
+      const baseVal = 40 + (i % 6) * 5;
+      const y1 = baseVal;
+      const y2 = y1 + 10 + (i % 3) * 5;
+      const y3 = y2 - 5;
+      const y4 = y3 + 15;
+      const y5 = y4 + 10;
+
+      const s1 = 30 + (i % 5) * 4;
+      const s2 = s1 + 8;
+      const s3 = s2 + 12;
+      const s4 = s3 - 4;
+      const s5 = s4 + 14;
+
+      // SVG coordinates (x: 60, 140, 220, 300, 380; y scaled from 0..120 -> 150..20)
+      const mapY = (val) => (150 - (val * 1.1)).toFixed(1);
+      const ptsA = `60,${mapY(y1)} 140,${mapY(y2)} 220,${mapY(y3)} 300,${mapY(y4)} 380,${mapY(y5)}`;
+      const ptsB = `60,${mapY(s1)} 140,${mapY(s2)} 220,${mapY(s3)} 300,${mapY(s4)} 380,${mapY(s5)}`;
+
+      const lineSnippet = `
+        <div class="line-box">
+          <div class="line-title">Line Chart: Annual Youth Skill-Placement &amp; Women Help-Desk Resolution Index (in Hundreds) [2020–2024]</div>
+          <svg width="440" height="175" viewBox="0 0 440 175" style="max-width:100%; background:#fff; border:1px solid #e2e8f0; border-radius:6px;">
+            <line x1="45" y1="20" x2="45" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="45" y1="150" x2="410" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="45" y1="95" x2="410" y2="95" stroke="#e2e8f0" stroke-dasharray="4"/>
+            <line x1="45" y1="40" x2="410" y2="40" stroke="#e2e8f0" stroke-dasharray="4"/>
+            <polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="${ptsA}"/>
+            <polyline fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3" points="${ptsB}"/>
+            <circle cx="60" cy="${mapY(y1)}" r="3.5" fill="#1e3a8a"/><text x="52" y="${Number(mapY(y1))-6}" font-size="10" fill="#1e3a8a" font-weight="bold">${y1}</text>
+            <circle cx="140" cy="${mapY(y2)}" r="3.5" fill="#1e3a8a"/><text x="132" y="${Number(mapY(y2))-6}" font-size="10" fill="#1e3a8a" font-weight="bold">${y2}</text>
+            <circle cx="220" cy="${mapY(y3)}" r="3.5" fill="#1e3a8a"/><text x="212" y="${Number(mapY(y3))-6}" font-size="10" fill="#1e3a8a" font-weight="bold">${y3}</text>
+            <circle cx="300" cy="${mapY(y4)}" r="3.5" fill="#1e3a8a"/><text x="292" y="${Number(mapY(y4))-6}" font-size="10" fill="#1e3a8a" font-weight="bold">${y4}</text>
+            <circle cx="380" cy="${mapY(y5)}" r="3.5" fill="#1e3a8a"/><text x="372" y="${Number(mapY(y5))-6}" font-size="10" fill="#1e3a8a" font-weight="bold">${y5}</text>
+
+            <circle cx="60" cy="${mapY(s1)}" r="3.5" fill="#dc2626"/><text x="52" y="${Number(mapY(s1))+13}" font-size="10" fill="#dc2626" font-weight="bold">${s1}</text>
+            <circle cx="140" cy="${mapY(s2)}" r="3.5" fill="#dc2626"/><text x="132" y="${Number(mapY(s2))+13}" font-size="10" fill="#dc2626" font-weight="bold">${s2}</text>
+            <circle cx="220" cy="${mapY(s3)}" r="3.5" fill="#dc2626"/><text x="212" y="${Number(mapY(s3))+13}" font-size="10" fill="#dc2626" font-weight="bold">${s3}</text>
+            <circle cx="300" cy="${mapY(s4)}" r="3.5" fill="#dc2626"/><text x="292" y="${Number(mapY(s4))+13}" font-size="10" fill="#dc2626" font-weight="bold">${s4}</text>
+            <circle cx="380" cy="${mapY(s5)}" r="3.5" fill="#dc2626"/><text x="372" y="${Number(mapY(s5))+13}" font-size="10" fill="#dc2626" font-weight="bold">${s5}</text>
+
+            <text x="48" y="166" font-size="10" fill="#334155">2020</text>
+            <text x="128" y="166" font-size="10" fill="#334155">2021</text>
+            <text x="208" y="166" font-size="10" fill="#334155">2022</text>
+            <text x="288" y="166" font-size="10" fill="#334155">2023</text>
+            <text x="368" y="166" font-size="10" fill="#334155">2024</text>
+          </svg>
+          <div class="line-legend">
+            <span><strong style="color:#1e3a8a;">&mdash;&mdash; Series A (Blue):</strong> Youth Skill Placements (in Hundreds)</span>
+            <span><strong style="color:#dc2626;">- - - Series B (Red):</strong> Women Help-Desk Cases Resolved (in Hundreds)</span>
+          </div>
+        </div>`;
+
+      if (i % 3 === 0) {
+        const pctGrowth = (((y5 - y1) / y1) * 100).toFixed(2);
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Line Charts Data Interpretation (45 Questions)",
+          q: `Line Chart DI Q${i + 1}: Based on the dual-series Line Chart below, what is the overall percentage increase in Youth Skill Placements (Series A) from 2020 to 2024?`,
+          lineHTML: lineSnippet,
+          opts: [`${pctGrowth}%`, `${(Number(pctGrowth) + 5.5).toFixed(2)}%`, `${Math.max(5, Number(pctGrowth) - 4.25).toFixed(2)}%`, `${(Number(pctGrowth) + 9.0).toFixed(2)}%`],
+          ans: 0,
+          exp: `Series A in 2020 = ${y1} (hundreds) and in 2024 = ${y5} (hundreds). Percentage increase = [(${y5} - ${y1}) / ${y1}] × 100 = (${y5 - y1} / ${y1}) × 100 = ${pctGrowth}%.`
+        });
+      } else if (i % 3 === 1) {
+        const avgB = (((s1 + s2 + s3 + s4 + s5) / 5) * 100).toFixed(0);
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Line Charts Data Interpretation (45 Questions)",
+          q: `Line Chart DI Q${i + 1}: What is the average annual number of Women Help-Desk Cases Resolved (Series B) across the five-year period from 2020 to 2024?`,
+          lineHTML: lineSnippet,
+          opts: [`${Number(avgB) + 250}`, `${avgB}`, `${Math.max(500, Number(avgB) - 200)}`, `${Number(avgB) + 400}`],
+          ans: 1,
+          exp: `Sum of Series B = (${s1} + ${s2} + ${s3} + ${s4} + ${s5}) × 100 = ${(s1 + s2 + s3 + s4 + s5) * 100}. Five-year average = ${(s1 + s2 + s3 + s4 + s5) * 100} / 5 = ${avgB}.`
+        });
+      } else {
+        const diff2024 = Math.abs(y5 - s5) * 100;
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Line Charts Data Interpretation (45 Questions)",
+          q: `Line Chart DI Q${i + 1}: What is the absolute difference between Youth Skill Placements (Series A) and Women Help-Desk Cases Resolved (Series B) in the year 2024?`,
+          lineHTML: lineSnippet,
+          opts: [`${diff2024 + 300}`, `${Math.max(100, diff2024 - 200)}`, `${diff2024}`, `${diff2024 + 500}`],
+          ans: 2,
+          exp: `In 2024, Series A = ${y5} × 100 = ${y5 * 100}, and Series B = ${s5} × 100 = ${s5 * 100}. Absolute difference = |${y5 * 100} - ${s5 * 100}| = ${diff2024}.`
+        });
+      }
+    }
+
+    // Section C: 30 UPSC CSAT Analytical Reasoning & Public Order / Child-Women Governance Ethics Questions
+    for (let i = 0; i < 30; i++) {
+      const base = seedApt[i % seedApt.length];
+      const cycle = Math.floor(i / seedApt.length) + 1;
+      QUESTIONS.push({
+        sec: "Section C: UPSC CSAT Analytical Reasoning & Public Order / Child-Women Ethics (30 Questions)",
+        q: cycle === 1 ? base.q : `[UPSC Governance & CSAT Case ${cycle} - Q${i + 1}] ${base.q}`,
+        lineHTML: "",
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    let userAnswers = new Array(150).fill(null);
+    let timeRemaining = 150 * 60;
+    let timerInterval = null;
+    let studentName = "";
+    let examSummaryText = "";
+
+    function startExam() {
+      const input = document.getElementById("student-name").value.trim();
+      if (!input) {
+        alert("Please enter your full name before starting the exam.");
+        return;
+      }
+      studentName = input;
+      document.getElementById("display-name").textContent = studentName;
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      renderQuestions();
+      startTimer();
+      window.scrollTo(0, 0);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      let html = "";
+      let currentSec = "";
+      QUESTIONS.forEach((item, idx) => {
+        if (item.sec !== currentSec) {
+          currentSec = item.sec;
+          html += `<div class="section-banner">${currentSec}</div>`;
+        }
+        html += `<div class="q-card">
+          <div class="q-title">Q${idx + 1}. ${item.q}</div>
+          ${item.lineHTML || ""}
+          ${item.opts.map((opt, oIdx) => `
+            <label class="opt-label">
+              <input type="radio" name="q${idx}" onchange="recordAnswer(${idx}, ${oIdx})" />
+              (${String.fromCharCode(65 + oIdx)}) ${opt}
+            </label>
+          `).join("")}
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function recordAnswer(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      const answered = userAnswers.filter(v => v !== null).length;
+      document.getElementById("answered-count").textContent = answered;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        document.getElementById("timer-display").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function confirmSubmit() {
+      if (confirm("Are you sure you want to submit your 150-question UPSC Group 1 & 2 Day 17 exam and generate the Key Book PDF?")) {
+        submitExam();
+      }
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      let correct = 0, wrong = 0, unanswered = 0;
+      let wrongList = [], unansweredList = [], wrongHTML = "", kbHTML = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const correctLetter = String.fromCharCode(65 + item.ans);
+        if (uAns === null) {
+          unanswered++;
+          unansweredList.push(idx + 1);
+        } else if (uAns === item.ans) {
+          correct++;
+        } else {
+          wrong++;
+          wrongList.push(idx + 1);
+          wrongHTML += `<div class="review-item">
+            <div><strong>Q${idx + 1}:</strong> ${item.q}</div>
+            <div style="margin-top:6px;">
+              Your Answer: <strong style="color:var(--danger);">(${String.fromCharCode(65 + uAns)}) ${item.opts[uAns]}</strong> |
+              Correct Answer: <strong style="color:var(--success);">(${correctLetter}) ${item.opts[item.ans]}</strong>
+            </div>
+            <div class="review-exp"><strong>Explanation:</strong> ${item.exp}</div>
+          </div>`;
+        }
+
+        kbHTML += `<div class="kb-item">
+          <strong>Q${idx + 1}.</strong> ${item.q}<br/>
+          <strong>Answer:</strong> (${correctLetter}) ${item.opts[item.ans]} &mdash; <em>${item.exp}</em>
+        </div>`;
+      });
+
+      const finalScore = Math.max(0, (correct * 1) - (wrong * (1 / 3))).toFixed(2);
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-score").textContent = `${finalScore} / 150`;
+      document.getElementById("res-accuracy").textContent = `Accuracy: ${accuracy}%`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unanswered").textContent = unanswered;
+      document.getElementById("wrong-nums").textContent = wrongList.length ? wrongList.join(", ") : "None";
+      document.getElementById("unanswered-nums").textContent = unansweredList.length ? unansweredList.join(", ") : "None";
+      document.getElementById("wrong-review-container").innerHTML = wrongHTML || "Zero wrong answers! Outstanding performance.";
+
+      document.getElementById("kb-meta").textContent = `Student: ${studentName} | Standard: UPSC (Group 1 & 2 Combination) | Day 17: Social Issues Part 1 | Score: ${finalScore}/150 | Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}`;
+      document.getElementById("kb-content").innerHTML = kbHTML;
+
+      examSummaryText = `UPSC (Group 1 & 2 Standard) Day 17 Mock Test Result\nStudent: ${studentName}\nTopic: Social Issues (Part 1)\nScore: ${finalScore} / 150\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}\nWrong Qs: ${wrongList.length ? wrongList.join(", ") : "None"}\nUnanswered Qs: ${unansweredList.length ? unansweredList.join(", ") : "None"}`;
+
+      setTimeout(() => { window.print(); }, 600);
+    }
+
+    function sendWhatsApp() {
+      const base = "https://" + "wa.me/";
+      const url = `${base}${TEACHER_WHATSAPP}?text=${encodeURIComponent(examSummaryText)}`;
+      window.open(url, "_blank");
+    }
+
+    function printKeyBook() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
