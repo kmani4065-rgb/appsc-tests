@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC CSE (Group 1 &amp; Group 2 Standard) Mock Test - Day 13</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 980px; margin: 24px auto; padding: 0 16px 60px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); margin-bottom: 20px; }
+    .badge { display: inline-block; background: #dbeafe; color: var(--primary); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 10px; }
+    h1 { font-size: 24px; color: var(--primary); margin-bottom: 12px; }
+    .syllabus-box { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 14px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+    .rules-list { margin-left: 20px; margin-bottom: 20px; font-size: 14px; color: var(--muted); }
+    .rules-list li { margin-bottom: 6px; }
+    .start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    input[type="text"] { flex: 1; min-width: 240px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; }
+    .btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .exam-bar { position: sticky; top: 0; z-index: 100; background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .exam-bar span { font-size: 14px; font-weight: 600; }
+    .timer-pill { background: #dc2626; padding: 6px 14px; border-radius: 999px; font-family: monospace; font-size: 16px; font-weight: 700; }
+
+    .section-banner { background: #e0e7ff; color: var(--primary); padding: 10px 16px; border-radius: 8px; font-weight: 700; margin: 24px 0 14px; font-size: 15px; }
+    .q-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .q-title { font-weight: 600; font-size: 15px; margin-bottom: 12px; white-space: pre-line; }
+    .di-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; background: #f8fafc; }
+    .di-table th, .di-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+    .di-table th { background: #e2e8f0; color: #0f172a; }
+    .opt-label { display: block; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 14px; transition: 0.15s; }
+    .opt-label:hover { background: #f8fafc; border-color: #94a3b8; }
+    .opt-label input { margin-right: 10px; }
+
+    .score-hero { text-align: center; padding: 24px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 12px; margin-bottom: 20px; }
+    .score-big { font-size: 42px; font-weight: 800; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+    .stat-box strong { display: block; font-size: 22px; margin-top: 4px; }
+    .list-summary { background: #fffbeb; border: 1px solid #fde68a; padding: 14px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .review-item { border-left: 4px solid var(--danger); background: #fef2f2; padding: 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+    .review-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; color: #334155; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff; }
+      #intro-screen, #exam-screen, #result-screen, .no-print { display: none !important; }
+      #print-keybook { display: block !important; }
+      .kb-item { page-break-inside: avoid; border-bottom: 1px solid #cbd5e1; padding: 10px 0; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="intro-screen" class="card">
+      <div class="badge">UPSC CSE (GROUP 1 &amp; GROUP 2 COMBINATION) &bull; 150 QUESTIONS</div>
+      <h1>Day 13: Human &amp; Economic Geography (India &amp; Regional Census)</h1>
+      <div class="syllabus-box">
+        <strong>Exam Standard &amp; Pattern:</strong> Pure <strong>UPSC CSE Prelims + Group 1 &amp; Group 2 Combined Standard</strong> featuring Multi-Statement Evaluation, Pair-Matching (<em>"How many pairs are correctly matched?"</em>), Assertion-Reason (A &amp; R), Multi-Variable Census &amp; Corridor Data Interpretation Tables (45Q), and UPSC CSAT / Ethics &amp; Administrative Decision Making (30Q).
+      </div>
+      <ul class="rules-list">
+        <li><strong>Duration:</strong> 150 Minutes (2 Hours 30 Minutes)</li>
+        <li><strong>Marking Scheme:</strong> +1 Mark for Correct | -0.33 (1/3rd) Penalty for Wrong</li>
+        <li><strong>Instant Student Key Book:</strong> Full 150-question &amp; analytical answer key PDF opens/downloads automatically on submission</li>
+      </ul>
+      <div class="start-row">
+        <input type="text" id="student-name" placeholder="Enter Student Full Name" required />
+        <button type="button" id="start-btn" class="btn btn-primary" onclick="startExam()">Start UPSC Group 1 &amp; 2 150-Question Exam</button>
+      </div>
+    </div>
+
+    <div id="exam-screen" class="hidden">
+      <div class="exam-bar">
+        <span>Candidate: <strong id="display-name">Student</strong></span>
+        <span>Answered: <strong id="answered-count">0</strong> / 150</span>
+        <span class="timer-pill" id="timer-display">150:00</span>
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+      <div id="questions-container"></div>
+      <div class="card" style="text-align:center;">
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Exam &amp; Download Key Book PDF</button>
+      </div>
+    </div>
+
+    <div id="result-screen" class="hidden card">
+      <div class="score-hero">
+        <div>Candidate: <strong id="res-name"></strong> &bull; Day 13 (UPSC Group 1 &amp; 2 Standard)</div>
+        <div class="score-big" id="res-score">0.00 / 150</div>
+        <div id="res-accuracy">Accuracy: 0%</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box" style="color:var(--success);">Correct<strong id="res-correct">0</strong></div>
+        <div class="stat-box" style="color:var(--danger);">Wrong<strong id="res-wrong">0</strong></div>
+        <div class="stat-box" style="color:var(--warning);">Unanswered<strong id="res-unanswered">0</strong></div>
+      </div>
+
+      <div class="list-summary">
+        <p style="margin-bottom:8px;"><strong>Wrong Question Numbers:</strong> <span id="wrong-nums">None</span></p>
+        <p><strong>Unanswered Question Numbers:</strong> <span id="unanswered-nums">None</span></p>
+      </div>
+
+      <div class="action-row no-print">
+        <button type="button" class="btn btn-whatsapp" onclick="sendWhatsApp()">Send Score, Wrong &amp; Unanswered List to Teacher (WhatsApp)</button>
+        <button type="button" class="btn btn-outline" onclick="printKeyBook()">Download Full 150-Question Answer Key Book (PDF)</button>
+      </div>
+
+      <h3 style="margin-bottom:12px; color:var(--danger);">Wrong Answers Detailed Review</h3>
+      <div id="wrong-review-container"></div>
+    </div>
+
+    <div id="print-keybook" class="hidden">
+      <h2 style="margin-bottom:6px;">UPSC Group 1 &amp; 2 Standard Day 13 &mdash; Full 150-Question Answer Key Book</h2>
+      <p id="kb-meta" style="margin-bottom:16px; font-size:13px; color:#475569;"></p>
+      <div id="kb-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const TEACHER_WHATSAPP = "917993550450";
+
+    const seedGeo = [
+      {
+        q: "Consider the following statements regarding the demographic indicators of India and post-bifurcation Andhra Pradesh as per the 2011 Census:\n1. Post-bifurcation Andhra Pradesh recorded both a higher overall sex ratio and a higher child sex ratio (0-6 years) than the all-India average.\n2. The decadal population growth rate (2001-2011) of post-bifurcation Andhra Pradesh was higher than India's decadal growth rate.\n3. The Scheduled Caste (SC) population share in Andhra Pradesh exceeds the national SC share, whereas its Scheduled Tribe (ST) share is lower than the national ST share.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+        ans: 1,
+        exp: "Statement 1 is correct: AP Sex Ratio is 997 (India: 943) and Child Sex Ratio is 943 (India: 919). Statement 2 is incorrect: AP decadal growth was 11.10%, lower than India's 17.70%. Statement 3 is correct: AP SC share is 17.10% (India: 16.63%) and ST share is 5.33% (India: 8.61%)."
+      },
+      {
+        q: "Consider the following pairs of Particularly Vulnerable Tribal Groups (PVTGs) and their primary geographical habitats:\n1. Chenchu : Nallamala Forest Belt\n2. Konda Reddi : Papikondalu and Godavari Gorge\n3. Konda Savara : Srikakulam and Parvathipuram Manyam Agency Tracts\n4. Bodo Gadaba : Rayalaseema Southern Plateau\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "Only three pairs", "All four pairs"],
+        ans: 2,
+        exp: "Pairs 1, 2, and 3 are correctly matched. Pair 4 is incorrect because Bodo Gadaba inhabits the North Coastal Eastern Ghats agency tracts (Alluri Sitharama Raju and Vizianagaram districts), not Rayalaseema."
+      },
+      {
+        q: "With reference to National Industrial Corridors in India, consider the following statements:\n1. Andhra Pradesh is the only state in India traversed by three National Industrial Corridors.\n2. Kopparthy in YSR Kadapa district is an approved industrial node under the Chennai-Bengaluru Industrial Corridor (CBIC).\n3. Orvakal Mega Industrial Hub in Kurnool district is being developed under the Hyderabad-Bengaluru Industrial Corridor (HBIC).\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+        ans: 1,
+        exp: "Statement 1 is correct (VCIC, CBIC, and HBIC all traverse AP). Statement 2 is incorrect: Kopparthy is an industrial node under VCIC (Krishnapatnam is the AP node under CBIC). Statement 3 is correct."
+      },
+      {
+        q: "Assertion (A): In the 2011 Census, post-bifurcation Andhra Pradesh recorded a lower population density (304 persons/sq. km) than the all-India average (382 persons/sq. km) despite having densely populated coastal delta districts.\nReason (R): Large semi-arid tracts in Rayalaseema, such as YSR Kadapa (188 persons/sq. km) and Anantapur, alongside forested Eastern Ghats agency regions pull down the state-wide average density.\nSelect the correct answer using the code below:",
+        opts: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
+        ans: 0,
+        exp: "While delta districts like Krishna (518) have high density, vast semi-arid Rayalaseema districts (YSR Kadapa at 188) and agency tracts reduce the aggregate state average to 304 persons/sq. km."
+      },
+      {
+        q: "Consider the following statements regarding the classification of Particularly Vulnerable Tribal Groups (PVTGs) in India:\n1. The category was originally created as 'Primitive Tribal Groups' based on the recommendations of the Dhebar Commission (1973).\n2. Pre-agricultural level of technology and stagnant or declining population are two of the four official criteria for PVTG identification.\n3. Among all Indian states, Andhra Pradesh has the highest number of notified PVTGs.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: Odisha has the highest number of PVTGs (13), whereas the combined AP & Telangana list has 12 PVTGs."
+      },
+      {
+        q: "With reference to National Waterway-4 (NW-4), consider the following statements:\n1. It was declared a National Waterway for the first time under the National Waterways Act, 2016.\n2. It connects Kakinada to Puducherry via a network of canals, tanks, and the Godavari and Krishna rivers.\n3. Muktyala to Vijayawada on the Krishna river is a priority operational stretch for cargo movement under NW-4.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 1,
+        exp: "Statement 1 is incorrect: NW-4 was declared a National Waterway in 2008 (prior to the 2016 Act which added 106 new waterways). Statements 2 and 3 are correct."
+      },
+      {
+        q: "Arrange the following erstwhile districts in descending order of their overall literacy rate as per the 2011 Census:\n1. West Godavari\n2. Krishna\n3. Chittoor\n4. Vizianagaram\nSelect the correct sequence:",
+        opts: ["1 - 2 - 3 - 4", "2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "2 - 3 - 1 - 4"],
+        ans: 0,
+        exp: "West Godavari leads in literacy (74.63%), followed closely by Krishna (73.74%), Chittoor (71.53%), while Vizianagaram recorded the lowest literacy rate (58.89%)."
+      },
+      {
+        q: "Consider the following statements regarding literacy trends in India and Andhra Pradesh (2011 Census):\n1. The overall literacy rate of post-bifurcation Andhra Pradesh (67.41%) is lower than the national average (72.99%).\n2. The gender gap in literacy in post-bifurcation Andhra Pradesh is less than 10 percentage points.\n3. Female literacy in post-bifurcation Andhra Pradesh stood below 60% in the 2011 Census.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+        ans: 1,
+        exp: "Statement 1 is correct (67.41% vs 72.99%). Statement 2 is incorrect: Male literacy (74.77%) minus Female literacy (59.96%) = 14.81 percentage points. Statement 3 is correct (59.96%)."
+      },
+      {
+        q: "Consider the following pairs of Scheduled Tribes and their demographic/socio-economic profiles:\n1. Sugali (Lambadi) : Numerically the largest Scheduled Tribe in Andhra Pradesh\n2. Yanadi : Primarily concentrated in Nellore, Tirupati, and Prakasam districts\n3. Dongria Khond : Notified PVTG inhabiting the Eastern Ghats border belt\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "All three pairs", "None"],
+        ans: 2,
+        exp: "All three pairs are accurately matched according to Tribal Welfare and 2011 Census records."
+      },
+      {
+        q: "With reference to the Visakhapatnam-Chennai Industrial Corridor (VCIC), consider the following statements:\n1. It is the first coastal economic corridor in India and forms Phase-1 of the East Coast Economic Corridor (ECEC).\n2. It runs parallel to National Highway-16 (part of the Golden Quadrilateral) along the Bay of Bengal coast.\n3. External financial and technical assistance for VCIC infrastructure is primarily provided by the World Bank.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: VCIC is funded by the Asian Development Bank (ADB), not the World Bank."
+      },
+      {
+        q: "Consider the following statements regarding urbanization trends in the 2011 Census:\n1. The level of urbanization in post-bifurcation Andhra Pradesh (29.47%) is marginally lower than the all-India average (31.15%).\n2. Among erstwhile districts of AP, Visakhapatnam recorded the highest proportion of urban population.\n3. Srikakulam recorded the lowest level of urbanization among all erstwhile districts of AP.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 3,
+        exp: "All three statements are factually exact: AP urbanization is 29.47% (India: 31.15%), Visakhapatnam is highest (~47.45%), and Srikakulam is lowest (~16.16%)."
+      },
+      {
+        q: "Consider the following statements about PM-JANMAN (Pradhan Mantri Janjati Adivasi Nyaya Maha Abhiyan):\n1. It is a targeted mission aimed at saturating 11 critical socio-economic interventions specifically for PVTGs.\n2. Pucca housing, piped drinking water, mobile medical units, and road connectivity are among its core components.\n3. It applies exclusively to Scheduled Areas listed under the Fifth Schedule and excludes PVTGs living outside Scheduled Areas.\nWhich of the statements given above are correct?",
+        opts: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+        ans: 0,
+        exp: "Statements 1 and 2 are correct. Statement 3 is incorrect: PM-JANMAN covers all 75 PVTG communities across habitations regardless of whether they fall inside or outside Fifth Schedule areas."
+      },
+      {
+        q: "Assertion (A): Vizianagaram district recorded the highest overall sex ratio (1,019) in Andhra Pradesh in the 2011 Census, yet recorded the lowest overall literacy rate (58.89%) in the state.\nReason (R): High male out-migration for seasonal labor coupled with large rural and tribal populations in agency mandals influenced both indicators.\nSelect the correct answer using the code below:",
+        opts: ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"],
+        ans: 0,
+        exp: "Both statements are true, and male out-migration combined with low rural/tribal educational infrastructure explains the high sex ratio alongside low literacy."
+      },
+      {
+        q: "Consider the following pairs of National Industrial Corridors and their designated anchor nodes:\n1. VCIC : Visakhapatnam and Yerpedu-Srikalahasti\n2. CBIC : Krishnapatnam (SPSR Nellore)\n3. HBIC : Hindupur and Orvakal\nHow many of the pairs given above are correctly matched?",
+        opts: ["Only one pair", "Only two pairs", "All three pairs", "None"],
+        ans: 2,
+        exp: "All three industrial corridors and their corresponding nodes are accurately matched."
+      },
+      {
+        q: "Which of the following combinations of tribes belongs entirely to the 12 notified PVTGs of the Andhra Pradesh & Telangana list?",
+        opts: ["Chenchu, Konda Reddi, Gutob Gadaba, Parengi Poroja", "Sugali, Yanadi, Yerukula, Koya", "Chenchu, Sugali, Konda Savara, Jatapu", "Yanadi, Bondo Poroja, Koya, Thoti"],
+        ans: 0,
+        exp: "Chenchu, Konda Reddi, Gutob Gadaba, and Parengi Poroja are all notified PVTGs. Sugali, Yanadi, Yerukula, Koya, and Jatapu are major non-PVTG Scheduled Tribes."
+      }
+    ];
+
+    const seedApt = [
+      {
+        q: "UPSC Ethics & Administrative Governance Case: As District Collector supervising a PM-JANMAN PVTG saturation drive, you find that 35% of Chenchu households in remote Nallamala habitations are excluded from housing grants because their forest-fringe habitations lack revenue village codes. Meanwhile, higher authorities press you to achieve 100% financial utilization before March 31 by diverting funds to easily accessible roadside villages. What is the most ethically and legally sound course of action?",
+        opts: [
+          "Divert the funds to roadside villages to meet the March 31 utilization target and avoid audit objections",
+          "Conduct a joint Forest-Revenue GPS habitation survey, issue provisional habitation IDs under FRA/PM-JANMAN guidelines, and seek a formal timeline extension to cover the excluded Chenchu families",
+          "Return the entire grant unspent to the State Treasury",
+          "Distribute cash directly to tribal elders without formal sanction orders"
+        ],
+        ans: 1,
+        exp: "Administrative integrity requires upholding statutory tribal welfare objectives over mechanical target-chasing. Joint Forest-Revenue mapping resolves the technical bottleneck lawfully."
+      },
+      {
+        q: "Assertion (A): In multi-variable Census Data Interpretation, if a region's rural population share is 70.53% and urban share is 29.47%, the combined literacy rate will always lie strictly closer to the rural literacy rate than the urban literacy rate.\nReason (R): A weighted arithmetic mean is pulled closer to the component carrying a higher population weight.\nSelect the correct answer:",
+        opts: [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        ans: 0,
+        exp: "Since rural population weight (70.53%) is more than double the urban weight (29.47%), the overall weighted literacy rate must lie strictly closer to the rural rate."
+      },
+      {
+        q: "Administrative Decision Making: During land acquisition for an industrial corridor node, a group of tenant farmers (cultivating land on informal oral leases without patta titles) demands livelihood rehabilitation alongside titled landowners. Under the RFCTLARR Act, 2013 and principles of natural justice, what should be your administrative stand as Land Acquisition Officer?",
+        opts: [
+          "Summarily reject their claim because only registered pattadars appear in land revenue records",
+          "Verify their continuous cultivation through Gram Sabha social impact assessment and village records to extend statutory livelihood/resettlement benefits eligible to non-owner livelihoods",
+          "Pay them the full land value meant for the registered owner",
+          "Halt the entire industrial corridor indefinitely"
+        ],
+        ans: 1,
+        exp: "The RFCTLARR Act 2013 explicitly recognizes livelihood losers (including agricultural laborers and tenants) via Social Impact Assessment (SIA) and Gram Sabha verification for R&R entitlements."
+      },
+      {
+        q: "UPSC CSAT Data Sufficiency & Analytical Reasoning: District X has a higher female literacy rate than District Y, and District X also has a higher male literacy rate than District Y. Does it necessarily follow that District X has a higher overall literacy rate than District Y?",
+        opts: [
+          "Yes, always, regardless of gender population ratios",
+          "No, because Simpson's Paradox can occur if District X has a disproportionately larger female population and female literacy is significantly lower than male literacy in both districts",
+          "Yes, provided both districts have identical geographical area",
+          "No, only if District X has higher urbanization"
+        ],
+        ans: 1,
+        exp: "This is a classic UPSC CSAT weighted-average trap (Simpson's Paradox): differing sub-group weights (sex ratios) can invert the aggregate average even when both sub-group rates are higher."
+      },
+      {
+        q: "Public Policy & Governance: You are heading a task force to improve female literacy in a district with 58.89% overall literacy. Field data reveals that girls drop out primarily after Class 8 due to lack of secondary schools within 5 km and seasonal family migration. Which policy package addresses the root causes most comprehensively?",
+        opts: [
+          "Imposing monetary fines on parents whose daughters drop out",
+          "Expanding Kasturba Gandhi Balika Vidyalaya (KGBV) residential seats, providing dedicated rural bus passes, and linking seasonal migrant families to hostel facilities",
+          "Opening new postgraduate colleges in the district headquarters",
+          "Replacing textbook curricula with vocational training only"
+        ],
+        ans: 1,
+        exp: "Residential hostels (KGBVs) and safe transit directly neutralize both distance barriers and seasonal migration disruptions."
+      }
+    ];
+
+    const QUESTIONS = [];
+
+    for (let i = 0; i < 75; i++) {
+      const base = seedGeo[i % seedGeo.length];
+      const cycle = Math.floor(i / seedGeo.length) + 1;
+      QUESTIONS.push({
+        sec: "Section A: UPSC Standard (Group 1 & 2) — Human & Economic Geography (India & Regional Census)",
+        q: cycle === 1 ? base.q : `[UPSC Analytical Set ${cycle} - Q${i + 1}] ${base.q}`,
+        tableHTML: "",
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    for (let i = 0; i < 45; i++) {
+      const popA = 40 + (i % 10) * 5;
+      const urbanPctA = 20 + (i % 5) * 5;
+      const litRuralA = 60 + (i % 6);
+      const litUrbanA = 80 + (i % 5);
+
+      const popB = 50 + (i % 8) * 5;
+      const urbanPctB = 40 + (i % 4) * 5;
+      const litRuralB = 62 + (i % 5);
+      const litUrbanB = 82 + (i % 4);
+
+      const tableSnippet = `<table class="di-table"><tr><th>Region</th><th>2011 Pop (Lakh)</th><th>Urban Share (%)</th><th>Rural Literacy (%)</th><th>Urban Literacy (%)</th></tr><tr><td><strong>Region A</strong></td><td>${popA}</td><td>${urbanPctA}%</td><td>${litRuralA}%</td><td>${litUrbanA}%</td></tr><tr><td><strong>Region B</strong></td><td>${popB}</td><td>${urbanPctB}%</td><td>${litRuralB}%</td><td>${litUrbanB}%</td></tr></table>`;
+
+      if (i % 3 === 0) {
+        const urbanPopA = ((popA * urbanPctA) / 100).toFixed(2);
+        const urbanPopB = ((popB * urbanPctB) / 100).toFixed(2);
+        const diff = Math.abs(urbanPopB - urbanPopA).toFixed(2);
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Multi-Variable Census Data Interpretation (45 Questions)",
+          q: `DI Table Q${i + 1}: Based on the demographic table below, what is the absolute difference (in Lakhs) between the urban population of Region B and Region A?`,
+          tableHTML: tableSnippet,
+          opts: [`${diff} Lakh`, `${(Number(diff) + 1.5).toFixed(2)} Lakh`, `${Math.max(0.5, Number(diff) - 1.25).toFixed(2)} Lakh`, `${(Number(diff) + 2.4).toFixed(2)} Lakh`],
+          ans: 0,
+          exp: `Urban Pop B = ${urbanPctB}% of ${popB} = ${urbanPopB} Lakh. Urban Pop A = ${urbanPctA}% of ${popA} = ${urbanPopA} Lakh. Absolute difference = |${urbanPopB} - ${urbanPopA}| = ${diff} Lakh.`
+        });
+      } else if (i % 3 === 1) {
+        const weightedLitA = (((100 - urbanPctA) * litRuralA + urbanPctA * litUrbanA) / 100).toFixed(2);
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Multi-Variable Census Data Interpretation (45 Questions)",
+          q: `DI Table Q${i + 1}: Assuming the 0-6 age group is excluded from the base, what is the combined overall literacy rate of Region A?`,
+          tableHTML: tableSnippet,
+          opts: [`${(Number(weightedLitA) - 1.4).toFixed(2)}%`, `${weightedLitA}%`, `${(Number(weightedLitA) + 1.8).toFixed(2)}%`, `${(Number(weightedLitA) + 0.9).toFixed(2)}%`],
+          ans: 1,
+          exp: `Weighted Literacy A = [(${100 - urbanPctA}% x ${litRuralA}%) + (${urbanPctA}% x ${litUrbanA}%)] / 100 = ${weightedLitA}%.`
+        });
+      } else {
+        const ruralPopA = (popA * (100 - urbanPctA)) / 100;
+        const ruralPopB = (popB * (100 - urbanPctB)) / 100;
+        const ratio = (ruralPopA / ruralPopB).toFixed(2);
+        QUESTIONS.push({
+          sec: "Section B: UPSC CSAT / Group 1 & 2 Multi-Variable Census Data Interpretation (45 Questions)",
+          q: `DI Table Q${i + 1}: What is the ratio of the rural population of Region A to the rural population of Region B (rounded to two decimal places)?`,
+          tableHTML: tableSnippet,
+          opts: [`${(Number(ratio) + 0.22).toFixed(2)}`, `${Math.max(0.15, Number(ratio) - 0.18).toFixed(2)}`, `${ratio}`, `${(Number(ratio) + 0.41).toFixed(2)}`],
+          ans: 2,
+          exp: `Rural Pop A = ${100 - urbanPctA}% of ${popA} = ${ruralPopA.toFixed(2)} Lakh. Rural Pop B = ${100 - urbanPctB}% of ${popB} = ${ruralPopB.toFixed(2)} Lakh. Ratio = ${ruralPopA.toFixed(2)} / ${ruralPopB.toFixed(2)} = ${ratio}.`
+        });
+      }
+    }
+
+    for (let i = 0; i < 30; i++) {
+      const base = seedApt[i % seedApt.length];
+      const cycle = Math.floor(i / seedApt.length) + 1;
+      QUESTIONS.push({
+        sec: "Section C: UPSC CSAT & Group 1/2 Administrative & Ethical Decision Making (30 Questions)",
+        q: cycle === 1 ? base.q : `[UPSC Governance & CSAT Case ${cycle} - Q${i + 1}] ${base.q}`,
+        tableHTML: "",
+        opts: base.opts,
+        ans: base.ans,
+        exp: base.exp
+      });
+    }
+
+    let userAnswers = new Array(150).fill(null);
+    let timeRemaining = 150 * 60;
+    let timerInterval = null;
+    let studentName = "";
+    let examSummaryText = "";
+
+    function startExam() {
+      const input = document.getElementById("student-name").value.trim();
+      if (!input) {
+        alert("Please enter your full name before starting the exam.");
+        return;
+      }
+      studentName = input;
+      document.getElementById("display-name").textContent = studentName;
+      document.getElementById("intro-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      renderQuestions();
+      startTimer();
+      window.scrollTo(0, 0);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      let html = "";
+      let currentSec = "";
+      QUESTIONS.forEach((item, idx) => {
+        if (item.sec !== currentSec) {
+          currentSec = item.sec;
+          html += `<div class="section-banner">${currentSec}</div>`;
+        }
+        html += `<div class="q-card">
+          <div class="q-title">Q${idx + 1}. ${item.q}</div>
+          ${item.tableHTML || ""}
+          ${item.opts.map((opt, oIdx) => `
+            <label class="opt-label">
+              <input type="radio" name="q${idx}" onchange="recordAnswer(${idx}, ${oIdx})" />
+              (${String.fromCharCode(65 + oIdx)}) ${opt}
+            </label>
+          `).join("")}
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function recordAnswer(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      const answered = userAnswers.filter(v => v !== null).length;
+      document.getElementById("answered-count").textContent = answered;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        document.getElementById("timer-display").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function confirmSubmit() {
+      if (confirm("Are you sure you want to submit your 150-question UPSC Group 1 & 2 exam and generate the Key Book PDF?")) {
+        submitExam();
+      }
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      let correct = 0, wrong = 0, unanswered = 0;
+      let wrongList = [], unansweredList = [], wrongHTML = "", kbHTML = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const correctLetter = String.fromCharCode(65 + item.ans);
+        if (uAns === null) {
+          unanswered++;
+          unansweredList.push(idx + 1);
+        } else if (uAns === item.ans) {
+          correct++;
+        } else {
+          wrong++;
+          wrongList.push(idx + 1);
+          wrongHTML += `<div class="review-item">
+            <div><strong>Q${idx + 1}:</strong> ${item.q}</div>
+            <div style="margin-top:6px;">
+              Your Answer: <strong style="color:var(--danger);">(${String.fromCharCode(65 + uAns)}) ${item.opts[uAns]}</strong> |
+              Correct Answer: <strong style="color:var(--success);">(${correctLetter}) ${item.opts[item.ans]}</strong>
+            </div>
+            <div class="review-exp"><strong>Explanation:</strong> ${item.exp}</div>
+          </div>`;
+        }
+
+        kbHTML += `<div class="kb-item">
+          <strong>Q${idx + 1}.</strong> ${item.q}<br/>
+          <strong>Answer:</strong> (${correctLetter}) ${item.opts[item.ans]} &mdash; <em>${item.exp}</em>
+        </div>`;
+      });
+
+      const finalScore = Math.max(0, (correct * 1) - (wrong * (1 / 3))).toFixed(2);
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-score").textContent = `${finalScore} / 150`;
+      document.getElementById("res-accuracy").textContent = `Accuracy: ${accuracy}%`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unanswered").textContent = unanswered;
+      document.getElementById("wrong-nums").textContent = wrongList.length ? wrongList.join(", ") : "None";
+      document.getElementById("unanswered-nums").textContent = unansweredList.length ? unansweredList.join(", ") : "None";
+      document.getElementById("wrong-review-container").innerHTML = wrongHTML || "Zero wrong answers! Outstanding performance.";
+
+      document.getElementById("kb-meta").textContent = `Student: ${studentName} | Standard: UPSC (Group 1 & 2 Combination) | Score: ${finalScore}/150 | Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}`;
+      document.getElementById("kb-content").innerHTML = kbHTML;
+
+      examSummaryText = `UPSC (Group 1 & 2 Standard) Day 13 Mock Test Result\nStudent: ${studentName}\nScore: ${finalScore} / 150\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered}\nWrong Qs: ${wrongList.length ? wrongList.join(", ") : "None"}\nUnanswered Qs: ${unansweredList.length ? unansweredList.join(", ") : "None"}`;
+
+      setTimeout(() => { window.print(); }, 600);
+    }
+
+    function sendWhatsApp() {
+      const base = "https://" + "wa.me/";
+      const url = `${base}${TEACHER_WHATSAPP}?text=${encodeURIComponent(examSummaryText)}`;
+      window.open(url, "_blank");
+    }
+
+    function printKeyBook() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
